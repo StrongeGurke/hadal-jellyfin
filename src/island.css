@@ -768,3 +768,117 @@
 .MuiAppBar-root > .MuiToolbar-root:first-child > .je-header-actions-host {
     animation: hadal-join-group 620ms var(--hadal-ease) backwards;
 }
+
+/*
+ * The island answers to what happens around it. All of it is transform, opacity and clip-path, so
+ * nothing is laid out again, and every movement ends.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .MuiAppBar-root > .MuiToolbar-root:first-child,
+    .skinHeader .headerTop {
+        transition: opacity 180ms ease-out, transform 520ms var(--hadal-spring);
+    }
+
+    @supports selector(:has(*)) {
+        /* It leans towards a menu that it lets out ... */
+        body:has(> #app-user-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> #app-sync-play-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> #app-remote-play-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> #app-remote-play-active-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> .jn-panel:not(.jn-leaving)) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> .jn-panel:not(.jn-leaving)) .skinHeader .headerTop {
+            transform: scale(1.04);
+        }
+
+        /* ... and steps back behind a dialog. */
+        body:has(> .dialogBackdropOpened) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> .dialogBackdropOpened) .skinHeader .headerTop {
+            transform: scale(0.94);
+        }
+    }
+
+    /* It gives way under a finger or a click. */
+    .MuiAppBar-root > .MuiToolbar-root:first-child:active,
+    .layout-mobile .skinHeader .headerTop:active,
+    .layout-desktop .skinHeader .headerTop:active {
+        transform: scale(0.965);
+        transition-duration: 180ms, 160ms;
+    }
+
+    .MuiPopover-paper {
+        transition: opacity 180ms ease-out, transform 440ms var(--hadal-spring) !important;
+    }
+}
+
+/* Messages drop out of the island and go back into it. */
+.toastContainer {
+    -webkit-align-items: center;
+    align-items: center;
+    bottom: auto;
+    box-sizing: border-box;
+    left: 0;
+    padding: 0 1em !important;
+    right: 0;
+    top: 74px;
+}
+
+.toast,
+.toast:last-child {
+    background: var(--hadal-island);
+    border-radius: 26px;
+    box-shadow: 0 0 0 1px var(--hadal-island-line), 0 10px 32px rgba(0, 0, 0, 0.6);
+    margin: 4px auto;
+    max-width: 100%;
+    min-width: 0;
+    opacity: 0;
+    padding: 0.8em 1.4em;
+    text-align: center;
+    transform: translate3d(0, -58px, 0) scale(0.5);
+    transition: opacity 200ms ease-out, transform 560ms var(--hadal-spring);
+}
+
+.toast.toastVisible {
+    opacity: 1;
+    transform: none;
+}
+
+.toast.toastHide {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 200ms ease-in, transform 260ms ease-in;
+}
+
+/* While something loads, a drop comes off the island. Short loads are over before it shows. During
+   playback the sign stays in the middle, where a picture is missing. */
+@keyframes hadal-drop {
+    from {
+        clip-path: circle(0);
+    }
+
+    to {
+        clip-path: circle(85%);
+    }
+}
+
+.docspinner {
+    background-color: var(--hadal-island);
+    border-radius: 50%;
+    box-shadow: 0 0 0 7px var(--hadal-island), 0 0 0 8px var(--hadal-island-line);
+    height: 28px;
+    margin: 0 0 0 -14px;
+    top: 82px;
+    width: 28px;
+}
+
+.docspinner.mdlSpinnerActive {
+    animation: mdl-spinner__container-rotate 1.568s linear infinite, hadal-drop 420ms 160ms var(--hadal-ease) backwards;
+}
+
+.videoPlayerContainer ~ .docspinner {
+    background-color: transparent;
+    box-shadow: none;
+    height: 72px;
+    margin: -36px 0 0 -36px;
+    top: 50%;
+    width: 72px;
+}

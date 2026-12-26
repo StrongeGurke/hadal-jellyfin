@@ -5,6 +5,10 @@
  * derive transparent shades in browsers without color-mix().
  */
 :root {
+    /* What a phone keeps free at its edges; phone.css asks the browser. */
+    --hadal-bottom: 0px;
+    --hadal-top: 0px;
+
     /* Accent, R, G, B. One value drives highlights, progress, focus and selection. */
     --hadal-accent: 255, 255, 255;
     /* Text and icons on top of the accent: black on light accents, white on dark ones. */
@@ -2258,19 +2262,6 @@ progress::-moz-progress-bar {
     background: var(--hadal-line);
 }
 
-.toast {
-    background: #101010;
-    background: var(--hadal-surface);
-    border-radius: 34px;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11), 0 10px 32px rgba(0, 0, 0, 0.6);
-    box-shadow: 0 0 0 1px var(--hadal-line), 0 10px 32px rgba(0, 0, 0, 0.6);
-    color: #f5f5f7;
-    color: var(--hadal-text);
-    font-weight: 600;
-    transition: opacity 200ms, transform 520ms cubic-bezier(0.16, 1.2, 0.3, 1);
-    transition: opacity var(--hadal-speed), transform 520ms var(--hadal-spring);
-}
-
 .filterButtonBubble {
     background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
@@ -4046,6 +4037,569 @@ html .jw .jw-btn {
             animation: hadal-join-group 620ms var(--hadal-ease) backwards;
 }
 
+/*
+ * The island answers to what happens around it. All of it is transform, opacity and clip-path, so
+ * nothing is laid out again, and every movement ends.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .MuiAppBar-root > .MuiToolbar-root:first-child,
+    .skinHeader .headerTop {
+        transition: opacity 180ms ease-out, transform 520ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: opacity 180ms ease-out, transform 520ms var(--hadal-spring);
+    }
+
+    @supports selector(:has(*)) {
+        /* It leans towards a menu that it lets out ... */
+        body:has(> #app-user-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> #app-sync-play-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> #app-remote-play-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> #app-remote-play-active-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> .jn-panel:not(.jn-leaving)) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> .jn-panel:not(.jn-leaving)) .skinHeader .headerTop {
+            transform: scale(1.04);
+        }
+
+        /* ... and steps back behind a dialog. */
+        body:has(> .dialogBackdropOpened) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> .dialogBackdropOpened) .skinHeader .headerTop {
+            transform: scale(0.94);
+        }
+    }
+
+    /* It gives way under a finger or a click. */
+    .MuiAppBar-root > .MuiToolbar-root:first-child:active,
+    .layout-mobile .skinHeader .headerTop:active,
+    .layout-desktop .skinHeader .headerTop:active {
+        transform: scale(0.965);
+        transition-duration: 180ms, 160ms;
+    }
+
+    .MuiPopover-paper {
+        transition: opacity 180ms ease-out, transform 440ms cubic-bezier(0.16, 1.2, 0.3, 1) !important;
+        transition: opacity 180ms ease-out, transform 440ms var(--hadal-spring) !important;
+    }
+}
+
+/* Messages drop out of the island and go back into it. */
+.toastContainer {
+    align-items: center;
+    bottom: auto;
+    box-sizing: border-box;
+    left: 0;
+    padding: 0 1em !important;
+    right: 0;
+    top: 74px;
+}
+
+.toast,
+.toast:last-child {
+    background: #000000;
+    background: var(--hadal-island);
+    border-radius: 26px;
+    box-shadow: 0 0 0 1px #29292b, 0 10px 32px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 1px var(--hadal-island-line), 0 10px 32px rgba(0, 0, 0, 0.6);
+    margin: 4px auto;
+    max-width: 100%;
+    min-width: 0;
+    opacity: 0;
+    padding: 0.8em 1.4em;
+    text-align: center;
+    transform: translate3d(0, -58px, 0) scale(0.5);
+    transition: opacity 200ms ease-out, transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: opacity 200ms ease-out, transform 560ms var(--hadal-spring);
+}
+
+.toast.toastVisible {
+    opacity: 1;
+    transform: none;
+}
+
+.toast.toastHide {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 200ms ease-in, transform 260ms ease-in;
+}
+
+/* While something loads, a drop comes off the island. Short loads are over before it shows. During
+   playback the sign stays in the middle, where a picture is missing. */
+@-webkit-keyframes hadal-drop {
+    from {
+        -webkit-clip-path: circle(0);
+                clip-path: circle(0);
+    }
+
+    to {
+        -webkit-clip-path: circle(85%);
+                clip-path: circle(85%);
+    }
+}
+@keyframes hadal-drop {
+    from {
+        -webkit-clip-path: circle(0);
+                clip-path: circle(0);
+    }
+
+    to {
+        -webkit-clip-path: circle(85%);
+                clip-path: circle(85%);
+    }
+}
+
+.docspinner {
+    background-color: #000000;
+    background-color: var(--hadal-island);
+    border-radius: 50%;
+    box-shadow: 0 0 0 7px #000000, 0 0 0 8px #29292b;
+    box-shadow: 0 0 0 7px var(--hadal-island), 0 0 0 8px var(--hadal-island-line);
+    height: 28px;
+    margin: 0 0 0 -14px;
+    top: 82px;
+    width: 28px;
+}
+
+.docspinner.mdlSpinnerActive {
+    -webkit-animation: mdl-spinner__container-rotate 1.568s linear infinite, hadal-drop 420ms 160ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: mdl-spinner__container-rotate 1.568s linear infinite, hadal-drop 420ms 160ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: mdl-spinner__container-rotate 1.568s linear infinite, hadal-drop 420ms 160ms var(--hadal-ease) backwards;
+            animation: mdl-spinner__container-rotate 1.568s linear infinite, hadal-drop 420ms 160ms var(--hadal-ease) backwards;
+}
+
+.videoPlayerContainer ~ .docspinner {
+    background-color: transparent;
+    box-shadow: none;
+    height: 72px;
+    margin: -36px 0 0 -36px;
+    top: 50%;
+    width: 72px;
+}
+
+/*
+ * On phones the island floats at the bottom edge, within reach of the thumb, and the page begins at
+ * the top. Only the island itself moves: a library's own row and the tabs of the classic interface
+ * stay with the page. The video player keeps its header, since its controls are at the bottom.
+ */
+@supports (padding-top: env(safe-area-inset-top)) {
+    .layout-mobile {
+        --hadal-bottom: env(safe-area-inset-bottom);
+        --hadal-top: env(safe-area-inset-top);
+    }
+}
+
+@media (max-width: 600px), (max-height: 480px) {
+    .layout-mobile .MuiAppBar-root > .MuiToolbar-root:first-child,
+    .layout-mobile .skinHeader:not(.osdHeader) .headerTop {
+        bottom: calc(0px + 10px);
+        bottom: calc(var(--hadal-bottom) + 10px);
+        left: 0;
+        margin: 0;
+        position: fixed;
+        right: 0;
+        top: auto;
+        transform-origin: 50% 100%;
+    }
+
+    .layout-mobile .skinHeader:not(.osdHeader) .headerTop {
+        padding-bottom: 0;
+        padding-top: 0;
+    }
+
+    /* These would tie the island to the box of the header. */
+    .layout-mobile .skinHeader:not(.osdHeader) {
+        contain: none;
+        transform: none;
+        will-change: auto;
+    }
+
+    /* What stays at the top */
+    .layout-mobile .MuiAppBar-root::before {
+        content: "";
+        flex-shrink: 0;
+        height: calc(0px + 10px);
+        height: calc(var(--hadal-top) + 10px);
+    }
+
+    .layout-mobile .skinHeader:not(.osdHeader) .headerTabs {
+        padding-top: calc(0px + 6px);
+        padding-top: calc(var(--hadal-top) + 6px);
+        transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 320ms var(--hadal-ease);
+    }
+
+    .layout-mobile .skinHeader.headroom--unpinned:not(.osdHeader) .headerTabs {
+        transform: translate3d(0, -110%, 0);
+    }
+
+    .layout-mobile .MuiAppBar-colorDefault .MuiToolbar-root + .MuiToolbar-root::before {
+        top: -6px;
+    }
+
+    /* Plugins ask whether the bar is visible, and a fixed element never is by that question. So the
+       header spans the window and the island sits inside. Jellyfin 12 gives the space above a page
+       the height of the header, which therefore has to be told: a library's row has one or two lines. */
+    @supports selector(:has(*)) {
+        .layout-mobile .MuiAppBar-root {
+            background-repeat: no-repeat;
+            background-size: 100% 90px;
+            bottom: 0;
+        }
+
+        .layout-mobile .MuiAppBar-root > .MuiToolbar-root:first-child {
+            position: absolute;
+        }
+
+        .layout-mobile .MuiAppBar-root + div[aria-hidden] {
+            height: calc(0px + 10px) !important;
+            height: calc(var(--hadal-top) + 10px) !important;
+        }
+
+        .layout-mobile .MuiAppBar-root:has(> .MuiToolbar-root + .MuiToolbar-root) + div[aria-hidden] {
+            height: calc(0px + 66px) !important;
+            height: calc(var(--hadal-top) + 66px) !important;
+        }
+    }
+
+    /* Classic pages count on a header of a fixed height. */
+    .layout-mobile .libraryPage:not(.itemDetailPage),
+    .layout-mobile .MuiAppBar-root ~ main .libraryPage:not(.itemDetailPage) {
+        padding-top: calc(0px + 14px) !important;
+        padding-top: calc(var(--hadal-top) + 14px) !important;
+    }
+
+    .layout-mobile .withSectionTabs .skinHeader ~ * .libraryPage.withTabs,
+    .layout-mobile .withSectionTabs .libraryPage.withTabs {
+        padding-top: calc(0px + 54px) !important;
+        padding-top: calc(var(--hadal-top) + 54px) !important;
+    }
+
+    .layout-mobile .withSectionTabs .MuiAppBar-root ~ main .libraryPage.withTabs {
+        padding-top: calc(0px + 14px) !important;
+        padding-top: calc(var(--hadal-top) + 14px) !important;
+    }
+
+    .layout-mobile .MuiAppBar-root + div[aria-hidden] ~ main .libraryPage:not(.itemDetailPage) {
+        padding-top: 0 !important;
+    }
+
+    .layout-mobile .MuiAppBar-root + div[aria-hidden] ~ main .itemBackdrop,
+    .layout-mobile .MuiAppBar-root + div[aria-hidden] ~ main .detailLogo {
+        margin-top: calc(-10px - 0px) !important;
+        margin-top: calc(-10px - var(--hadal-top)) !important;
+    }
+
+    .layout-mobile .page {
+        padding-bottom: calc(0px + 92px) !important;
+        padding-bottom: calc(var(--hadal-bottom) + 92px) !important;
+    }
+
+    /* Music makes the island grow: the bar is the same black, reaches down around the island and
+       opens out of its shape. */
+    .layout-mobile .appfooter {
+        padding-bottom: 0;
+        z-index: 998 !important;
+    }
+
+    /* The page fades out below the island. */
+    .layout-mobile .appfooter::before {
+        background-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0) 100%);
+        bottom: 0;
+        content: "";
+        height: calc(0px + 104px);
+        height: calc(var(--hadal-bottom) + 104px);
+        left: 0;
+        pointer-events: none;
+        position: absolute;
+        right: 0;
+    }
+
+    .layout-mobile .videoPlayerContainer ~ .appfooter::before {
+        display: none;
+    }
+
+    .layout-mobile .playlistSectionButton {
+        bottom: calc(0px + 68px);
+        bottom: calc(var(--hadal-bottom) + 68px);
+    }
+
+    .layout-mobile .nowPlayingBar {
+        background-color: #000000;
+        background-color: var(--hadal-island);
+        border-color: #29292b;
+        border-color: var(--hadal-island-line);
+        border-radius: 32px;
+        -webkit-clip-path: inset(0 0 0 0 round 32px);
+                clip-path: inset(0 0 0 0 round 32px);
+        margin-bottom: calc(0px + 4px);
+        margin-bottom: calc(var(--hadal-bottom) + 4px);
+        padding-bottom: 60px;
+        transition: opacity 200ms ease-out, transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1), -webkit-clip-path 560ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: clip-path 560ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 200ms ease-out, transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: clip-path 560ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 200ms ease-out, transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1), -webkit-clip-path 560ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: opacity 200ms ease-out, transform 560ms var(--hadal-spring), -webkit-clip-path 560ms var(--hadal-spring);
+        transition: clip-path 560ms var(--hadal-spring), opacity 200ms ease-out, transform 560ms var(--hadal-spring);
+        transition: clip-path 560ms var(--hadal-spring), opacity 200ms ease-out, transform 560ms var(--hadal-spring), -webkit-clip-path 560ms var(--hadal-spring);
+    }
+
+    .layout-mobile .nowPlayingBar-hidden {
+        -webkit-clip-path: inset(62px 24% 5px 24% round 26px);
+                clip-path: inset(62px 24% 5px 24% round 26px);
+        opacity: 0;
+        pointer-events: none;
+        transform: none;
+        transition: opacity 160ms ease-in 140ms, -webkit-clip-path 300ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: clip-path 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease-in 140ms;
+        transition: clip-path 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease-in 140ms, -webkit-clip-path 300ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: opacity 160ms ease-in 140ms, -webkit-clip-path 300ms var(--hadal-ease);
+        transition: clip-path 300ms var(--hadal-ease), opacity 160ms ease-in 140ms;
+        transition: clip-path 300ms var(--hadal-ease), opacity 160ms ease-in 140ms, -webkit-clip-path 300ms var(--hadal-ease);
+    }
+
+    /* The menus of the island open above it. */
+    .layout-mobile #app-remote-play-active-menu .MuiMenu-paper,
+    .layout-mobile #app-remote-play-menu .MuiMenu-paper,
+    .layout-mobile #app-sync-play-menu .MuiMenu-paper,
+    .layout-mobile #app-user-menu .MuiMenu-paper {
+        bottom: calc(0px + 72px) !important;
+        bottom: calc(var(--hadal-bottom) + 72px) !important;
+        left: 0 !important;
+        margin: 0 auto;
+        max-height: calc(100% - 100px);
+        right: 0 !important;
+        top: auto !important;
+        transform-origin: 50% 100% !important;
+        width: 280px;
+    }
+
+    html.layout-mobile .jn-panel {
+        bottom: calc(0px + 72px);
+        bottom: calc(var(--hadal-bottom) + 72px);
+        max-height: calc(100vh - 110px);
+        min-height: 0;
+        top: auto;
+        transform-origin: 50% 100%;
+    }
+
+    .layout-mobile .toastContainer,
+    .layout-mobile .jn-pop[data-layout="island"],
+    .layout-mobile .jn-pop[data-layout="toast"] {
+        bottom: calc(0px + 72px);
+        bottom: calc(var(--hadal-bottom) + 72px);
+        top: auto;
+    }
+
+    html.layout-mobile .jw-note.jw {
+        bottom: calc(0px + 72px);
+        bottom: calc(var(--hadal-bottom) + 72px);
+    }
+
+    .layout-mobile .docspinner {
+        bottom: calc(0px + 82px);
+        bottom: calc(var(--hadal-bottom) + 82px);
+        top: auto;
+    }
+
+    .layout-mobile .videoPlayerContainer ~ .docspinner {
+        bottom: auto;
+        top: 50%;
+    }
+
+    .layout-mobile .toast,
+    .layout-mobile .toast:last-child {
+        transform: translate3d(0, 58px, 0) scale(0.5);
+    }
+
+    .layout-mobile .toast.toastVisible {
+        transform: none;
+    }
+
+    /* A menu that rises from the bottom edge takes the place of the island and its colour. */
+    .layout-mobile .actionsheet-not-fullscreen {
+        background-color: #000000;
+        background-color: var(--hadal-island);
+        border-radius: 28px !important;
+        box-shadow: 0 0 0 1px #29292b !important;
+        box-shadow: 0 0 0 1px var(--hadal-island-line) !important;
+    }
+
+    @supports selector(:has(*)) {
+        .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .page {
+            padding-bottom: calc(0px + 152px) !important;
+            padding-bottom: calc(var(--hadal-bottom) + 152px) !important;
+        }
+
+        .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .toastContainer,
+        .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .jn-pop[data-layout="island"],
+        .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .jn-pop[data-layout="toast"],
+        html.layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .jw-note.jw {
+            bottom: calc(0px + 136px);
+            bottom: calc(var(--hadal-bottom) + 136px);
+        }
+
+        .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .alphaPicker-fixed {
+            transform: translate3d(0, -64px, 0);
+        }
+
+        /* Its outline would draw a second shape into the larger one. */
+        .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .MuiAppBar-root > .MuiToolbar-root:first-child > *,
+        .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .skinHeader:not(.osdHeader) .headerTop > * {
+            border-color: #000000;
+            border-color: var(--hadal-island);
+        }
+
+        .layout-mobile body:has(> .dialogBackdropOpened) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        .layout-mobile body:has(> .dialogBackdropOpened) .skinHeader:not(.osdHeader) .headerTop {
+            opacity: 0;
+            pointer-events: none;
+            transform: none;
+        }
+    }
+}
+
+@media (max-width: 599px) {
+    @supports selector(:has(*)) {
+        .layout-mobile .MuiAppBar-root:has(> .MuiToolbar-root + .MuiToolbar-root > .MuiStack-root) + div[aria-hidden] {
+            height: calc(0px + 98px) !important;
+            height: calc(var(--hadal-top) + 98px) !important;
+        }
+    }
+}
+
+@media (max-height: 480px) {
+    .layout-mobile .nowPlayingBar {
+        max-width: 640px;
+    }
+}
+
+/* Apps make the window smaller for the keyboard. Then the text field needs the room. */
+@media (max-width: 600px) and (max-height: 480px) {
+    @supports selector(:has(*)) {
+        .layout-mobile body:has(input:focus) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        .layout-mobile body:has(input:focus) .skinHeader:not(.osdHeader) .headerTop {
+            opacity: 0;
+            pointer-events: none;
+            transform: translate3d(0, 80px, 0);
+        }
+    }
+}
+
+/* The page moves under the thumb, so the island makes itself small; any touch brings it back. */
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference), (max-height: 480px) and (prefers-reduced-motion: no-preference) {
+    .layout-mobile .MuiAppBar-colorDefault > .MuiToolbar-root:first-child,
+    .layout-mobile .skinHeader.headroom--unpinned:not(.osdHeader) .headerTop {
+        transform: scale(0.9);
+    }
+
+    @-webkit-keyframes hadal-sheet-in {
+        from {
+            -webkit-clip-path: inset(calc(100% - 52px) 20% 0 20% round 26px);
+                    clip-path: inset(calc(100% - 52px) 20% 0 20% round 26px);
+        }
+
+        to {
+            -webkit-clip-path: inset(-1px -1px -1px -1px round 29px);
+                    clip-path: inset(-1px -1px -1px -1px round 29px);
+        }
+    }
+
+    @keyframes hadal-sheet-in {
+        from {
+            -webkit-clip-path: inset(calc(100% - 52px) 20% 0 20% round 26px);
+                    clip-path: inset(calc(100% - 52px) 20% 0 20% round 26px);
+        }
+
+        to {
+            -webkit-clip-path: inset(-1px -1px -1px -1px round 29px);
+                    clip-path: inset(-1px -1px -1px -1px round 29px);
+        }
+    }
+
+    @-webkit-keyframes hadal-sheet-out {
+        from {
+            -webkit-clip-path: inset(-1px -1px -1px -1px round 29px);
+                    clip-path: inset(-1px -1px -1px -1px round 29px);
+            opacity: 1;
+        }
+
+        60% {
+            opacity: 1;
+        }
+
+        to {
+            -webkit-clip-path: inset(calc(100% - 52px) 20% 0 20% round 26px);
+                    clip-path: inset(calc(100% - 52px) 20% 0 20% round 26px);
+            opacity: 0;
+        }
+    }
+
+    @keyframes hadal-sheet-out {
+        from {
+            -webkit-clip-path: inset(-1px -1px -1px -1px round 29px);
+                    clip-path: inset(-1px -1px -1px -1px round 29px);
+            opacity: 1;
+        }
+
+        60% {
+            opacity: 1;
+        }
+
+        to {
+            -webkit-clip-path: inset(calc(100% - 52px) 20% 0 20% round 26px);
+                    clip-path: inset(calc(100% - 52px) 20% 0 20% round 26px);
+            opacity: 0;
+        }
+    }
+
+    @-webkit-keyframes hadal-panel-in {
+        from {
+            -webkit-clip-path: inset(88% 22% 0 22% round 26px);
+                    clip-path: inset(88% 22% 0 22% round 26px);
+            opacity: 0;
+        }
+
+        30% {
+            opacity: 1;
+        }
+
+        to {
+            -webkit-clip-path: inset(0 0 0 0 round 34px);
+                    clip-path: inset(0 0 0 0 round 34px);
+            opacity: 1;
+        }
+    }
+
+    @keyframes hadal-panel-in {
+        from {
+            -webkit-clip-path: inset(88% 22% 0 22% round 26px);
+                    clip-path: inset(88% 22% 0 22% round 26px);
+            opacity: 0;
+        }
+
+        30% {
+            opacity: 1;
+        }
+
+        to {
+            -webkit-clip-path: inset(0 0 0 0 round 34px);
+                    clip-path: inset(0 0 0 0 round 34px);
+            opacity: 1;
+        }
+    }
+
+    @-webkit-keyframes hadal-panel-out {
+        to {
+            -webkit-clip-path: inset(88% 22% 0 22% round 26px);
+                    clip-path: inset(88% 22% 0 22% round 26px);
+            opacity: 0;
+        }
+    }
+
+    @keyframes hadal-panel-out {
+        to {
+            -webkit-clip-path: inset(88% 22% 0 22% round 26px);
+                    clip-path: inset(88% 22% 0 22% round 26px);
+            opacity: 0;
+        }
+    }
+}
 /* Media Bar Enhanced, a plugin that puts a slideshow on top of the home page. The picture melts
    into the blurred backdrop behind it, everything on it becomes part of the islands. */
 #slides-container .backdrop-container {

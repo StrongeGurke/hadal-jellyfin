@@ -4,6 +4,10 @@
  * derive transparent shades in browsers without color-mix().
  */
 :root {
+    /* What a phone keeps free at its edges; phone.css asks the browser. */
+    --hadal-bottom: 0px;
+    --hadal-top: 0px;
+
     /* Accent, R, G, B. One value drives highlights, progress, focus and selection. */
     --hadal-accent: 255, 255, 255;
     /* Text and icons on top of the accent: black on light accents, white on dark ones. */

@@ -150,15 +150,6 @@
     background: var(--hadal-line);
 }
 
-.toast {
-    background: var(--hadal-surface);
-    border-radius: 34px;
-    box-shadow: 0 0 0 1px var(--hadal-line), 0 10px 32px rgba(0, 0, 0, 0.6);
-    color: var(--hadal-text);
-    font-weight: 600;
-    transition: opacity var(--hadal-speed), transform 520ms var(--hadal-spring);
-}
-
 .filterButtonBubble {
     background: rgb(var(--hadal-accent));
     box-shadow: none;

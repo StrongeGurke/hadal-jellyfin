@@ -48,6 +48,9 @@ const OVERLAYS = [ 'drawer', 'userMenu', 'actionSheet', 'dialog', 'filter', 'now
 // Televisions show music on the queue page instead of in a bar.
 const skipped = (ui, profile, action) => (action === 'nowPlaying' && profile.startsWith('tv')) || action === 'drawer' && (profile.startsWith('tv') || (ui === 'modern' && !/phone|small|narrow|tablet|landscape/.test(profile)));
 
+// The sizes that get the island at the bottom.
+const PHONES = /^(phone|small|landscape)$/;
+
 /** Collects everything a page must not do. */
 function watch(page, server) {
     const problems = [];
@@ -252,6 +255,7 @@ async function island(browser, server, all, ui, profile, signedIn = true) {
                     gap: Math.max(0, ...boxes.slice(1).map((box, index) => Math.abs(box.left - boxes[index].right))),
                     lines: [ ...new Set(parts.map(element => getComputedStyle(element).borderTopWidth)) ].join(' '),
                     heights: [ ...new Set(boxes.map(box => Math.round(box.height))) ].length,
+                    above: boxes[0].top, below: window.innerHeight - boxes[0].bottom,
                     left: boxes[0].left, right: document.documentElement.clientWidth - boxes[boxes.length - 1].right
                 };
             }, { modern: ui === 'modern', signedIn });
@@ -262,6 +266,108 @@ async function island(browser, server, all, ui, profile, signedIn = true) {
             if (found.gap > 0.6 || found.heights > 1) problems.push(`${where}: the parts do not form one shape (gap ${found.gap}, ${found.heights} heights)`);
             if (Math.abs(found.left - found.right) > 2) problems.push(`${where}: ${found.left} left, ${found.right} right of it`);
             if (found.left < 0) problems.push(`${where}: wider than the window`);
+            // The page of a phone may be scrolled, which makes the island a tenth smaller.
+            const distance = PHONES.test(profile) ? found.below : found.above;
+            // On televisions the classic header leaves with the page, on tablets it hides while scrolling down.
+            if (!(y && ui === 'classic' && /^(tv|tablet)/.test(profile)) && (distance < 5 || distance > 20)) problems.push(`${where}: ${distance} from the ${PHONES.test(profile) ? 'bottom' : 'top'} edge`);
+        }
+        return problems;
+    }, page);
+    await context.close();
+}
+
+/** On a phone the island is in reach of the thumb, so it shares the bottom edge with music, menus and the end of the page. */
+async function thumb(browser, server, all, ui, profile) {
+    const context = await openContext(browser, server, profile, { ui, engine });
+    const bar = ui === 'modern' ? 'header.MuiAppBar-root .MuiToolbar-root' : '.skinHeader .headerTop';
+    const state = page => page.evaluate(selector => {
+        const island = document.querySelector(selector);
+        const buttons = [ ...island.querySelectorAll('button, a') ].map(button => button.getBoundingClientRect()).filter(box => box.width);
+        const boxes = [ ...island.children ].map(part => part.getBoundingClientRect()).filter(box => box.width);
+        return {
+            covered: buttons.filter(box => !island.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2))).length,
+            opacity: Number(getComputedStyle(island).opacity),
+            left: boxes[0].left, right: boxes[boxes.length - 1].right, top: boxes[0].top, bottom: boxes[0].bottom
+        };
+    }, bar);
+    let page = await context.newPage();
+    await check(`${server.version} ${ui} ${profile} the island within reach of the thumb`, async () => {
+        const problems = [];
+        for (const view of [ 'home', 'movies', 'livetv', 'movie', 'settings' ]) {
+            await visit(page, all[view]);
+            await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+            await page.waitForTimeout(700);
+            const { top, covered } = await state(page);
+            const last = await page.evaluate(() => Math.max(...[ ...document.querySelectorAll('.page:not(.hide) .card, .page:not(.hide) .listItem') ].map(card => card.getBoundingClientRect().bottom)));
+            if (last > top) problems.push(`${view}: the end of the page stays behind the island (${Math.round(last)} below ${Math.round(top)})`);
+            // This is how plugins find out whether they can put a button into it.
+            if (!await page.evaluate(selector => document.querySelector(selector).offsetParent, bar)) problems.push(`${view}: plugins take the island for hidden`);
+            const [ row, start ] = await page.evaluate(() => {
+                window.scrollTo(0, 0);
+                const row = document.querySelector('header.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root');
+                return [ row ? row.getBoundingClientRect().bottom : 0, document.querySelector('.page:not(.hide)').getBoundingClientRect().top ];
+            });
+            if (row && (start < row || start > row + 24)) problems.push(`${view}: the page starts at ${start}, the row above it ends at ${row}`);
+            if (covered) problems.push(`${view}: ${covered} buttons of the island are covered`);
+        }
+        await ACTIONS.actionSheet(page, all);
+        if ((await state(page)).opacity !== 0) problems.push('it stays in front of a menu');
+        await page.mouse.click(5, 5);
+        await page.waitForSelector('.actionSheet', { state: 'detached' });
+        await page.waitForTimeout(700);
+        const after = await state(page);
+        if (after.opacity !== 1 || after.covered) problems.push('it does not come back after a menu');
+        return problems;
+    }, page);
+    await page.close();
+    // The WebKit for Linux cannot play the music of the test library.
+    if (engine !== 'webkit') {
+        page = await context.newPage();
+        await check(`${server.version} ${ui} ${profile} music and the island are one shape`, async () => {
+            const problems = [];
+            await ACTIONS.nowPlaying(page, all);
+            const found = await state(page);
+            const music = await page.evaluate(() => {
+                const { left, right, top, bottom } = document.querySelector('.nowPlayingBar').getBoundingClientRect();
+                const play = document.querySelector('.nowPlayingBar .playPauseButton').getBoundingClientRect();
+                return { left, right, top, bottom, play: play.bottom };
+            });
+            if (found.covered) problems.push(`${found.covered} buttons of the island are covered`);
+            if (music.left > found.left || music.right < found.right || music.bottom < found.bottom || music.top > found.top) problems.push('the island sticks out of the music');
+            if (music.play > found.top) problems.push('the island covers the controls');
+            return problems;
+        }, page);
+        await page.close();
+    }
+    await context.close();
+}
+
+/** Messages come out of the island and stay inside the window, and it answers to a dialog. */
+async function answers(browser, server, all, ui, profile) {
+    const context = await openContext(browser, server, profile, { ui, engine });
+    const page = await context.newPage();
+    await check(`${server.version} ${ui} ${profile} messages and the loading sign belong to the island`, async () => {
+        const problems = [];
+        await visit(page, all.home);
+        await page.evaluate(() => {
+            const container = document.createElement('div');
+            container.className = 'toastContainer';
+            container.innerHTML = `<div class="toast">${'A message that is a little longer. '.repeat(2)}</div>`;
+            document.body.append(container);
+            document.querySelector('.docspinner').classList.add('mdlSpinnerActive');
+        });
+        await page.waitForTimeout(100);
+        await page.evaluate(() => document.querySelector('.toast').classList.add('toastVisible'));
+        await page.waitForTimeout(900);
+        const { toast, sign, width, height } = await page.evaluate(() => ({
+            toast: document.querySelector('.toast').getBoundingClientRect().toJSON(),
+            sign: document.querySelector('.docspinner').getBoundingClientRect().toJSON(),
+            width: document.documentElement.clientWidth, height: window.innerHeight
+        }));
+        for (const [ name, box ] of Object.entries({ toast, sign })) {
+            const distance = PHONES.test(profile) ? height - box.bottom : box.top;
+            if (Math.abs(box.left + box.right - width) > 4) problems.push(`the ${name} is not in the middle`);
+            if (distance < 62 || distance > 100 || box.left < 0) problems.push(`the ${name} is ${Math.round(distance)} from the edge`);
         }
         return problems;
     }, page);
@@ -358,6 +464,8 @@ for (const version of option('versions', '12,10.11').split(',')) {
                 if (/^(desktop|small|tablet)$/.test(profile)) jobs.push(() => pluginButton(browser, server, all, ui, profile));
                 jobs.push(() => island(browser, server, all, ui, profile));
                 jobs.push(() => island(browser, server, all, ui, profile, false));
+                if (PHONES.test(profile)) jobs.push(() => thumb(browser, server, all, ui, profile));
+                if (/^(desktop|phone|tv)$/.test(profile)) jobs.push(() => answers(browser, server, all, ui, profile));
                 if (/^(desktop|phone|tv)$/.test(profile)) jobs.push(() => backdrops(browser, server, all, ui, profile));
                 if (/^(desktop|tv)$/.test(profile)) jobs.push(() => keyboard(browser, server, all, ui, profile));
             }
