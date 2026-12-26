@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.3.1] - 2026-12-26
+
+### Fixed
+
+- On the sign-in page and the other pages without a user, the right half of the island was missing. It is now closed on both sides and holds only the sign of the server, or its name.
+- On phones, the letters beside a library covered the edge of the posters.
+- While a button of a plugin slipped into the island, the page showed through for a moment, longest on slow devices.
+- On televisions below 1600 pixels, the island of the home page had a hole behind the sign of the server.
+
+### Added
+
+- The [installation guide](docs/installation.md#without-the-short-flash-at-the-start) shows how to load the theme before Jellyfin draws its own header.
+- The theme was tried in the official Android app, in Jellyfin Desktop and in Jellyfin Media Player, and in Chrome 70, 79, 87 and 94 for televisions. [Compatibility](docs/compatibility.md) has the details.
+- Tests for pages without a user, for round ends of the island, for holes in it and for posters below the letters. `--only` runs a part of the end-to-end tests.
+
 ## [2.3.0] - 2026-12-26
 
 ### Changed
@@ -109,6 +124,7 @@ First release of Hadal, the successor of [Abyss](https://github.com/AumGupta/aby
 
 - The Spotlight banner and the installers, because they replace files of the web client.
 
+[2.3.1]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.3.1
 [2.3.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.3.0
 [2.2.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.2.0
 [2.1.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.1.0

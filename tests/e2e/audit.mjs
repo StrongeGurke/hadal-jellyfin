@@ -73,6 +73,14 @@ export function audit(page, { view }) {
             if (ratio < (large ? 3 : 4.5)) problems.push(`contrast ${ratio.toFixed(2)} for "${walker.currentNode.nodeValue.trim().slice(0, 24)}" in ${describe(element)}`);
         }
 
+        // The letters beside a library must not lie on its posters.
+        const letters = elements.find(element => element.matches('.alphaPicker-fixed-right .MuiToggleButtonGroup-root, .alphaPicker-fixed-right.alphaPicker-vertical'));
+        if (letters && [ 'movies', 'shows' ].includes(name)) {
+            const strip = letters.getBoundingClientRect();
+            const covered = elements.find(element => element.matches('.card .cardScalable') && element.getBoundingClientRect().right > strip.left && element.getBoundingClientRect().left < strip.right);
+            if (covered) problems.push(`the letters cover posters by ${(covered.getBoundingClientRect().right - strip.left).toFixed(1)} px`);
+        }
+
         const current = document.querySelector('.itemDetailPage:not(.hide)');
         if (current && [ 'movie', 'show', 'season', 'episode', 'album', 'artist', 'person', 'playlist', 'collection' ].includes(name)) {
             const poster = current.querySelector('.detailImageContainer .card');

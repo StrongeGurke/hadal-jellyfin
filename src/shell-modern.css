@@ -195,6 +195,19 @@
     color: var(--hadal-muted);
 }
 
+/* Phones leave it little room beside the posters. */
+@media (max-width: 600px) {
+    .alphaPicker-fixed-right .MuiToggleButtonGroup-vertical {
+        margin-right: -2px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .alphaPicker-fixed-right .MuiToggleButton-root {
+        width: 1.4em;
+    }
+}
+
 .alphaPicker-fixed-right .MuiToggleButton-root:hover,
 .alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected {
     background-color: rgb(var(--hadal-accent));

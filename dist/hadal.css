@@ -1,4 +1,4 @@
-/*! Hadal 2.3.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
+/*! Hadal 2.3.1 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
 /*
  * Design tokens. Every value here can be overridden after the @import line in the
  * custom CSS field. Tokens marked "R, G, B" hold bare channels, so that the theme can
@@ -833,6 +833,19 @@ a[data-role="button"],
     width: 1.9em;
     color: #a1a1a6;
     color: var(--hadal-muted);
+}
+
+/* Phones leave it little room beside the posters. */
+@media (max-width: 600px) {
+    .alphaPicker-fixed-right .MuiToggleButtonGroup-vertical {
+        margin-right: -2px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .alphaPicker-fixed-right .MuiToggleButton-root {
+        width: 1.4em;
+    }
 }
 
 .alphaPicker-fixed-right .MuiToggleButton-root:hover,
@@ -3328,6 +3341,39 @@ html .jw .jw-btn {
     }
 }
 
+/* Without a user there is nothing on the right, for example on the sign-in page. Then the left
+   part is the whole island, also in a wide window. */
+.skinHeader.noHeaderRight .headerTop {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.skinHeader.noHeaderRight .headerLeft {
+    background-color: #000000;
+    background-color: var(--hadal-island);
+    border-radius: 26px;
+    border-width: 1px !important;
+    flex-grow: 0;
+    padding: 0 6px !important;
+}
+
+.skinHeader.noHeaderRight .pageTitleWithLogo {
+    background-position: center;
+    margin: 0 12px;
+    max-width: none;
+    width: 104px;
+}
+
+/* Televisions show only the sign, but Jellyfin keeps the room for the whole name. */
+.layout-tv .skinHeader .headerLeft .pageTitleWithDefaultLogo {
+    margin: 0 10px 0 5px;
+    width: 28px;
+}
+
+.layout-tv .skinHeader.noHeaderRight .headerLeft .pageTitleWithDefaultLogo {
+    margin: 0 5px;
+}
+
 /* Modern interface */
 .MuiAppBar-root,
 .MuiAppBar-root > .MuiToolbar-root {
@@ -3518,6 +3564,54 @@ html .jw .jw-btn {
     font-size: 0;
     margin: 0;
     opacity: 0;
+}
+
+/* Without a user there are no tools, and only the sign of the server is left. */
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child:empty {
+    min-width: 26px;
+}
+
+/* Browsers without :has() cannot leave the empty part out, so the sign reaches over into it. */
+@supports not selector(:has(*)) {
+    .MuiAppBar-root .MuiStack-root > .MuiButton-text:only-child {
+        -webkit-column-gap: 8px;
+                column-gap: 8px;
+        font-size: 14px !important;
+        margin: 0 -19px 0 0;
+        overflow: visible;
+    }
+
+    [dir="rtl"] .MuiAppBar-root .MuiStack-root > .MuiButton-text:only-child {
+        margin: 0 0 0 -19px;
+    }
+
+    .MuiAppBar-root .MuiStack-root > .MuiButton-text:only-child .MuiButton-startIcon > * {
+        margin: 0 !important;
+    }
+}
+
+@supports selector(:has(*)) {
+    .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child:empty {
+        display: none;
+    }
+
+    .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiBox-root:last-child:empty) > .MuiStack-root {
+        border-radius: 26px;
+        border-width: 1px;
+        padding: 0 5px;
+    }
+
+    .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiBox-root:last-child:empty) > .MuiStack-root > .MuiButton-text:only-child {
+        /* Jellyfin knows the name of the server only after a while, and a gap needs a name. */
+        -webkit-column-gap: 8px;
+                column-gap: 8px;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiBox-root:last-child:empty) > .MuiStack-root > .MuiButton-text:only-child .MuiButton-startIcon > * {
+        margin: 0;
+    }
 }
 
 /* As soon as the page is scrolled, or on smaller windows, it draws together: the names make way
@@ -3860,35 +3954,31 @@ html .jw .jw-btn {
     }
 }
 
+/* A new part is black from the first moment. If it faded in, the page would show through the island. */
 @-webkit-keyframes hadal-join {
     from {
         -webkit-clip-path: inset(0);
                 clip-path: inset(0);
         max-width: 0;
-        opacity: 0;
     }
 
     to {
         -webkit-clip-path: inset(0);
                 clip-path: inset(0);
         max-width: 48px;
-        opacity: 1;
     }
 }
-
 @keyframes hadal-join {
     from {
         -webkit-clip-path: inset(0);
                 clip-path: inset(0);
         max-width: 0;
-        opacity: 0;
     }
 
     to {
         -webkit-clip-path: inset(0);
                 clip-path: inset(0);
         max-width: 48px;
-        opacity: 1;
     }
 }
 
@@ -3897,14 +3987,12 @@ html .jw .jw-btn {
         -webkit-clip-path: inset(0);
                 clip-path: inset(0);
         max-width: 0;
-        opacity: 0;
     }
 
     to {
         -webkit-clip-path: inset(0);
                 clip-path: inset(0);
         max-width: 260px;
-        opacity: 1;
     }
 }
 
@@ -3913,14 +4001,24 @@ html .jw .jw-btn {
         -webkit-clip-path: inset(0);
                 clip-path: inset(0);
         max-width: 0;
-        opacity: 0;
     }
 
     to {
         -webkit-clip-path: inset(0);
                 clip-path: inset(0);
         max-width: 260px;
-        opacity: 1;
+    }
+}
+
+@-webkit-keyframes hadal-join-sign {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes hadal-join-sign {
+    from {
+        opacity: 0;
     }
 }
 
@@ -3934,6 +4032,11 @@ html .jw .jw-btn {
             animation: hadal-join 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
     -webkit-animation: hadal-join 520ms var(--hadal-ease) backwards;
             animation: hadal-join 520ms var(--hadal-ease) backwards;
+}
+
+.MuiAppBar-root > .MuiToolbar-root:first-child > .headerButton > .material-icons {
+    -webkit-animation: hadal-join-sign 420ms ease-out 100ms backwards;
+            animation: hadal-join-sign 420ms ease-out 100ms backwards;
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child > .je-header-actions-host {

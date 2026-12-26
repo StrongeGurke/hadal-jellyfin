@@ -18,13 +18,28 @@ Browsers ignore an `@import` that comes after other rules. Your own additions be
 | Address | Behaviour |
 |---|---|
 | `hadal-jellyfin@2` | Follows every 2.x release. The CDN picks up a new one within a day, browsers may keep the old file for up to a week. |
-| `hadal-jellyfin@2.3.0` | Never changes. |
+| `hadal-jellyfin@2.3.1` | Never changes. |
 
 Every device that opens Jellyfin then loads this one file from jsDelivr.
 
 ## Without a CDN
 
-Copy the content of [`dist/hadal.min.css`](https://raw.githubusercontent.com/StrongeGurke/hadal-jellyfin/v2.3.0/dist/hadal.min.css) into the **Custom CSS code** field instead of the line above. Nothing is loaded from outside your server then. This also helps on networks without internet access. To update, replace the text.
+Copy the content of [`dist/hadal.min.css`](https://raw.githubusercontent.com/StrongeGurke/hadal-jellyfin/v2.3.1/dist/hadal.min.css) into the **Custom CSS code** field instead of the line above. Nothing is loaded from outside your server then. This also helps on networks without internet access. To update, replace the text.
+
+## Without the short flash at the start
+
+Jellyfin asks for the custom CSS only after it has drawn its own header, so that header is visible for a moment, about 0.2 to 0.7 seconds in a test. A stylesheet cannot change that. If you use the plugin [JavaScript Injector](https://github.com/n00bcodr/Jellyfin-JavaScript-Injector), add this script to it, enabled and without *Requires authentication*:
+
+```js
+const theme = document.createElement('link');
+theme.rel = 'stylesheet';
+theme.href = 'https://cdn.jsdelivr.net/gh/StrongeGurke/hadal-jellyfin@2/dist/hadal.min.css';
+document.head.append(theme);
+```
+
+The theme is then there before the header is. Keep the line in **Custom CSS code** as well: your own variables belong there, and clients that bring their own copy of the web interface only read that field.
+
+This is optional and was tested with JavaScript Injector 4.2.0 on Jellyfin 12.4 in Chromium.
 
 ## Updating from 1.x
 

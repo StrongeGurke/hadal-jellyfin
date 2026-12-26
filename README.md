@@ -25,7 +25,7 @@ Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by
 
 3. Save, then reload the page. Jellyfin 12 remembers the old CSS for up to a minute.
 
-`@2` follows every 2.x release. Use `@2.3.0` to stay on one version. If you do not want your devices to contact a CDN, or are coming from Abyss, see the [installation guide](docs/installation.md). If you already use `@1`, change it to `@2` to get the new design.
+`@2` follows every 2.x release. Use `@2.3.1` to stay on one version. If you do not want your devices to contact a CDN, or are coming from Abyss, see the [installation guide](docs/installation.md). If you already use `@1`, change it to `@2` to get the new design.
 
 ## What it does
 
@@ -51,11 +51,13 @@ Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by
 |---|---|---|
 | Chromium 159: desktop, tablet, phone and TV layouts | tested | tested |
 | Firefox 159: desktop, tablet, phone and TV layouts | tested | not tested |
-| WebKit 27.2: desktop, tablet, phone and TV layouts | tested, except video playback on phones | not tested |
-| Chrome 64: TV layout | tested, main pages | not tested |
+| WebKit 27.2: desktop, tablet, phone and TV layouts | tested, except HLS video on phones | not tested |
+| Chrome 64, 70, 79, 87 and 94: TV layout | tested, main pages | not tested |
+| Android app 2.7.3, in an emulator | tested, main pages | not tested |
+| Jellyfin Desktop 2.1.0-pre2 and Jellyfin Media Player 1.12.0, for Linux | tested, main pages | not tested |
 | Chrome 56: TV layout | tested, main pages | tested, main pages |
 
-These are browser engines in containers, not physical devices. **No real television, phone or native app has been tested yet.** Jellyfin versions before 10.11 are not supported.
+These are browser engines and apps in containers and an emulator. **No physical television or phone has been tested yet.** Jellyfin versions before 10.11 are not supported.
 
 What that means for Android, iOS, Android TV, webOS, Tizen and the desktop player, and what a CSS theme cannot reach, is written down in [compatibility](docs/compatibility.md). Reports from real devices are welcome.
 

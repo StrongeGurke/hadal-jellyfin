@@ -20,12 +20,15 @@ const work = resolve(option('work', join(tmpdir(), 'hadal-tests')));
 const engine = option('engine', 'chromium');
 const reuse = words.includes('--reuse');
 const profiles = option('profiles', Object.keys(PROFILES).join(',')).split(',');
+// --only "island" runs just the checks with that in their name.
+const only = new RegExp(option('only', ''));
 // Another stylesheet can be put through the same checks with --css.
 const css = readFileSync(option('css', fileURLToPath(new URL('../../dist/hadal.min.css', import.meta.url))), 'utf8');
 mkdirSync(work, { recursive: true });
 
 const results = [];
 async function check(name, run, page) {
+    if (!only.test(name)) return;
     const started = Date.now();
     try {
         const problems = await run();
@@ -83,11 +86,16 @@ async function layout(browser, server, all, ui, profile) {
 
 async function keyboard(browser, server, all, ui, profile) {
     const context = await openContext(browser, server, profile, { ui, engine });
-    const page = await context.newPage();
+    let page = await context.newPage();
     const tv = profile.startsWith('tv');
     await check(`${server.version} ${ui} ${profile} keyboard focus`, async () => {
         const problems = [];
         for (const view of [ 'home', 'movies', 'movie', 'display' ]) {
+            if (engine === 'webkit') {
+                // WebKit forgets where the focus was when Jellyfin changes the page, with and without a theme.
+                await page.close();
+                page = await context.newPage();
+            }
             await visit(page, all[view]);
             const seen = new Set();
             for (const key of tv ? [ 'ArrowDown', 'ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowUp' ] : Array(14).fill('Tab')) {
@@ -178,18 +186,29 @@ async function pluginButton(browser, server, all, ui, profile) {
             button.className = 'headerButton headerButtonRight paper-icon-button-light';
             button.innerHTML = '<span class="material-icons star" aria-hidden="true"></span>';
             host.insertBefore(button, host.lastElementChild);
-            // New buttons glide into the bar. What counts is where they end up.
+            // While a part glides in, the page must not show through the island.
+            const holes = [];
+            for (const animation of modern ? button.getAnimations() : []) {
+                animation.pause();
+                for (const time of [ 0, 60, 200, 400 ]) {
+                    animation.currentTime = time;
+                    const now = getComputedStyle(button);
+                    if (now.opacity !== '1' || now.backgroundColor !== 'rgb(0, 0, 0)') holes.push(time);
+                }
+            }
+            // What counts is where the button ends up.
             for (const animation of button.getAnimations()) animation.finish();
             const box = element => {
                 const { width, height, top } = element.getBoundingClientRect();
                 return { width, height, middle: top + (height / 2) };
             };
-            return { own: box(button), other: box(host.querySelector(modern ? '.MuiIconButton-root' : '.headerSearchButton, .headerCastButton')), outside: [ ...host.children ].map(element => element.getBoundingClientRect()).filter(rect => rect.width && (rect.left < 0 || rect.right > window.innerWidth)).length };
+            return { holes, own: box(button), other: box(host.querySelector(modern ? '.MuiIconButton-root' : '.headerSearchButton, .headerCastButton')), outside: [ ...host.children ].map(element => element.getBoundingClientRect()).filter(rect => rect.width && (rect.left < 0 || rect.right > window.innerWidth)).length };
         }, ui === 'modern');
         const problems = [];
         if (Math.abs(found.own.width - found.other.width) > 6) problems.push(`width ${found.own.width} beside ${found.other.width}`);
         if (Math.abs(found.own.height - found.other.height) > 3) problems.push(`height ${found.own.height} beside ${found.other.height}`);
         if (Math.abs(found.own.middle - found.other.middle) > 1.5) problems.push('not on one line with the other buttons');
+        if (found.holes.length) problems.push(`the page shows through a new part after ${found.holes.join(', ')} ms`);
         if (found.outside) problems.push(`${found.outside} buttons outside the window`);
         return problems;
     }, page);
@@ -197,37 +216,47 @@ async function pluginButton(browser, server, all, ui, profile) {
 }
 
 /** Everything in the header is one black shape in the middle, on every page and while it is scrolled. */
-async function island(browser, server, all, ui, profile) {
-    const context = await openContext(browser, server, profile, { ui, engine });
+async function island(browser, server, all, ui, profile, signedIn = true) {
+    const context = await openContext(browser, server, profile, { ui, engine, signedIn });
     const page = await context.newPage();
-    await check(`${server.version} ${ui} ${profile} one island in the middle`, async () => {
+    await check(`${server.version} ${ui} ${profile} one island in the middle${signedIn ? '' : ', signed out'}`, async () => {
         const problems = [];
-        for (const [ view, y ] of [ [ 'home', 0 ], [ 'home', 400 ], [ 'movies', 0 ], [ 'movies', 400 ], [ 'movie', 0 ], [ 'settings', 0 ] ]) {
-            await visit(page, all[view]);
+        const places = signedIn ? [ [ 'home', 0 ], [ 'home', 400 ], [ 'movies', 0 ], [ 'movies', 400 ], [ 'movie', 0 ], [ 'settings', 0 ] ] : [ [ 'login', 0 ], [ 'forgotpassword', 0 ] ];
+        for (const [ view, y ] of places) {
+            await visit(page, all[view] || `/${view}`);
             await page.evaluate(top => window.scrollTo(0, top), y);
             await page.waitForTimeout(700);
-            const found = await page.evaluate(modern => {
+            const found = await page.evaluate(({ modern, signedIn }) => {
                 const bar = document.querySelector(modern ? 'header.MuiAppBar-root .MuiToolbar-root' : '.skinHeader .headerTop');
                 // Jellyfin Enhanced brings a part along whose name comes from the classic interface.
-                if (modern && !bar.querySelector('.headerRight')) {
+                if (modern && signedIn && !bar.querySelector('.headerRight')) {
                     const part = document.createElement('div');
                     part.className = 'headerRight je-header-actions-host';
                     part.innerHTML = '<button class="headerButton headerButtonRight paper-icon-button-light"></button>';
                     bar.insertBefore(part, bar.lastElementChild);
                     for (const animation of part.getAnimations()) animation.finish();
                 }
-                const whole = !modern && window.innerWidth >= 1600;
+                const whole = !modern && signedIn && window.innerWidth >= 1600;
                 const parts = (whole ? [ bar ] : [ ...bar.children ]).filter(element => element.getBoundingClientRect().width);
                 const boxes = parts.map(element => element.getBoundingClientRect());
+                // A browser shrinks corners that do not fit, so a narrow part would look cut off.
+                const corner = (element, side) => {
+                    const style = getComputedStyle(element);
+                    const { width } = element.getBoundingClientRect();
+                    const [ left, right ] = [ parseFloat(style.borderTopLeftRadius), parseFloat(style.borderTopRightRadius) ];
+                    return Math.round((side === 'left' ? left : right) * Math.min(1, width / (left + right || 1)));
+                };
                 return {
+                    corners: [ corner(parts[0], 'left'), corner(parts[parts.length - 1], 'right') ],
                     colours: [ ...new Set(parts.map(element => getComputedStyle(element).backgroundColor)) ].join(' '),
                     gap: Math.max(0, ...boxes.slice(1).map((box, index) => Math.abs(box.left - boxes[index].right))),
                     lines: [ ...new Set(parts.map(element => getComputedStyle(element).borderTopWidth)) ].join(' '),
                     heights: [ ...new Set(boxes.map(box => Math.round(box.height))) ].length,
                     left: boxes[0].left, right: document.documentElement.clientWidth - boxes[boxes.length - 1].right
                 };
-            }, ui === 'modern');
+            }, { modern: ui === 'modern', signedIn });
             const where = `${view} at ${y}`;
+            if (Math.min(...found.corners) < 25) problems.push(`${where}: an end is not round (${found.corners})`);
             if (found.colours !== 'rgb(0, 0, 0)') problems.push(`${where}: colours ${found.colours}`);
             if (found.lines !== '1px') problems.push(`${where}: outline ${found.lines}`);
             if (found.gap > 0.6 || found.heights > 1) problems.push(`${where}: the parts do not form one shape (gap ${found.gap}, ${found.heights} heights)`);
@@ -328,6 +357,7 @@ for (const version of option('versions', '12,10.11').split(',')) {
                 if (profile === 'desktop') jobs.push(() => hover(browser, server, all, ui));
                 if (/^(desktop|small|tablet)$/.test(profile)) jobs.push(() => pluginButton(browser, server, all, ui, profile));
                 jobs.push(() => island(browser, server, all, ui, profile));
+                jobs.push(() => island(browser, server, all, ui, profile, false));
                 if (/^(desktop|phone|tv)$/.test(profile)) jobs.push(() => backdrops(browser, server, all, ui, profile));
                 if (/^(desktop|tv)$/.test(profile)) jobs.push(() => keyboard(browser, server, all, ui, profile));
             }

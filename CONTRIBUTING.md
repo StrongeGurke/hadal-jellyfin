@@ -19,6 +19,7 @@ Rules that `npm run check` enforces:
 npx playwright install chromium
 npm run test:e2e
 npm run test:e2e -- --versions 12 --profiles phone,tv
+npm run test:e2e -- --versions 12 --only island
 ```
 
 This generates a small library, starts Jellyfin in containers that are limited to one CPU and 1.2 GB of memory, have no internet access and publish no ports, and removes them afterwards. It never needs an existing server. Linux with Docker is required.

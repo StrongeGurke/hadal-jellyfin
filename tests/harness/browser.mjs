@@ -55,6 +55,18 @@ export async function openContext(browser, server, profileName, { ui = 'classic'
             await route.fulfill({ response, json: { ...await response.json(), CustomCss: css } });
         });
     }
+    if (engine === 'webkit' && isMobile) {
+        // Jellyfin sends HLS to an iPhone. Only WebKit on Apple systems plays that by itself, so the test gets the file instead.
+        await context.route('**/PlaybackInfo*', async route => {
+            const response = await route.fetch();
+            const info = await response.json();
+            for (const source of info.MediaSources || []) {
+                source.SupportsDirectPlay = true;
+                delete source.TranscodingUrl;
+            }
+            await route.fulfill({ response, json: info });
+        });
+    }
     return context;
 }
 

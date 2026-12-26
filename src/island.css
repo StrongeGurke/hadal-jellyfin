@@ -151,6 +151,39 @@
     }
 }
 
+/* Without a user there is nothing on the right, for example on the sign-in page. Then the left
+   part is the whole island, also in a wide window. */
+.skinHeader.noHeaderRight .headerTop {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.skinHeader.noHeaderRight .headerLeft {
+    background-color: var(--hadal-island);
+    border-radius: 26px;
+    border-width: 1px !important;
+    -webkit-flex-grow: 0;
+    flex-grow: 0;
+    padding: 0 6px !important;
+}
+
+.skinHeader.noHeaderRight .pageTitleWithLogo {
+    background-position: center;
+    margin: 0 12px;
+    max-width: none;
+    width: 104px;
+}
+
+/* Televisions show only the sign, but Jellyfin keeps the room for the whole name. */
+.layout-tv .skinHeader .headerLeft .pageTitleWithDefaultLogo {
+    margin: 0 10px 0 5px;
+    width: 28px;
+}
+
+.layout-tv .skinHeader.noHeaderRight .headerLeft .pageTitleWithDefaultLogo {
+    margin: 0 5px;
+}
+
 /* Modern interface */
 .MuiAppBar-root,
 .MuiAppBar-root > .MuiToolbar-root {
@@ -328,6 +361,52 @@
     font-size: 0;
     margin: 0;
     opacity: 0;
+}
+
+/* Without a user there are no tools, and only the sign of the server is left. */
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child:empty {
+    min-width: 26px;
+}
+
+/* Browsers without :has() cannot leave the empty part out, so the sign reaches over into it. */
+@supports not selector(:has(*)) {
+    .MuiAppBar-root .MuiStack-root > .MuiButton-text:only-child {
+        column-gap: 8px;
+        font-size: 14px !important;
+        margin: 0 -19px 0 0;
+        overflow: visible;
+    }
+
+    [dir="rtl"] .MuiAppBar-root .MuiStack-root > .MuiButton-text:only-child {
+        margin: 0 0 0 -19px;
+    }
+
+    .MuiAppBar-root .MuiStack-root > .MuiButton-text:only-child .MuiButton-startIcon > * {
+        margin: 0 !important;
+    }
+}
+
+@supports selector(:has(*)) {
+    .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child:empty {
+        display: none;
+    }
+
+    .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiBox-root:last-child:empty) > .MuiStack-root {
+        border-radius: 26px;
+        border-width: 1px;
+        padding: 0 5px;
+    }
+
+    .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiBox-root:last-child:empty) > .MuiStack-root > .MuiButton-text:only-child {
+        /* Jellyfin knows the name of the server only after a while, and a gap needs a name. */
+        column-gap: 8px;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .MuiAppBar-root > .MuiToolbar-root:first-child:has(> .MuiBox-root:last-child:empty) > .MuiStack-root > .MuiButton-text:only-child .MuiButton-startIcon > * {
+        margin: 0;
+    }
 }
 
 /* As soon as the page is scrolled, or on smaller windows, it draws together: the names make way
@@ -643,17 +722,16 @@
     }
 }
 
+/* A new part is black from the first moment. If it faded in, the page would show through the island. */
 @keyframes hadal-join {
     from {
         clip-path: inset(0);
         max-width: 0;
-        opacity: 0;
     }
 
     to {
         clip-path: inset(0);
         max-width: 48px;
-        opacity: 1;
     }
 }
 
@@ -661,13 +739,17 @@
     from {
         clip-path: inset(0);
         max-width: 0;
-        opacity: 0;
     }
 
     to {
         clip-path: inset(0);
         max-width: 260px;
-        opacity: 1;
+    }
+}
+
+@keyframes hadal-join-sign {
+    from {
+        opacity: 0;
     }
 }
 
@@ -677,6 +759,10 @@
 
 .MuiAppBar-root > .MuiToolbar-root:first-child > .headerButton {
     animation: hadal-join 520ms var(--hadal-ease) backwards;
+}
+
+.MuiAppBar-root > .MuiToolbar-root:first-child > .headerButton > .material-icons {
+    animation: hadal-join-sign 420ms ease-out 100ms backwards;
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child > .je-header-actions-host {

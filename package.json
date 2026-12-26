@@ -1,6 +1,6 @@
 {
   "name": "hadal-jellyfin",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "private": true,
   "description": "A calm, fast and compatible dark theme for Jellyfin 10.11 and 12. Successor of Abyss.",
   "license": "MIT",
