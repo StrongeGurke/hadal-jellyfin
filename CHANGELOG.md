@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.4.0] - 2026-12-26
+
+### Changed
+
+- On phones, upright and on their side, the island floats at the bottom edge, within reach of the thumb. The page starts at the top instead. The video player keeps its header, because its controls are at the bottom.
+- Music makes the island on a phone grow: cover, title and controls open out of its shape and stay one piece with it.
+- Menus on a phone unfold from the shape of the island, which makes room for them. The user menu, SyncPlay, the list of remote players and the list of JellyNotify open above it.
+- Short messages come out of the island and go back into it, on every device. Before, they appeared in a corner.
+- While something loads, a small drop with the loading sign comes off the island instead of a wheel in the middle of the page. Short loads do not show it at all, and during playback the sign stays in the middle.
+- The island gives way under a finger or a click, leans towards a menu it opens, steps back behind dialogs, and on phones makes itself a little smaller while the page is scrolled. All of it moves with transform, opacity and clip-path, and none of it with reduced motion.
+- In the classic interface on phones only the tabs hide while scrolling down, and the island stays.
+- The announcement of JellyfinWrapped and the small popups of JellyNotify stay clear of the island on phones.
+- The stylesheet grew from 106 to 119 KB, or from 16 to 18 KB compressed.
+
+### Added
+
+- Tests that the island is at the right edge, that nothing covers it and it covers nothing at the end of a page, that music and island are one shape, and that messages stay inside the window.
+
 ## [2.3.1] - 2026-12-26
 
 ### Fixed
@@ -124,6 +142,7 @@ First release of Hadal, the successor of [Abyss](https://github.com/AumGupta/aby
 
 - The Spotlight banner and the installers, because they replace files of the web client.
 
+[2.4.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.4.0
 [2.3.1]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.3.1
 [2.3.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.3.0
 [2.2.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.2.0

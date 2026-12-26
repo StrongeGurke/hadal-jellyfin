@@ -1,4 +1,4 @@
-/*! Hadal 2.3.1 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
+/*! Hadal 2.4.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
 /*
  * Design tokens. Every value here can be overridden after the @import line in the
  * custom CSS field. Tokens marked "R, G, B" hold bare channels, so that the theme can
@@ -4291,6 +4291,12 @@ html .jw .jw-btn {
         padding-bottom: calc(var(--hadal-bottom) + 92px) !important;
     }
 
+    /* Rows that the modern interface draws reach out of the page, so its padding ends too early. */
+    .layout-mobile .page > .verticalSection.MuiBox-root:last-child {
+        padding-bottom: calc(0px + 92px);
+        padding-bottom: calc(var(--hadal-bottom) + 92px);
+    }
+
     /* Music makes the island grow: the bar is the same black, reaches down around the island and
        opens out of its shape. */
     .layout-mobile .appfooter {
@@ -4424,6 +4430,11 @@ html .jw .jw-btn {
         .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .page {
             padding-bottom: calc(0px + 152px) !important;
             padding-bottom: calc(var(--hadal-bottom) + 152px) !important;
+        }
+
+        .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .page > .verticalSection.MuiBox-root:last-child {
+            padding-bottom: calc(0px + 152px);
+            padding-bottom: calc(var(--hadal-bottom) + 152px);
         }
 
         .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .toastContainer,

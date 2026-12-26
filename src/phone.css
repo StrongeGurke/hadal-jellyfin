@@ -105,6 +105,11 @@
         padding-bottom: calc(var(--hadal-bottom) + 92px) !important;
     }
 
+    /* Rows that the modern interface draws reach out of the page, so its padding ends too early. */
+    .layout-mobile .page > .verticalSection.MuiBox-root:last-child {
+        padding-bottom: calc(var(--hadal-bottom) + 92px);
+    }
+
     /* Music makes the island grow: the bar is the same black, reaches down around the island and
        opens out of its shape. */
     .layout-mobile .appfooter {
@@ -213,6 +218,10 @@
     @supports selector(:has(*)) {
         .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .page {
             padding-bottom: calc(var(--hadal-bottom) + 152px) !important;
+        }
+
+        .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .page > .verticalSection.MuiBox-root:last-child {
+            padding-bottom: calc(var(--hadal-bottom) + 152px);
         }
 
         .layout-mobile body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden):not(.hide)) .toastContainer,

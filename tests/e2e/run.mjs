@@ -301,7 +301,7 @@ async function thumb(browser, server, all, ui, profile) {
             const last = await page.evaluate(() => Math.max(...[ ...document.querySelectorAll('.page:not(.hide) .card, .page:not(.hide) .listItem') ].map(card => card.getBoundingClientRect().bottom)));
             if (last > top) problems.push(`${view}: the end of the page stays behind the island (${Math.round(last)} below ${Math.round(top)})`);
             // This is how plugins find out whether they can put a button into it.
-            if (!await page.evaluate(selector => document.querySelector(selector).offsetParent, bar)) problems.push(`${view}: plugins take the island for hidden`);
+            if (!await page.evaluate(selector => document.querySelector(selector).offsetParent, ui === 'modern' ? bar : '.skinHeader .headerRight')) problems.push(`${view}: plugins take the island for hidden`);
             const [ row, start ] = await page.evaluate(() => {
                 window.scrollTo(0, 0);
                 const row = document.querySelector('header.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root');
