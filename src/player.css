@@ -1,0 +1,104 @@
+/* Video controls, the bar at the bottom and the queue */
+.videoOsdBottom {
+    background: linear-gradient(to top, rgba(5, 7, 10, 0.88) 0%, rgba(5, 7, 10, 0.55) 45%, rgba(5, 7, 10, 0) 100%);
+}
+
+.skinHeader-withBackground.osdHeader {
+    background: linear-gradient(to bottom, rgba(5, 7, 10, 0.8) 0%, rgba(5, 7, 10, 0) 100%);
+}
+
+.osdTitle {
+    font-weight: 700;
+}
+
+.osdTimeText,
+.nowPlayingBarCurrentTime,
+.positionTime,
+.runtime {
+    font-variant-numeric: tabular-nums;
+}
+
+.chapterThumbContainer {
+    border-radius: var(--hadal-radius);
+    box-shadow: 0 0 0 1px var(--hadal-line);
+}
+
+.chapterThumbText {
+    text-shadow: 0 1px 3px #000;
+}
+
+.upNextContainer {
+    background-color: var(--hadal-surface);
+    border-radius: var(--hadal-radius-panel);
+    box-shadow: 0 0 0 1px var(--hadal-line);
+}
+
+.upNextDialog-button {
+    background: var(--hadal-high);
+    color: var(--hadal-text);
+}
+
+.playerStats {
+    background: rgba(var(--hadal-bg), 0.86);
+    border-radius: var(--hadal-radius);
+}
+
+.appfooter {
+    background: var(--hadal-surface);
+    border-top: 1px solid var(--hadal-line);
+    color: var(--hadal-text);
+}
+
+.nowPlayingBar .nowPlayingImage {
+    background-size: cover;
+    border-radius: 8px;
+    height: 3em;
+    margin: 0 0.5em 0 0.9em;
+    width: 3em;
+}
+
+.nowPlayingBarText > :first-child {
+    font-weight: 700;
+}
+
+.nowPlayingPageImage {
+    border-radius: var(--hadal-radius);
+    box-shadow: none;
+}
+
+.nowPlayingPlaylist,
+.nowPlayingContextMenu {
+    background-color: rgb(var(--hadal-bg));
+}
+
+.playlistSectionButton {
+    background: var(--hadal-surface);
+    color: var(--hadal-text);
+}
+
+.nowPlayingPage .btnPlayPause {
+    color: rgb(var(--hadal-accent));
+}
+
+.lyricsLine {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+#bookPlayer,
+#comicsPlayer,
+#pdfPlayer,
+#dialogToc,
+#comicsPlayer .swiper-pagination {
+    background: rgb(var(--hadal-bg));
+}
+
+#dialogToc .bookplayerButtonIcon,
+#dialogToc .toc li a {
+    color: var(--hadal-muted);
+}
+
+#dialogToc .bookplayerButtonIcon:hover,
+#dialogToc .toc li a:hover {
+    color: rgb(var(--hadal-accent));
+}

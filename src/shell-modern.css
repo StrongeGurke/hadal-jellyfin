@@ -1,0 +1,179 @@
+/* The React interface: "Modern" in Jellyfin 12, "Experimental" in 10.11. Only stable
+   component classes are used, never the generated css-* names. */
+.MuiAppBar-root {
+    background-image: none;
+    box-shadow: none;
+    transition: background-color var(--hadal-speed);
+}
+
+.MuiAppBar-root.MuiAppBar-colorDefault {
+    background-color: rgb(var(--hadal-bg));
+    border-bottom: 1px solid var(--hadal-line);
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-text {
+    border-radius: 99px;
+    padding: 0.4em 0.9em;
+    white-space: nowrap;
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorInherit {
+    color: var(--hadal-muted);
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary {
+    background-color: rgba(var(--hadal-accent), 0.16);
+    color: rgb(var(--hadal-accent));
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-text:first-child {
+    color: var(--hadal-text);
+    font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorInherit:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        color: var(--hadal-text);
+    }
+}
+
+.MuiButton-root,
+.MuiButtonGroup-root {
+    border-radius: var(--hadal-radius-control);
+    box-shadow: none;
+}
+
+.MuiButton-contained:hover {
+    box-shadow: none;
+}
+
+.MuiButtonGroup-firstButton {
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.MuiButtonGroup-middleButton {
+    border-radius: 0;
+}
+
+.MuiButtonGroup-lastButton {
+    border-bottom-left-radius: 0;
+    border-top-left-radius: 0;
+}
+
+.MuiChip-root {
+    background-color: var(--hadal-raised);
+    color: var(--hadal-muted);
+}
+
+.MuiAvatar-colorDefault {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+}
+
+.MuiMenu-paper,
+.MuiPopover-paper,
+.MuiDialog-paper,
+.MuiAutocomplete-paper {
+    background-color: var(--hadal-raised);
+    background-image: none;
+    border: 1px solid var(--hadal-line);
+    border-radius: var(--hadal-radius-panel);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.MuiMenu-paper .MuiMenuItem-root {
+    border-radius: var(--hadal-radius-control);
+    margin: 1px 6px;
+}
+
+.MuiMenuItem-root.Mui-selected,
+.MuiListItemButton-root.Mui-selected {
+    background-color: rgba(var(--hadal-accent), 0.16);
+    color: rgb(var(--hadal-accent));
+}
+
+.MuiMenuItem-root.Mui-selected:hover,
+.MuiListItemButton-root.Mui-selected:hover {
+    background-color: rgba(var(--hadal-accent), 0.22);
+}
+
+.MuiListItemButton-root.Mui-selected .MuiListItemIcon-root {
+    color: inherit;
+}
+
+.MuiDrawer-paper {
+    background-color: var(--hadal-surface);
+    background-image: none;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root {
+    border-radius: var(--hadal-radius-control);
+    margin: 1px 8px;
+}
+
+.MuiBackdrop-root:not(.MuiBackdrop-invisible) {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.MuiFilledInput-root {
+    border-radius: var(--hadal-radius-control);
+    box-shadow: inset 0 0 0 1px var(--hadal-line);
+    overflow: hidden;
+}
+
+.MuiFilledInput-root::before {
+    border-bottom-color: transparent;
+}
+
+.MuiFilledInput-root.Mui-focused {
+    box-shadow: inset 0 0 0 1px rgb(var(--hadal-accent));
+}
+
+.MuiTooltip-tooltip {
+    background-color: var(--hadal-high);
+    border-radius: 8px;
+    color: var(--hadal-text);
+}
+
+.MuiAccordion-root {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+}
+
+.MuiSwitch-switchBase.Mui-checked,
+.MuiCheckbox-root.Mui-checked,
+.MuiRadio-root.Mui-checked {
+    color: rgb(var(--hadal-accent));
+}
+
+.alphaPicker-fixed-right .MuiPaper-root {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+}
+
+.alphaPicker-fixed-right .MuiToggleButton-root {
+    border-radius: 6px;
+    color: var(--hadal-muted);
+}
+
+.alphaPicker-fixed-right .MuiToggleButton-root:hover,
+.alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+}
+
+.MuiButtonBase-root.Mui-focusVisible {
+    box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
+}
+
+.MuiTypography-h1,
+.MuiTypography-h2,
+.MuiTypography-h3,
+.MuiToolbar-root .MuiButton-textSizeLarge {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}

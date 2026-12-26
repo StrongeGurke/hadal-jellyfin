@@ -1,0 +1,75 @@
+/* Track lists, episode lists, queues and tables */
+.listItem {
+    border-radius: var(--hadal-radius-control);
+}
+
+.listItem-border {
+    border-color: var(--hadal-line) !important;
+    border-radius: 0;
+}
+
+.listItem:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: var(--hadal-radius-control);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .listItem:hover {
+        background: rgba(255, 255, 255, 0.06);
+    }
+}
+
+.listItem-indexnumberleft {
+    color: var(--hadal-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.listItemImage {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.listItemImage-large {
+    border-radius: var(--hadal-radius);
+}
+
+.listItemImageButton {
+    background: rgba(var(--hadal-bg), 0.7);
+    color: #fff;
+}
+
+.listItemImageButton:hover {
+    background: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+    transform: none;
+}
+
+.listItemImage .itemProgressBar {
+    margin: 0 0.5em 0.5em;
+}
+
+.listItemIcon:not(.listItemIcon-transparent) {
+    background-color: rgba(var(--hadal-accent), 0.16);
+    color: rgb(var(--hadal-accent));
+}
+
+.paperList {
+    background-color: var(--hadal-surface);
+    border-radius: var(--hadal-radius-panel);
+    overflow: hidden;
+}
+
+.detailTableBodyRow-shaded:nth-child(even) {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.mediaInfoText {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    color: var(--hadal-text);
+}
+
+.listItemImage-large + .listItemBody > .listItemBodyText:first-child {
+    font-size: 1.08em;
+    font-weight: 700;
+}

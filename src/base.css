@@ -1,0 +1,220 @@
+/* Page canvas, type and scrollbars */
+html {
+    background-color: rgb(var(--hadal-bg));
+    background-image: none;
+    color: var(--hadal-text);
+    accent-color: rgb(var(--hadal-accent));
+    color-scheme: dark;
+}
+
+body {
+    font-family: var(--hadal-font), "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.backgroundContainer {
+    background-color: rgb(var(--hadal-bg));
+    background-image: none;
+}
+
+/* The backdrop stays visible at the top and fades out below. One gradient replaces a
+   full-screen blur, which would have to be computed again for every scrolled frame. */
+.backgroundContainer.withBackdrop {
+    background-color: transparent;
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), var(--hadal-backdrop-top)) 0%, rgba(var(--hadal-bg), 0.86) 45%, rgba(var(--hadal-bg), var(--hadal-backdrop-bottom)) 100%);
+}
+
+h1,
+h2,
+h3,
+.sectionTitle {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+h1 {
+    letter-spacing: -0.02em;
+}
+
+.sectionTitle,
+.pageTitle {
+    color: var(--hadal-text);
+}
+
+.sectionTitle-cards,
+.sectionTitleTextButton > .sectionTitle {
+    font-size: 1.3em;
+}
+
+.cardText-secondary,
+.fieldDescription,
+.guide-programNameCaret,
+.listItem .secondary,
+.nowPlayingBarSecondaryText,
+.programSecondaryTitle,
+.secondaryText {
+    color: var(--hadal-muted);
+}
+
+.button-link,
+.button-accent-flat,
+.metadataSidebarIcon,
+.upNextDialog-countdownText {
+    color: rgb(var(--hadal-accent));
+}
+
+.button-accent-flat,
+.buttonActive {
+    color: rgb(var(--hadal-accent)) !important;
+}
+
+.starIcon {
+    color: var(--hadal-star);
+}
+
+* {
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-corner {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+::-webkit-scrollbar-thumb:horizontal,
+::-webkit-scrollbar-thumb:vertical {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 99px;
+}
+
+::selection {
+    background: rgba(var(--hadal-accent), 0.32);
+}
+
+/* Buttons */
+.emby-button {
+    border-radius: var(--hadal-radius-control);
+}
+
+.fab,
+.paper-icon-button-light {
+    border-radius: 50%;
+}
+
+a[data-role="button"],
+.fab,
+.raised {
+    background: var(--hadal-raised);
+    color: var(--hadal-text);
+}
+
+.raised {
+    box-shadow: inset 0 0 0 1px var(--hadal-line);
+}
+
+.button-submit {
+    background: rgb(var(--hadal-accent));
+    box-shadow: none;
+    color: var(--hadal-on-accent);
+}
+
+.button-delete {
+    background: var(--hadal-danger);
+    box-shadow: none;
+    color: #fff;
+}
+
+.fab:focus,
+.raised:focus {
+    background: var(--hadal-high);
+}
+
+.button-submit:focus {
+    background: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+}
+
+.paper-icon-button-light:active:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .fab:hover,
+    .raised:hover {
+        background: var(--hadal-high);
+    }
+
+    .button-submit:hover {
+        background: rgba(var(--hadal-accent), 0.86);
+    }
+
+    .button-delete:hover {
+        background: var(--hadal-danger);
+    }
+
+    .button-flat:hover {
+        color: rgb(var(--hadal-accent));
+    }
+
+    .paper-icon-button-light:hover:not(:disabled) {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: inherit;
+    }
+}
+
+/* A visible keyboard focus. The web client removes every outline, so this uses a ring.
+   Kept in rules of their own: older browsers drop a whole rule with an unknown selector. */
+.emby-button:focus-visible {
+    box-shadow: 0 0 0 2px rgb(var(--hadal-bg)), 0 0 0 4px rgb(var(--hadal-accent));
+}
+
+.alphaPickerButton:focus-visible {
+    box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
+}
+
+.cardImageContainer:focus-visible {
+    box-shadow: inset 0 0 0 3px rgb(var(--hadal-accent));
+}
+
+.paper-icon-button-light:focus-visible {
+    box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
+}
+
+.emby-button.show-focus:focus {
+    background: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+}
+
+.paper-icon-button-light.show-focus:focus {
+    color: rgb(var(--hadal-accent));
+}
+
+.ratingbutton-icon-withrating {
+    color: var(--hadal-danger);
+}
+
+.playstatebutton-icon-played {
+    color: rgb(var(--hadal-accent));
+}
+
+.downloadbutton-icon-complete,
+.downloadbutton-icon-on {
+    color: rgb(var(--hadal-accent));
+}
+
+/* Loading indicators */
+.mdl-spinner__layer-1,
+.mdl-spinner__layer-2,
+.mdl-spinner__layer-3,
+.mdl-spinner__layer-4,
+.progressring-spiner {
+    border-color: rgb(var(--hadal-accent));
+}
+
+.infoBanner {
+    background: var(--hadal-raised);
+    border-radius: var(--hadal-radius-control);
+    color: var(--hadal-text);
+}

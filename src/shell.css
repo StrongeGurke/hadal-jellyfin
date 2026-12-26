@@ -1,0 +1,112 @@
+/* Header, tabs, drawer and alphabet of the classic layouts */
+.skinHeader {
+    color: var(--hadal-text);
+}
+
+.skinHeader-withBackground {
+    background-color: rgb(var(--hadal-bg));
+    background-image: none;
+}
+
+.skinHeader.semiTransparent {
+    background-color: transparent;
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.82) 0%, rgba(var(--hadal-bg), 0) 100%);
+}
+
+.pageTitle {
+    font-weight: 700;
+}
+
+.emby-tab-button {
+    border-radius: 99px;
+    color: var(--hadal-muted);
+    margin: 0.65em 0.15em;
+    padding: 0.8em 1.15em;
+    transition: background-color var(--hadal-speed), color var(--hadal-speed);
+}
+
+.emby-tab-button-active {
+    background: rgba(var(--hadal-accent), 0.16);
+    color: rgb(var(--hadal-accent));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .emby-tab-button:hover {
+        color: var(--hadal-text);
+    }
+
+    .emby-tab-button-active:hover {
+        color: rgb(var(--hadal-accent));
+    }
+}
+
+.emby-tab-button:focus-visible {
+    box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
+}
+
+.mainDrawer,
+.drawer-open {
+    background-color: var(--hadal-surface);
+}
+
+.drawer-open {
+    box-shadow: 0 0 0 1px var(--hadal-line);
+}
+
+.tmla-mask {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.sidebarHeader {
+    color: var(--hadal-muted);
+    font-size: 0.84em;
+    font-weight: 700;
+}
+
+.navMenuOption {
+    border-radius: var(--hadal-radius-control) !important;
+    margin: 0.1em 0.7em !important;
+}
+
+[dir="ltr"] .navMenuOption {
+    padding: 0.75em 0.6em 0.75em 0.8em !important;
+}
+
+[dir="rtl"] .navMenuOption {
+    padding: 0.75em 0.8em 0.75em 0.6em !important;
+}
+
+.navMenuOption:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.navMenuOption-selected {
+    background: rgba(var(--hadal-accent), 0.16) !important;
+    color: rgb(var(--hadal-accent));
+}
+
+.alphaPickerButton {
+    border-radius: 6px;
+    color: var(--hadal-muted);
+}
+
+.alphaPickerButton-selected {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .alphaPickerButton:hover {
+        background-color: rgb(var(--hadal-accent));
+        color: var(--hadal-on-accent);
+    }
+}
+
+.alphaPickerButton-tv:focus {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent) !important;
+}
+
+.emby-scrollbuttons {
+    color: var(--hadal-text);
+}

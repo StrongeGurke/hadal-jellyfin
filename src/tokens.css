@@ -1,0 +1,85 @@
+/*
+ * Design tokens. Every value here can be overridden after the @import line in the
+ * custom CSS field. Tokens marked "R, G, B" hold bare channels, so that the theme can
+ * derive transparent shades in browsers without color-mix().
+ */
+:root {
+    /* Accent, R, G, B. One value drives highlights, progress, focus and selection. */
+    --hadal-accent: 126, 205, 226;
+    /* Text and icons on top of the accent. */
+    --hadal-on-accent: #06141a;
+
+    /* Page background, R, G, B. */
+    --hadal-bg: 9, 12, 17;
+    /* Surfaces, from resting panels to hovered controls. */
+    --hadal-surface: #12171f;
+    --hadal-raised: #1b222d;
+    --hadal-high: #28313f;
+    --hadal-line: rgba(255, 255, 255, 0.09);
+
+    --hadal-text: #edf1f6;
+    --hadal-muted: #a9b3c1;
+    --hadal-danger: #e5484d;
+    --hadal-star: #f3bd4e;
+
+    /* Corners: artwork, controls, panels. */
+    --hadal-radius: 12px;
+    --hadal-radius-control: 10px;
+    --hadal-radius-panel: 16px;
+
+    /* How much of the backdrop image is covered: 0 shows it fully, 1 hides it. */
+    --hadal-backdrop-top: 0.62;
+    --hadal-backdrop-bottom: 0.96;
+
+    --hadal-font: "Noto Sans";
+    --hadal-speed: 140ms;
+}
+
+/* Jellyfin 12 and the experimental layout of 10.11 read these. The attribute selector
+   beats the built-in colour schemes, so Hadal looks the same with every base theme. */
+html[data-theme] {
+    --jf-palette-primary-main: rgb(var(--hadal-accent));
+    --jf-palette-primary-light: rgb(var(--hadal-accent));
+    --jf-palette-primary-dark: rgba(var(--hadal-accent), 0.86);
+    --jf-palette-primary-contrastText: var(--hadal-on-accent);
+    --jf-palette-secondary-main: rgb(var(--hadal-accent));
+    --jf-palette-secondary-light: rgb(var(--hadal-accent));
+    --jf-palette-secondary-dark: rgba(var(--hadal-accent), 0.86);
+    --jf-palette-secondary-contrastText: var(--hadal-on-accent);
+    /* MUI wants space separated channels here. A neutral white keeps hover tints
+       correct without asking for the accent a second time. */
+    --jf-palette-primary-mainChannel: 255 255 255;
+    --jf-palette-secondary-mainChannel: 255 255 255;
+    --jf-palette-background-default: rgb(var(--hadal-bg));
+    --jf-palette-background-paper: var(--hadal-surface);
+    --jf-palette-background-paperChannel: 18 23 31;
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-text-primary: var(--hadal-text);
+    --jf-palette-text-secondary: var(--hadal-muted);
+    --jf-palette-text-disabled: rgba(255, 255, 255, 0.38);
+    --jf-palette-divider: var(--hadal-line);
+    --jf-palette-action-active: var(--hadal-text);
+    --jf-palette-action-hover: rgba(255, 255, 255, 0.07);
+    --jf-palette-action-focus: rgba(255, 255, 255, 0.12);
+    --jf-palette-action-selected: rgba(255, 255, 255, 0.12);
+    --jf-palette-action-disabled: rgba(255, 255, 255, 0.32);
+    --jf-palette-action-disabledBackground: rgba(255, 255, 255, 0.1);
+    --jf-palette-AppBar-defaultBg: rgb(var(--hadal-bg));
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-FilledInput-bg: var(--hadal-raised);
+    --jf-palette-FilledInput-hoverBg: var(--hadal-high);
+    --jf-palette-FilledInput-borderColor: var(--hadal-line);
+    --jf-palette-Button-inheritContainedBg: var(--hadal-raised);
+    --jf-palette-Button-inheritContainedHoverBg: var(--hadal-high);
+    --jf-palette-SnackbarContent-bg: var(--hadal-high);
+    --jf-palette-SnackbarContent-color: var(--hadal-text);
+    --jf-palette-Alert-infoFilledBg: var(--hadal-raised);
+    --jf-palette-Alert-infoFilledColor: var(--hadal-text);
+    --jf-palette-LinearProgress-primaryBg: rgba(255, 255, 255, 0.28);
+    --jf-palette-Chip-defaultBorder: var(--hadal-line);
+    --jf-palette-error-main: var(--hadal-danger);
+    --jf-palette-error-light: var(--hadal-danger);
+    --jf-palette-starIcon-main: var(--hadal-star);
+    --jf-card-borderRadius: var(--hadal-radius);
+}

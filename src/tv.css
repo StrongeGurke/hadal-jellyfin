@@ -1,0 +1,97 @@
+/*
+ * Ten-foot interface. Focus has to be obvious from the sofa, and the browsers behind it
+ * are the slowest ones, so nothing here animates or blends more than it must.
+ */
+.layout-tv .skinHeader,
+.layout-tv .skinHeader.semiTransparent {
+    background: none;
+}
+
+.layout-tv .detailRibbon {
+    background: none;
+}
+
+.layout-tv .card.show-animation .cardBox {
+    transition: transform var(--hadal-speed) ease-out;
+}
+
+.layout-tv .card.show-animation:focus > .cardBox {
+    transform: scale(1.05, 1.05);
+}
+
+.layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable::after {
+    bottom: -5px;
+    border-radius: calc(var(--hadal-radius) + 5px);
+    box-shadow: inset 0 0 0 4px rgb(var(--hadal-accent));
+    left: -5px;
+    right: -5px;
+    top: -5px;
+}
+
+.layout-tv .card:focus .cardBox.visualCardBox {
+    box-shadow: 0 0 0 4px rgb(var(--hadal-accent));
+}
+
+.layout-tv .card:focus .cardText-first {
+    color: rgb(var(--hadal-accent));
+}
+
+.layout-tv .emby-tab-button.show-focus:focus {
+    background: rgb(var(--hadal-accent)) !important;
+    color: var(--hadal-on-accent);
+    transform: none !important;
+}
+
+.layout-tv .emby-button.show-focus:focus {
+    transform: none;
+}
+
+.layout-tv .mainDetailButtons .detailButton.show-focus:focus,
+.layout-tv .mainDetailButtons .detailButton:focus {
+    background: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+}
+
+/* The play button already is the accent colour, so it needs a ring instead. */
+.layout-tv .mainDetailButtons .btnPlay {
+    background: rgba(255, 255, 255, 0.1);
+    color: inherit;
+}
+
+.layout-tv .paper-icon-button-light.show-focus:focus {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+    transform: none;
+}
+
+.layout-tv .listItem:focus {
+    background: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+}
+
+.layout-tv .listItem-focusscale:focus {
+    transform: none;
+}
+
+.layout-tv .listItem:focus .listItem-indexnumberleft {
+    color: inherit;
+}
+
+.layout-tv .nameContainer .itemName {
+    font-size: 1.9em;
+    margin: 0 0 0.15em;
+}
+
+.layout-tv .nameContainer .itemName.subtitle,
+.layout-tv .nameContainer .itemName.originalTitle {
+    font-size: 1.2em;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.layout-tv .emby-input:focus,
+.layout-tv .emby-textarea:focus {
+    box-shadow: 0 0 0 3px rgb(var(--hadal-accent));
+}

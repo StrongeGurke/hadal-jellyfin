@@ -1,0 +1,40 @@
+/* Sign-in */
+#loginPage .manualLoginForm {
+    background-color: var(--hadal-surface);
+    border-radius: var(--hadal-radius-panel);
+    box-shadow: 0 0 0 1px var(--hadal-line);
+    box-sizing: border-box;
+    max-width: 27em;
+    padding: 1.2em 1.8em 1.6em;
+}
+
+#loginPage .manualLoginForm .inputContainer {
+    margin-bottom: 1.2em;
+}
+
+#loginPage .readOnlyContent {
+    box-sizing: border-box;
+    max-width: 27em;
+}
+
+/* Search */
+.searchFieldsInner {
+    max-width: 44em;
+}
+
+.searchFields .emby-input {
+    border-radius: 99px;
+    padding: 0.7em 1.2em;
+}
+
+.searchfields-icon {
+    color: var(--hadal-muted);
+    margin-bottom: 0.3em;
+}
+
+/* User menu and settings */
+.wizardStartForm,
+.ui-corner-all,
+.ui-shadow {
+    background-color: var(--hadal-surface);
+}

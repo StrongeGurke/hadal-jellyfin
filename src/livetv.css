@@ -1,0 +1,72 @@
+/* Guide. Category colours stay recognisable but give white text enough contrast. */
+.channelPrograms,
+.guide-channelHeaderCell,
+.programCell {
+    border-color: var(--hadal-line);
+}
+
+.guide-headerTimeslots {
+    color: var(--hadal-muted);
+}
+
+.programCell-active {
+    background: var(--hadal-surface) !important;
+}
+
+.programCell-sports {
+    background: #2c3a78 !important;
+}
+
+.programCell-movie {
+    background: #4b2f86 !important;
+}
+
+.programCell-kids {
+    background: #14567c !important;
+}
+
+.programCell-news {
+    background: #22593c !important;
+}
+
+.guide-channelHeaderCell:focus,
+.programCell:focus {
+    background-color: rgb(var(--hadal-accent)) !important;
+    color: var(--hadal-on-accent) !important;
+}
+
+.guide-date-tab-button {
+    color: var(--hadal-muted);
+}
+
+.guide-date-tab-button.emby-tab-button-active {
+    color: rgb(var(--hadal-accent));
+}
+
+.guide-date-tab-button.show-focus:focus {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+}
+
+.guide-programTextIcon {
+    background: rgba(255, 255, 255, 0.2);
+    color: inherit;
+}
+
+.guideProgramIndicator {
+    border-radius: 6px;
+}
+
+.timerIcon,
+.seriesTimerIcon,
+.timerIndicator {
+    color: var(--hadal-danger) !important;
+}
+
+.recordingProgressBar::-moz-progress-bar {
+    background-color: var(--hadal-danger);
+}
+
+.recordingProgressBar::-webkit-progress-value {
+    background-color: var(--hadal-danger);
+}

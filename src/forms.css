@@ -1,0 +1,149 @@
+/* Inputs and settings */
+.checkboxListLabel,
+.inputLabel,
+.inputLabelUnfocused,
+.paperListLabel,
+.selectLabel,
+.textareaLabel,
+.textareaLabelUnfocused,
+.sliderLabel {
+    color: var(--hadal-muted);
+}
+
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused {
+    color: rgb(var(--hadal-accent));
+}
+
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    background: var(--hadal-raised);
+    border: 1px solid var(--hadal-line);
+    border-radius: var(--hadal-radius-control);
+    color: var(--hadal-text);
+}
+
+.emby-input,
+.emby-textarea {
+    padding: 0.55em 0.75em;
+}
+
+.emby-select-withcolor > option {
+    background: var(--hadal-raised);
+    color: var(--hadal-text);
+}
+
+.emby-input:focus,
+.emby-textarea:focus {
+    border-color: rgb(var(--hadal-accent));
+    box-shadow: 0 0 0 1px rgb(var(--hadal-accent));
+}
+
+.emby-select-withcolor:focus {
+    border-color: rgb(var(--hadal-accent)) !important;
+    box-shadow: 0 0 0 1px rgb(var(--hadal-accent));
+}
+
+.emby-select-tv-withcolor:focus {
+    background-color: rgb(var(--hadal-accent)) !important;
+    color: var(--hadal-on-accent) !important;
+}
+
+.checkboxOutline {
+    border: 2px solid rgba(255, 255, 255, 0.42);
+    border-radius: 7px;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+    background-color: rgb(var(--hadal-accent));
+    border-color: rgb(var(--hadal-accent));
+}
+
+.emby-checkbox:focus + span + .checkboxOutline {
+    border-color: rgb(var(--hadal-accent));
+    box-shadow: 0 0 0 3px rgba(var(--hadal-accent), 0.34);
+}
+
+.checkboxIcon {
+    color: var(--hadal-on-accent);
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track {
+    background: rgba(var(--hadal-accent), 0.45);
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb {
+    background: rgb(var(--hadal-accent));
+}
+
+.mdl-radio__outer-circle,
+.mdl-radio__inner-circle {
+    color: rgb(var(--hadal-accent));
+}
+
+.collapseContent {
+    background-color: var(--hadal-surface);
+    border-radius: 0 0 var(--hadal-radius-control) var(--hadal-radius-control);
+}
+
+.emby-collapsible-button {
+    border-color: var(--hadal-line);
+    border-radius: 0;
+}
+
+/* Sliders. Vendor rules stay separate, as one unknown pseudo-element voids a list. */
+.mdl-slider-background-flex {
+    background: rgba(255, 255, 255, 0.26);
+    border-radius: 99px;
+    height: 0.28em;
+    margin-top: -0.14em;
+}
+
+.mdl-slider-background-lower {
+    background-color: rgb(var(--hadal-accent));
+}
+
+.mdl-slider-background-upper {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    background: rgb(var(--hadal-accent));
+}
+
+.mdl-slider::-moz-range-thumb {
+    background: rgb(var(--hadal-accent));
+}
+
+.sliderBubble {
+    background: var(--hadal-raised);
+    border-radius: var(--hadal-radius-control);
+    overflow: hidden;
+}
+
+.sliderMarker.watched {
+    background-color: rgb(var(--hadal-accent));
+}
+
+progress {
+    background: rgba(255, 255, 255, 0.2);
+    border: 0;
+    border-radius: 99px;
+}
+
+progress::-webkit-progress-bar {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 99px;
+}
+
+progress::-webkit-progress-value {
+    background-color: rgb(var(--hadal-accent));
+    border-radius: 99px;
+}
+
+progress::-moz-progress-bar {
+    background-color: rgb(var(--hadal-accent));
+    border-radius: 99px;
+}

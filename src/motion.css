@@ -1,0 +1,35 @@
+/* Fading in a picture as large as the screen is the most expensive thing Jellyfin does when a
+   page opens, so it is kept short here and left out on televisions. The duration stays above
+   zero because the web client waits for the end of the animation. */
+.backdropImageFadeIn {
+    animation-duration: 240ms;
+}
+
+.layout-tv .backdropImageFadeIn {
+    animation-duration: 0.01ms;
+}
+
+/* Durations stay above zero because the web client waits for the end events. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-delay: 0s !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    /* The spinner is information, not decoration. */
+    .mdlSpinnerActive {
+        animation-duration: 2s !important;
+        animation-iteration-count: infinite !important;
+    }
+
+    .MuiCircularProgress-root {
+        animation-duration: 2s !important;
+        animation-iteration-count: infinite !important;
+    }
+}

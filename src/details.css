@@ -1,0 +1,347 @@
+/* Item pages */
+
+/* background-attachment: fixed repaints the image on every scrolled frame. */
+.itemBackdrop {
+    background-attachment: scroll;
+    background-position: center 25%;
+}
+
+/* The element is empty where the page backdrop already covers the screen. */
+.itemBackdrop[style*="url"]::after {
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.25) 0%, rgba(var(--hadal-bg), 0.1) 35%, rgb(var(--hadal-bg)) 100%);
+    bottom: -1px;
+    content: "";
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.detailRibbon {
+    background: transparent;
+}
+
+.noBackdropTransparency .detailPagePrimaryContainer,
+.noBackdropTransparency .detailPageSecondaryContainer,
+.noBackdropTransparency .detailPageWrapperContainer {
+    background: transparent;
+}
+
+.itemDetailImage {
+    box-shadow: 0 0 0 1px var(--hadal-line);
+}
+
+.nameContainer .itemName,
+.nameContainer .parentName {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.nameContainer .itemName,
+.nameContainer .parentName {
+    text-align: left;
+    text-align: start;
+}
+
+.nameContainer a {
+    color: inherit;
+}
+
+.itemMiscInfo {
+    color: var(--hadal-muted);
+}
+
+.mediaInfoOfficialRating {
+    border-color: rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+}
+
+.detailLogo {
+    background-position: left bottom;
+    height: 15vh;
+    top: calc(24vh - 7.2em);
+}
+
+[dir="ltr"] .detailLogo {
+    left: 32.45vw;
+    right: auto;
+}
+
+[dir="rtl"] .detailLogo {
+    background-position: right bottom;
+    left: auto;
+    right: 32.45vw;
+}
+
+@media (max-height: 40em) {
+    .detailLogo {
+        display: none;
+    }
+}
+
+/* Title, facts and actions stack in reading order instead of sharing one strip. It has to
+   be a plain block: a flex container would be pushed aside by the floating poster. */
+.layout-desktop .detailRibbon {
+    /* On a block, anything but "normal" would bring that containing behaviour back. */
+    align-content: normal;
+    display: block;
+    height: auto;
+    min-height: 7.2em;
+}
+
+.layout-desktop .nameContainer .itemName {
+    font-size: 2.3em;
+    margin: 0 0 0.2em;
+    overflow: visible;
+    white-space: normal;
+}
+
+.layout-desktop .nameContainer .itemName.originalTitle,
+.layout-desktop .nameContainer .itemName.subtitle {
+    font-size: 1.2em;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.layout-desktop .mainDetailButtons {
+    margin: 0.5em 0 0;
+}
+
+/* Actions */
+.mainDetailButtons {
+    flex-wrap: wrap;
+}
+
+.mainDetailButtons .detailButton {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+    height: 2.9em;
+    margin: 0 0.55em 0.55em 0 !important;
+    min-width: 2.9em;
+    padding: 0 0.6em !important;
+    transition: background-color var(--hadal-speed);
+}
+
+[dir="rtl"] .mainDetailButtons .detailButton {
+    margin: 0 0 0.55em 0.55em !important;
+}
+
+.layout-mobile .mainDetailButtons .detailButton {
+    margin: 0 0.25em 0.5em !important;
+}
+
+.mainDetailButtons .detailButton-icon {
+    font-size: 1.5em !important;
+}
+
+/* The label comes from the button's own title, so it is translated by Jellyfin. */
+.mainDetailButtons .btnPlay {
+    background: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+    flex-direction: row;
+    font-weight: 700;
+    padding: 0 1.35em 0 0.95em !important;
+}
+
+.mainDetailButtons .btnPlay::after {
+    content: attr(title);
+    padding: 0 0 0 0.45em;
+    white-space: nowrap;
+}
+
+[dir="rtl"] .mainDetailButtons .btnPlay {
+    padding: 0 0.95em 0 1.35em !important;
+}
+
+[dir="rtl"] .mainDetailButtons .btnPlay::after {
+    padding: 0 0.45em 0 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .mainDetailButtons .detailButton:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: var(--hadal-text);
+    }
+
+    .mainDetailButtons .btnPlay:hover {
+        background: rgba(var(--hadal-accent), 0.86);
+        color: var(--hadal-on-accent);
+    }
+}
+
+/* Body */
+.itemDetailsGroup .label,
+.trackSelections .selectLabel {
+    color: var(--hadal-muted);
+}
+
+.itemOverview,
+.overview {
+    line-height: 1.6;
+}
+
+.itemOverview {
+    max-width: 72em;
+}
+
+.tagline {
+    color: var(--hadal-muted);
+    font-size: 1.1em;
+    font-weight: 400;
+}
+
+.trackSelections .selectContainer .detailTrackSelect:not([disabled]) {
+    padding: 0.3em 1.9em 0.3em 0.6em;
+}
+
+[dir="rtl"] .trackSelections .selectContainer .detailTrackSelect:not([disabled]) {
+    padding: 0.3em 0.6em 0.3em 1.9em;
+}
+
+.layout-mobile .itemBackdrop {
+    background-position: center top;
+}
+
+/* Titles sit beside the poster, so they read better from its edge than centred. */
+.layout-mobile .parentName,
+.layout-mobile .itemName,
+.layout-mobile .itemMiscInfo {
+    justify-content: flex-start;
+    text-align: left;
+    text-align: start;
+}
+
+/* Jellyfin reserves exactly the poster's width, which is only enough for centred text.
+   The wide images of episodes are kept as narrow as a poster, so the same room fits both. */
+@media (max-width: 32em) {
+    .layout-mobile [dir="rtl"] .infoWrapper {
+        padding-right: 41%;
+    }
+}
+
+@media (min-width: 32.01em) {
+    .layout-mobile [dir="ltr"] .infoWrapper,
+    .layout-mobile [dir="ltr"] .mainDetailButtons {
+        padding-left: 39.5%;
+    }
+
+    .layout-mobile [dir="rtl"] .infoWrapper,
+    .layout-mobile [dir="rtl"] .mainDetailButtons {
+        padding-right: 39.5%;
+    }
+}
+
+@media (min-width: 43.75em) {
+    .layout-mobile [dir="ltr"] .infoWrapper,
+    .layout-mobile [dir="ltr"] .mainDetailButtons {
+        padding-left: 31%;
+    }
+
+    .layout-mobile [dir="rtl"] .infoWrapper,
+    .layout-mobile [dir="rtl"] .mainDetailButtons {
+        padding-right: 31%;
+    }
+
+    .layout-mobile .detailImageContainer .backdropCard {
+        max-width: 25vw;
+    }
+}
+
+@media (min-width: 50em) {
+    .layout-mobile [dir="ltr"] .infoWrapper,
+    .layout-mobile [dir="ltr"] .mainDetailButtons {
+        padding-left: 25.5%;
+    }
+
+    .layout-mobile [dir="rtl"] .infoWrapper,
+    .layout-mobile [dir="rtl"] .mainDetailButtons {
+        padding-right: 25.5%;
+    }
+
+    .layout-mobile .detailImageContainer .backdropCard {
+        max-width: 20vw;
+    }
+}
+
+@media (min-width: 75em) {
+    .layout-mobile [dir="ltr"] .infoWrapper,
+    .layout-mobile [dir="ltr"] .mainDetailButtons {
+        padding-left: 21.5%;
+    }
+
+    .layout-mobile [dir="rtl"] .infoWrapper,
+    .layout-mobile [dir="rtl"] .mainDetailButtons {
+        padding-right: 21.5%;
+    }
+
+    .layout-mobile .detailImageContainer .backdropCard {
+        max-width: 16.6vw;
+    }
+}
+
+@media (min-width: 87.5em) {
+    .layout-mobile [dir="ltr"] .infoWrapper,
+    .layout-mobile [dir="ltr"] .mainDetailButtons {
+        padding-left: 19%;
+    }
+
+    .layout-mobile [dir="rtl"] .infoWrapper,
+    .layout-mobile [dir="rtl"] .mainDetailButtons {
+        padding-right: 19%;
+    }
+
+    .layout-mobile .detailImageContainer .backdropCard {
+        max-width: 14.2vw;
+    }
+}
+
+@media (min-width: 100em) {
+    .layout-mobile [dir="ltr"] .infoWrapper,
+    .layout-mobile [dir="ltr"] .mainDetailButtons {
+        padding-left: 17%;
+    }
+
+    .layout-mobile [dir="rtl"] .infoWrapper,
+    .layout-mobile [dir="rtl"] .mainDetailButtons {
+        padding-right: 17%;
+    }
+
+    .layout-mobile .detailImageContainer .backdropCard {
+        max-width: 12.5vw;
+    }
+}
+
+@media (min-width: 120em) {
+    .layout-mobile [dir="ltr"] .infoWrapper,
+    .layout-mobile [dir="ltr"] .mainDetailButtons {
+        padding-left: 15.5%;
+    }
+
+    .layout-mobile [dir="rtl"] .infoWrapper,
+    .layout-mobile [dir="rtl"] .mainDetailButtons {
+        padding-right: 15.5%;
+    }
+
+    .layout-mobile .detailImageContainer .backdropCard {
+        max-width: 11.1vw;
+    }
+}
+
+@media (min-width: 32.01em) {
+    .layout-mobile .mainDetailButtons {
+        justify-content: flex-start;
+    }
+}
+
+.layout-mobile .detailImageContainer .card {
+    filter: none;
+}
+
+.criticReview {
+    background: var(--hadal-surface);
+    border-radius: var(--hadal-radius);
+}

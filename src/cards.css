@@ -1,0 +1,239 @@
+/* Posters, thumbnails and everything drawn on top of them */
+.cardBox:not(.visualCardBox) .cardPadder,
+.cardBox:not(.visualCardBox) .cardScalable,
+.cardContent,
+.cardImageContainer,
+.cardOverlayContainer,
+.blurhash-canvas,
+.itemDetailImage {
+    border-radius: var(--hadal-radius);
+}
+
+.cardBox:not(.visualCardBox) .cardPadder {
+    background-color: var(--hadal-surface);
+    box-shadow: none;
+}
+
+.cardContent-shadow,
+.visualCardBox {
+    box-shadow: none;
+}
+
+.visualCardBox {
+    background-color: var(--hadal-surface);
+    border-radius: var(--hadal-radius);
+}
+
+.visualCardBox .cardScalable,
+.visualCardBox .cardContent,
+.visualCardBox .cardImageContainer,
+.visualCardBox .cardOverlayContainer,
+.visualCardBox .blurhash-canvas {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.chapterCardImageContainer {
+    border-radius: var(--hadal-radius);
+}
+
+/* A hairline separates dark artwork from the dark page without a blurred shadow. */
+.cardBox:not(.visualCardBox) .cardScalable::after {
+    border-radius: var(--hadal-radius);
+    bottom: 0;
+    box-shadow: inset 0 0 0 1px var(--hadal-line);
+    content: "";
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card-hoverable:hover .cardBox:not(.visualCardBox) .cardScalable::after {
+        box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
+    }
+}
+
+.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable::after {
+    box-shadow: inset 0 0 0 3px rgb(var(--hadal-accent));
+}
+
+.card:focus .cardBox.visualCardBox,
+.card:focus .cardBox:not(.visualCardBox) .cardScalable {
+    border-color: rgb(var(--hadal-accent)) !important;
+}
+
+.card.show-focus:not(.show-animation) .cardBox.visualCardBox,
+.card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable {
+    border-radius: calc(var(--hadal-radius) + 0.5em);
+}
+
+.defaultCardBackground1,
+.defaultCardBackground2,
+.defaultCardBackground3,
+.defaultCardBackground4,
+.defaultCardBackground5,
+.textCardImageContainer {
+    background-color: var(--hadal-raised);
+    color: rgba(var(--hadal-accent), 0.85);
+}
+
+.defaultCardBackground2,
+.defaultCardBackground4 {
+    background-color: var(--hadal-high);
+}
+
+.cardPadder .cardImageIcon {
+    color: rgba(255, 255, 255, 0.16);
+}
+
+/* Captions: left aligned, two levels */
+.cardText {
+    padding-bottom: 0.05em;
+    padding-top: 0.05em;
+}
+
+.cardBox:not(.visualCardBox) > .cardFooter > .cardText,
+.cardBox:not(.visualCardBox) > .cardText {
+    padding-left: 2px;
+    padding-right: 2px;
+}
+
+/* With captions on the left, a centred last row would look misplaced. */
+.libraryPage .vertical-wrap.centered {
+    justify-content: flex-start;
+}
+
+.cardTextCentered,
+.cardTextCentered > .textActionButton {
+    text-align: left !important;
+}
+
+[dir="rtl"] .cardTextCentered,
+[dir="rtl"] .cardTextCentered > .textActionButton {
+    text-align: right !important;
+}
+
+.cardText-first {
+    color: var(--hadal-text);
+    font-weight: 700;
+    padding-top: 0.5em;
+}
+
+/* Progress floats inside the artwork, in the classic and in the React cards alike. */
+.innerCardFooterClear {
+    border-radius: 0 0 var(--hadal-radius) var(--hadal-radius);
+}
+
+.itemProgressBar {
+    background: rgba(255, 255, 255, 0.32);
+    border-radius: 99px;
+    height: 0.3em;
+    overflow: hidden;
+}
+
+.innerCardFooter .itemProgressBar {
+    margin: 0 0.6em 0.6em;
+}
+
+.itemProgressBarForeground {
+    background-color: rgb(var(--hadal-accent));
+    border-radius: 99px;
+}
+
+.itemProgressBarForeground-recording {
+    background-color: var(--hadal-danger);
+}
+
+.innerCardFooterClear .itemLinearProgress,
+.cardImageContainer .itemLinearProgress {
+    background-color: rgba(255, 255, 255, 0.32);
+    bottom: 0.6em;
+    height: 0.3em;
+    left: 0.6em;
+    right: 0.6em;
+    width: auto;
+}
+
+.itemLinearProgress .MuiLinearProgress-bar {
+    background-color: rgb(var(--hadal-accent));
+    border-radius: 99px;
+}
+
+/* Indicators */
+.cardIndicators {
+    top: 0.45em;
+}
+
+[dir="ltr"] .cardIndicators {
+    right: 0.45em;
+}
+
+[dir="rtl"] .cardIndicators {
+    left: 0.45em;
+}
+
+.countIndicator,
+.fullSyncIndicator,
+.mediaSourceIndicator,
+.playedIndicator {
+    background: rgb(var(--hadal-accent));
+    box-shadow: none;
+    color: var(--hadal-on-accent);
+    font-weight: 700;
+}
+
+.countIndicator {
+    min-width: 2em;
+    padding: 0 0.5em;
+    width: auto;
+}
+
+.videoIndicator {
+    background: rgba(var(--hadal-bg), 0.8);
+    box-shadow: none;
+}
+
+.missingIndicator,
+.unairedIndicator {
+    background: var(--hadal-danger);
+}
+
+/* Hover controls */
+.cardOverlayContainer {
+    background: rgba(var(--hadal-bg), 0.62);
+    transition: opacity var(--hadal-speed);
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary:hover {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+    transform: scale(1.08);
+    transition: transform var(--hadal-speed);
+}
+
+.cardOverlayButtonIcon {
+    background-color: rgba(var(--hadal-bg), 0.78) !important;
+}
+
+.cardOverlayButtonIcon-hover {
+    background: transparent !important;
+}
+
+.itemSelectionPanel {
+    border-color: rgb(var(--hadal-accent));
+    border-radius: var(--hadal-radius);
+}
+
+.selectionCommandsPanel {
+    background: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent) !important;
+}
