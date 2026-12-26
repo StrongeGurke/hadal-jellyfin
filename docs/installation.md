@@ -10,21 +10,25 @@
 Open **Dashboard > Branding**, put this at the very top of **Custom CSS code** and save:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/StrongeGurke/hadal-jellyfin@1/dist/hadal.min.css");
+@import url("https://cdn.jsdelivr.net/gh/StrongeGurke/hadal-jellyfin@2/dist/hadal.min.css");
 ```
 
 Browsers ignore an `@import` that comes after other rules. Your own additions belong below it.
 
 | Address | Behaviour |
 |---|---|
-| `hadal-jellyfin@1` | Follows every 1.x release. The CDN picks up a new one within a day, browsers may keep the old file for up to a week. |
-| `hadal-jellyfin@1.0.0` | Never changes. |
+| `hadal-jellyfin@2` | Follows every 2.x release. The CDN picks up a new one within a day, browsers may keep the old file for up to a week. |
+| `hadal-jellyfin@2.0.0` | Never changes. |
 
 Every device that opens Jellyfin then loads this one file from jsDelivr.
 
 ## Without a CDN
 
-Copy the content of [`dist/hadal.min.css`](https://raw.githubusercontent.com/StrongeGurke/hadal-jellyfin/v1.0.0/dist/hadal.min.css) into the **Custom CSS code** field instead of the line above. Nothing is loaded from outside your server then. This also helps on networks without internet access. To update, replace the text.
+Copy the content of [`dist/hadal.min.css`](https://raw.githubusercontent.com/StrongeGurke/hadal-jellyfin/v2.0.0/dist/hadal.min.css) into the **Custom CSS code** field instead of the line above. Nothing is loaded from outside your server then. This also helps on networks without internet access. To update, replace the text.
+
+## Updating from 1.x
+
+Change `@1` to `@2` in the line above, or replace the pasted text. Version 2 is a new design; your own variables keep working. `@1` stays available and does not change.
 
 ## Only for one user or device
 

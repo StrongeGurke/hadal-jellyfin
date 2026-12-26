@@ -3,7 +3,7 @@
 Put your changes below the `@import` line. One block is enough:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/StrongeGurke/hadal-jellyfin@1/dist/hadal.min.css");
+@import url("https://cdn.jsdelivr.net/gh/StrongeGurke/hadal-jellyfin@2/dist/hadal.min.css");
 
 :root {
     --hadal-accent: 240, 178, 92;

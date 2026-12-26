@@ -58,6 +58,112 @@
     animation-delay: 170ms;
 }
 
+/* Tabs, lists and tools */
+@keyframes hadal-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes hadal-beat {
+    0% {
+        transform: scale(0.6);
+    }
+
+    55% {
+        transform: scale(1.28);
+    }
+
+    100% {
+        transform: none;
+    }
+}
+
+.layout-desktop .pageTabContent.is-active,
+.layout-mobile .pageTabContent.is-active {
+    animation: hadal-fade 320ms ease-out backwards;
+}
+
+/* The first rows of a library arrive one card after the other. */
+.layout-desktop .vertical-wrap > .card:nth-child(-n + 16),
+.layout-mobile .vertical-wrap > .card:nth-child(-n + 9) {
+    animation: hadal-rise 460ms var(--hadal-ease) backwards;
+}
+
+.layout-desktop .vertical-wrap > .card:nth-child(4n + 2),
+.layout-mobile .vertical-wrap > .card:nth-child(3n + 2) {
+    animation-delay: 45ms;
+}
+
+.layout-desktop .vertical-wrap > .card:nth-child(4n + 3),
+.layout-mobile .vertical-wrap > .card:nth-child(3n + 3) {
+    animation-delay: 90ms;
+}
+
+.layout-desktop .vertical-wrap > .card:nth-child(4n + 4) {
+    animation-delay: 135ms;
+}
+
+/* The buttons of a film pop up in a row, and a heart or check mark beats when it is set. */
+.layout-desktop .mainDetailButtons > .detailButton,
+.layout-mobile .mainDetailButtons > .detailButton {
+    animation: hadal-pop 420ms 160ms var(--hadal-spring) backwards;
+}
+
+.layout-desktop .mainDetailButtons > .detailButton:nth-child(n + 4),
+.layout-mobile .mainDetailButtons > .detailButton:nth-child(n + 4) {
+    animation-delay: 215ms;
+}
+
+.layout-desktop .mainDetailButtons > .detailButton:nth-child(n + 8),
+.layout-mobile .mainDetailButtons > .detailButton:nth-child(n + 8) {
+    animation-delay: 270ms;
+}
+
+.ratingbutton-icon-withrating,
+.playstatebutton-icon-played {
+    animation: hadal-beat 460ms var(--hadal-ease);
+}
+
+/* Entries of a menu follow the island that opens. */
+.layout-desktop .actionSheetMenuItem,
+.layout-mobile .actionSheetMenuItem,
+.MuiMenu-paper .MuiMenuItem-root {
+    animation: hadal-rise 320ms var(--hadal-ease) backwards;
+}
+
+.layout-desktop .actionSheetMenuItem:nth-child(n + 3),
+.layout-mobile .actionSheetMenuItem:nth-child(n + 3),
+.MuiMenu-paper .MuiMenuItem-root:nth-child(n + 3) {
+    animation-delay: 35ms;
+}
+
+.layout-desktop .actionSheetMenuItem:nth-child(n + 6),
+.layout-mobile .actionSheetMenuItem:nth-child(n + 6),
+.MuiMenu-paper .MuiMenuItem-root:nth-child(n + 6) {
+    animation-delay: 70ms;
+}
+
+/* Rows further down arrive while they are scrolled into view, where the browser can do that
+   without a script. Everywhere else they keep the entrance from above. The picture behind the
+   page stays still on purpose: moving or fading it made scrolling half as expensive again. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(n + 4),
+        .layout-mobile .homeSectionsContainer > .verticalSection:nth-child(n + 4) {
+            animation: hadal-rise linear both;
+            animation-range: entry 0% entry 55%;
+            animation-timeline: view();
+        }
+    }
+}
+
 /* React menus set their own durations; only the curve is shared with the other islands. */
 .MuiPopover-paper,
 .MuiMenu-paper {

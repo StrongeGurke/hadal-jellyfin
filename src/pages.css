@@ -27,9 +27,57 @@
     padding: 0.7em 1.2em;
 }
 
+/* The magnifier sits inside the field. */
 .searchfields-icon {
     color: var(--hadal-muted);
-    margin-bottom: 0.3em;
+    margin-bottom: 0.25em;
+    pointer-events: none;
+    position: relative;
+    z-index: 1;
+}
+
+[dir="ltr"] .searchfields-icon {
+    left: 0.5em;
+    margin-left: 0;
+    margin-right: -1em;
+}
+
+[dir="rtl"] .searchfields-icon {
+    margin-left: -1em;
+    margin-right: 0;
+    right: 0.5em;
+}
+
+[dir="ltr"] .searchFields .emby-input {
+    padding-left: 3em;
+}
+
+[dir="rtl"] .searchFields .emby-input {
+    padding-right: 3em;
+}
+
+.searchSuggestionsList {
+    margin: 0 auto;
+    max-width: 62em;
+}
+
+.searchSuggestionsList > div {
+    display: inline-block;
+}
+
+.searchSuggestionsList .button-link {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+    color: var(--hadal-text);
+    margin: 0.25em 0.2em;
+    padding: 0.65em 1.15em;
+    text-decoration: none;
+    transition: background-color var(--hadal-speed), transform 260ms var(--hadal-spring);
+}
+
+.searchSuggestionsList .button-link:active {
+    transform: scale(0.95);
 }
 
 #loginPage .readOnlyContent .raised {
@@ -71,4 +119,106 @@
 .ui-corner-all,
 .ui-shadow {
     background-color: var(--hadal-surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .searchSuggestionsList .button-link:hover {
+        background-color: var(--hadal-high);
+    }
+}
+
+/* Preferences: every group of settings is an island. */
+.userPreferencesPage form .verticalSection,
+.userPreferencesPage form .detailSection {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: var(--hadal-radius-panel);
+    box-sizing: border-box;
+    margin-bottom: 1.1em;
+    padding: 1.3em 1.6em 0.5em;
+}
+
+.userPreferencesPage form .verticalSection > .button-submit:last-child,
+.userPreferencesPage form .detailSection > div:last-child > .button-submit {
+    margin-bottom: 0.9em;
+}
+
+/* The subtitle page has a single option between its groups. */
+.userPreferencesPage form > .verticalSection + .checkboxContainer {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: var(--hadal-radius-panel);
+    margin-bottom: 1.1em;
+    padding: 1.1em 1.6em;
+}
+
+#userProfilePage .readOnlyContent {
+    margin-top: 0.8em;
+}
+
+/* Some groups contain further groups. */
+.userPreferencesPage form .verticalSection .verticalSection {
+    background-color: transparent;
+    border: 0;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+.userPreferencesPage form .verticalSection > .sectionTitle:first-child {
+    margin-top: 0;
+}
+
+.userPreferencesPage form .verticalSection .itemsContainer.vertical-list {
+    border: 0;
+    padding: 0;
+}
+
+.userPreferencesPage form {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.subtitleappearance-preview {
+    border-radius: 20px;
+}
+
+@media (max-width: 40em) {
+    .userPreferencesPage form .verticalSection,
+    .userPreferencesPage form .detailSection {
+        padding: 1.1em 1.1em 0.3em;
+    }
+
+    .userPreferencesPage form > .verticalSection + .checkboxContainer {
+        padding: 1.1em;
+    }
+}
+
+/* Profile picture */
+.userProfilePage .imagePlaceHolder,
+#userProfilePage .imagePlaceHolder,
+#userProfilePage #image {
+    background-color: var(--hadal-raised);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+/* The display preferences have no groups in the classic interface, so the form is the island. */
+#displayPreferencesPage.mainAnimatedPage form {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: var(--hadal-radius-panel);
+    box-sizing: border-box;
+    padding: 1.3em 1.6em 1.6em;
+}
+
+#displayPreferencesPage.mainAnimatedPage form > .sectionTitle:first-child {
+    margin-top: 0;
+}
+
+/* In the modern one they are drawn by React. */
+.userPreferencesPage form > .MuiStack-root > .MuiStack-root {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: var(--hadal-radius-panel);
+    padding: 1.3em 1.4em 1.5em;
 }

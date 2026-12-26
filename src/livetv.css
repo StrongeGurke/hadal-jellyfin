@@ -1,8 +1,55 @@
 /* Guide. Category colours stay recognisable but give white text enough contrast. */
 .channelPrograms,
-.guide-channelHeaderCell,
+.guide-channelHeaderCell {
+    border-color: transparent;
+}
+
+/* Every programme is an island; the gap is a border the background does not reach. */
 .programCell {
-    border-color: var(--hadal-line);
+    background-clip: padding-box !important;
+    background-color: var(--hadal-surface);
+    border: 2px solid transparent;
+    border-radius: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .programCell {
+        transition: background-color var(--hadal-speed);
+    }
+
+    .programCell:hover {
+        background-color: var(--hadal-high);
+    }
+
+    .guide-channelHeaderCell:hover {
+        color: var(--hadal-text);
+    }
+}
+
+.guide-channelHeaderCell {
+    border-radius: 16px;
+    color: var(--hadal-muted);
+}
+
+.tvGuideHeader {
+    padding-top: 0.6em;
+}
+
+.guideDateTabs {
+    text-align: center;
+}
+
+.guideDateTabsSlider {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 28px;
+    display: inline-block;
+    padding: 0.2em;
+}
+
+.guide-date-tab-button {
+    border-radius: 22px;
+    padding: 0.5em 1em !important;
 }
 
 .guide-headerTimeslots {
@@ -10,23 +57,23 @@
 }
 
 .programCell-active {
-    background: var(--hadal-surface) !important;
+    background-color: var(--hadal-high) !important;
 }
 
 .programCell-sports {
-    background: #2c3a78 !important;
+    background-color: #2c3a78 !important;
 }
 
 .programCell-movie {
-    background: #4b2f86 !important;
+    background-color: #4b2f86 !important;
 }
 
 .programCell-kids {
-    background: #14567c !important;
+    background-color: #14567c !important;
 }
 
 .programCell-news {
-    background: #22593c !important;
+    background-color: #22593c !important;
 }
 
 .guide-channelHeaderCell:focus,

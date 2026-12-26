@@ -76,5 +76,5 @@ export function artwork(seed, width, height, { title, subtitle, kind = 'scene' }
 
 /** A transparent title logo, the way Jellyfin expects `logo.png`. */
 export function logo(title, width, height) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><text x="50%" y="62%" font-size="${Math.min(height * 0.5, (width / title.length) * 1.35)}" text-anchor="middle" fill="#fff" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" letter-spacing="4">${title.toUpperCase()}</text></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><text x="50%" y="62%" font-size="${Math.min(height * 0.5, (width / title.length) * 1.15)}" text-anchor="middle" fill="#fff" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" letter-spacing="4">${title.toUpperCase()}</text></svg>`;
 }

@@ -90,6 +90,18 @@
     width: 44px;
 }
 
+/* 10.11 has the same tools inside the page. */
+.libraryPage .MuiButtonGroup-text,
+.libraryPage .MuiBox-root > .MuiButton-textSizeLarge {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+}
+
+.libraryPage .MuiButtonGroup-text .MuiButtonGroup-grouped {
+    border-color: transparent;
+}
+
 /* The row of a library: its name, the count and groups of tools */
 .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
     margin-top: 6px;
@@ -241,8 +253,24 @@
     box-shadow: none;
 }
 
+.alphaPicker-fixed-right .MuiToggleButtonGroup-vertical {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+    padding: 0.5em 0.1em;
+}
+
+/* 27 letters have to fit between the header and the bar at the bottom. */
 .alphaPicker-fixed-right .MuiToggleButton-root {
+    border: 0;
     border-radius: 50%;
+    font-size: 0.82rem;
+    height: calc((100vh - 13em) / 27);
+    line-height: 1;
+    max-height: 1.9em;
+    min-height: 0;
+    padding: 0;
+    width: 1.9em;
     color: var(--hadal-muted);
 }
 

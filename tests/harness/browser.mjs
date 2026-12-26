@@ -92,6 +92,8 @@ function track(page) {
         state.changed = Date.now();
     };
     page.on('request', request => {
+        // JellyNotify keeps one request open all the time to hear about news.
+        if (request.url().includes('/Me/Changes')) return;
         state.open.add(request);
         state.changed = Date.now();
     });

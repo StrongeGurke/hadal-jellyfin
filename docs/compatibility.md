@@ -8,10 +8,10 @@ All tests ran against real Jellyfin servers in containers, with a library of gen
 
 | Engine | Jellyfin | Scope | Result |
 |---|---|---|---|
-| Chromium 159 | 12.4 | 9 screen sizes, classic and modern interface, 21 pages, 9 menus and players, keyboard, reduced motion, real installation | 480 of 480 checks |
-| Chromium 159 | 10.11.11 | the same | 480 of 480 checks |
-| Firefox 159 | 12.4 | desktop, tablet, phone and television | 213 of 213 checks |
-| WebKit 27.2 (Linux build) | 12.4 | desktop, tablet, phone and television | 208 of 213 checks, see below |
+| Chromium 159 | 12.4 | 9 screen sizes, classic and modern interface, 21 pages, 9 menus and players, keyboard, hover, header buttons of plugins, reduced motion, real installation | 492 of 492 checks |
+| Chromium 159 | 10.11.11 | the same | 492 of 492 checks |
+| Firefox 159 | 12.4 | desktop, tablet, phone and television | 223 of 223 checks |
+| WebKit 27.2 (Linux build) | 12.4 | desktop, tablet, phone and television | 218 of 223 checks, see below |
 | Chrome 64 | 12.4 | television, 6 pages | no problems |
 | Chrome 56 | 12.4 and 10.11.11 | television, 6 pages | no problems |
 
@@ -43,7 +43,9 @@ These clients show the web interface of the server or of a bundled web client, s
 - Titles are replaced by logos only in browsers with `:has()`, such as Chrome 105, Safari 15.4 and Firefox 121 or newer. Older ones show both.
 - Typefaces were only seen as they appear on Linux. San Francisco, Segoe UI and Roboto were not checked.
 - Subtitles overlap the player controls while these are visible, as they do without a theme.
-- Plugins that bring their own pages are only covered as far as they use the elements of Jellyfin.
+- Of the plugins, only JellyNotify 1.2.0 and JellyfinWrapped 1.0.2 were tested, on Jellyfin 12.4 and 10.11.11. Others are covered as far as they use the elements of Jellyfin, such as its header buttons and dialogs. If a colourful look was picked in one of the two, its colours stay and only the shapes change. The story of JellyfinWrapped keeps its own look.
+- Settings pages of plugins are part of the dashboard and therefore not reachable.
+- Rows of the home page only follow the scrolling in browsers with view timelines. Others show the same entrance once, when the page opens.
 - Jellyfin before 10.11 is not supported.
 
 ## Speed
@@ -53,18 +55,18 @@ These clients show the web interface of the server or of a bundled web client, s
 | | Without a theme | Abyss 1.2.3 | Hadal |
 |---|---|---|---|
 | **Television, 1920x1080** |  |  |  |
-| Open a library | 1720 ms | 1910 ms | 1360 ms |
-| Open a series | 1910 ms | 2230 ms | 1600 ms |
-| Scroll home, per frame | 20.2 ms | 28.4 ms | 21.0 ms |
-| Scroll a library, per frame | 20.5 ms | 21.9 ms | 20.7 ms |
-| Scroll a series, per frame | 19.6 ms | 22.4 ms | 20.9 ms |
+| Open a library | 1330 ms | 1980 ms | 1440 ms |
+| Open a series | 1970 ms | 2210 ms | 1560 ms |
+| Scroll home, per frame | 20.9 ms | 28.7 ms | 21.4 ms |
+| Scroll a library, per frame | 20.9 ms | 21.9 ms | 21.0 ms |
+| Scroll a series, per frame | 19.8 ms | 23.2 ms | 21.3 ms |
 | **Desktop, 1440x900** |  |  |  |
-| Open a library | 1730 ms | 2040 ms | 1450 ms |
-| Open a series | 1970 ms | 2140 ms | 1810 ms |
-| Scroll home, per frame | 22.3 ms | 25.3 ms | 22.7 ms |
-| Scroll a library, per frame | 18.6 ms | 19.3 ms | 18.6 ms |
-| Scroll a series, per frame | 19.3 ms | 21.6 ms | 18.6 ms |
+| Open a library | 1800 ms | 1970 ms | 1890 ms |
+| Open a series | 2010 ms | 2270 ms | 1990 ms |
+| Scroll home, per frame | 22.3 ms | 26.1 ms | 24.5 ms |
+| Scroll a library, per frame | 18.1 ms | 19.1 ms | 18.8 ms |
+| Scroll a series, per frame | 19.1 ms | 21.5 ms | 19.2 ms |
 
-Opening pages is faster because Hadal shortens the fade of the backdrop. Scrolling varies by about 10 percent between runs, so the differences to plain Jellyfin mean nothing. A device with a graphics chip will show other numbers.
+Hadal shortens the fade of the backdrop, which pays for the animations it adds on desktops. The numbers vary by about 10 percent between runs, opening a library on television by up to 30, so small differences mean little. The home page on desktops was a little slower in every run, because its rows follow the scrolling. A device with a graphics chip will show other numbers.
 
 There is no separate low-power version. Removing all corners, shadows and transitions on top did not make scrolling measurably cheaper, and the one costly effect that was found, the fade of the backdrop, is already off on televisions.

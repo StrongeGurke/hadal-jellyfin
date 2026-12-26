@@ -172,3 +172,63 @@
 [dir="rtl"] .mainDrawer {
     border-radius: var(--hadal-radius-panel) 0 0 var(--hadal-radius-panel);
 }
+
+/* The tools of a library and the alphabet float as islands, too. */
+.pageTabContent > .flex.justify-content-center.padded-top:not(:last-child),
+.libraryPage .itemsViewSettingsContainer {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 28px;
+    box-sizing: border-box;
+    margin: 0.5em auto 1.2em;
+    max-width: calc(100% - 4.6em);
+    min-height: 3.2em;
+    padding: 0.1em 0.7em;
+    width: -moz-fit-content;
+    width: fit-content;
+}
+
+.layout-desktop .alphaPicker-vertical,
+.layout-mobile .alphaPicker-vertical {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+    padding: 0.55em 0.1em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .layout-desktop .alphaPickerButton {
+        transition: transform 260ms var(--hadal-spring), background-color var(--hadal-speed);
+    }
+
+    .layout-desktop .alphaPickerButton:hover {
+        transform: scale(1.35);
+    }
+}
+
+@media (max-width: 26em) {
+    .pageTabContent > .flex.justify-content-center.padded-top:not(:last-child),
+    .libraryPage .itemsViewSettingsContainer {
+        padding: 0.1em 0.5em;
+    }
+
+    .itemsViewSettingsContainer .paper-icon-button-light,
+    .pageTabContent > .flex.justify-content-center.padded-top .paper-icon-button-light {
+        margin: 0;
+        padding: 0.42em;
+    }
+
+    .headerRight {
+        margin: 0 0.4em;
+        padding: 0.1em;
+    }
+
+    .headerRight .headerButton {
+        margin: 0;
+        padding: 0.42em;
+    }
+
+    .headerLeft {
+        padding: 0 0 0 0.3em;
+    }
+}

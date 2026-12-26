@@ -122,6 +122,75 @@ async function reducedMotion(browser, server, all) {
     await context.close();
 }
 
+/** A card grows under the pointer. No ancestor may cut it off, and its neighbours stay below it. */
+async function hover(browser, server, all, ui) {
+    const context = await openContext(browser, server, 'desktop', { ui, engine });
+    const page = await context.newPage();
+    for (const view of [ 'home', 'movies', 'movie' ]) {
+        await check(`${server.version} ${ui} desktop hover on ${view}`, async () => {
+            await visit(page, all[view]);
+            const cards = page.locator('.page:not(.hide) .card-hoverable:visible');
+            const problems = [];
+            let grown = 0;
+            for (const index of [ 0, 1, Math.min(6, await cards.count() - 1) ]) {
+                const card = cards.nth(index);
+                await card.scrollIntoViewIfNeeded();
+                await card.hover();
+                await page.waitForTimeout(600);
+                const { scale, cut } = await card.evaluate(element => {
+                    const art = element.querySelector('.cardScalable');
+                    const inner = art.getBoundingClientRect();
+                    const clipping = [];
+                    for (let node = art.parentElement; node && node !== document.body; node = node.parentElement) {
+                        const style = getComputedStyle(node);
+                        if (style.overflowX === 'visible' && style.overflowY === 'visible' && !/paint|content|strict/.test(style.contain)) continue;
+                        const outer = node.getBoundingClientRect();
+                        // A row may cut off its last card at the edge of the window, never a card at its top, bottom or start.
+                        const over = Math.max(outer.top - inner.top, inner.bottom - outer.bottom, node === element ? inner.right - outer.right : 0, inner.left < 0 ? 0 : outer.left - inner.left);
+                        if (over > 0.5) clipping.push(`.${node.className.split(' ')[0]} cuts ${over.toFixed(1)}px off a card`);
+                    }
+                    return { scale: inner.width / art.offsetWidth, cut: clipping };
+                });
+                if (scale > 1.02) grown++;
+                problems.push(...cut);
+                await page.mouse.move(1, 1);
+            }
+            if (!grown) problems.push('no card reacted to the pointer');
+            return [ ...new Set(problems) ];
+        }, page);
+    }
+    await context.close();
+}
+
+/** Plugins put plain buttons into the header, which have to match the ones Jellyfin draws there. */
+async function pluginButton(browser, server, all, ui, profile) {
+    const context = await openContext(browser, server, profile, { ui, engine });
+    const page = await context.newPage();
+    await check(`${server.version} ${ui} ${profile} plugin button in the header`, async () => {
+        await visit(page, all.home);
+        const found = await page.evaluate(modern => {
+            const host = document.querySelector(modern ? 'header.MuiAppBar-root .MuiToolbar-root' : '.skinHeader .headerRight');
+            const button = document.createElement('button');
+            button.className = 'headerButton headerButtonRight paper-icon-button-light';
+            button.innerHTML = '<span class="material-icons star" aria-hidden="true"></span>';
+            host.insertBefore(button, host.lastElementChild);
+            const box = element => {
+                const { width, height, top } = element.getBoundingClientRect();
+                return { width, height, middle: top + (height / 2), colour: getComputedStyle(element).backgroundColor };
+            };
+            return { own: box(button), other: box(host.querySelector(modern ? '.MuiIconButton-root' : '.headerSearchButton, .headerCastButton')), outside: [ ...host.children ].map(element => element.getBoundingClientRect()).filter(rect => rect.width && (rect.left < 0 || rect.right > window.innerWidth)).length };
+        }, ui === 'modern');
+        const problems = [];
+        if (Math.abs(found.own.width - found.own.height) > 1) problems.push(`not round: ${found.own.width}x${found.own.height}`);
+        if (Math.abs(found.own.height - found.other.height) > 3) problems.push(`height ${found.own.height} beside ${found.other.height}`);
+        if (Math.abs(found.own.middle - found.other.middle) > 1.5) problems.push('not on one line with the other buttons');
+        if (found.own.colour !== found.other.colour) problems.push(`colour ${found.own.colour} beside ${found.other.colour}`);
+        if (found.outside) problems.push(`${found.outside} buttons outside the window`);
+        return problems;
+    }, page);
+    await context.close();
+}
+
 /** The way every user gets the theme: saved as branding on the server, signed out, then a normal login. */
 async function realInstallation(browser, server) {
     await server.setCss(css);
@@ -177,6 +246,8 @@ for (const version of option('versions', '12,10.11').split(',')) {
                 // Televisions always get the classic interface.
                 if (ui === 'modern' && profile.startsWith('tv')) continue;
                 jobs.push(() => layout(browser, server, all, ui, profile));
+                if (profile === 'desktop') jobs.push(() => hover(browser, server, all, ui));
+                if (/^(desktop|small|tablet)$/.test(profile)) jobs.push(() => pluginButton(browser, server, all, ui, profile));
                 if (/^(desktop|tv)$/.test(profile)) jobs.push(() => keyboard(browser, server, all, ui, profile));
             }
         }

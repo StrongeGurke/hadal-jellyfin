@@ -72,3 +72,32 @@
     font-size: 1.08em;
     font-weight: 700;
 }
+
+/* A list of tracks, episodes or queue entries is one island. */
+.layout-desktop .itemsContainer.vertical-list,
+.layout-mobile .itemsContainer.vertical-list {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: var(--hadal-radius-panel);
+    box-sizing: border-box;
+    padding: 0.45em;
+}
+
+.layout-desktop .itemsContainer.vertical-list:empty,
+.layout-mobile .itemsContainer.vertical-list:empty {
+    display: none;
+}
+
+.libraryPage > .MuiBox-root > .itemsContainer.vertical-list {
+    margin-left: 3.3%;
+    margin-right: 3.3%;
+}
+
+.itemsContainer.vertical-list > .listItem {
+    border-radius: calc(var(--hadal-radius-panel) - 0.45em);
+}
+
+.layout-desktop .itemDetailPage .itemsContainer.vertical-list,
+.layout-mobile .itemDetailPage .itemsContainer.vertical-list {
+    margin-top: 0.8em;
+}
