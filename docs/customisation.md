@@ -39,6 +39,8 @@ All of them keep a contrast of at least 4.5 to 1 on every surface. With a dark a
 | `--hadal-raised` | `#1a1a1b` | Buttons, fields and empty cards |
 | `--hadal-high` | `#2a2a2c` | The same while hovered or selected |
 | `--hadal-line` | `rgba(255, 255, 255, 0.11)` | Hairlines |
+| `--hadal-island` | `#000000` | The island at the top |
+| `--hadal-island-line` | `#29292b` | Its outline |
 | `--hadal-text` | `#f5f5f7` | Main text |
 | `--hadal-muted` | `#a1a1a6` | Secondary text |
 | `--hadal-danger` | `#ff453a` | Favourites, recordings, deleting |
@@ -52,7 +54,7 @@ All of them keep a contrast of at least 4.5 to 1 on every surface. With a dark a
 | `--hadal-speed` | `200ms` | Length of the small transitions |
 | `--hadal-ease` | `cubic-bezier(0.16, 1, 0.3, 1)` | Curve of things that arrive |
 | `--hadal-glide` | `cubic-bezier(0.22, 0.8, 0.24, 1)` | Curve of posters under the pointer |
-| `--hadal-spring` | `cubic-bezier(0.16, 1.2, 0.3, 1)` | Curve of islands, with a slight overshoot |
+| `--hadal-spring` | `linear(…)`, or `cubic-bezier(0.16, 1.2, 0.3, 1)` in older browsers | Curve of islands, a spring that swings a little |
 
 Browsers without custom properties, before Chrome 49, always show the default colours.
 

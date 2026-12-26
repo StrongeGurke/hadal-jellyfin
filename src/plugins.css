@@ -1,48 +1,12 @@
 /* Plugins that add something to the web client. Whatever they put into the header becomes part
    of the islands there; the two below bring their own windows and get the same shapes. */
 
-/* Any button a plugin puts into the bar of the modern interface. Jellyfin Enhanced gives all of
-   them its own size with !important, so the size has to insist here as well. */
-.MuiAppBar-root .MuiToolbar-root:first-child .headerButton,
-.MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light {
-    align-items: center;
-    background-color: var(--hadal-surface);
-    border: 1px solid var(--hadal-line);
-    box-sizing: border-box;
-    color: var(--hadal-text);
-    display: inline-flex;
-    flex-shrink: 0;
-    font-size: inherit;
-    height: 44px !important;
-    justify-content: center;
-    margin: 0 3px !important;
-    padding: 0 !important;
-    transition: transform 420ms var(--hadal-ease), background-color var(--hadal-speed);
-    width: 44px !important;
-}
-
-/* Jellyfin Enhanced collects its buttons in a bar inside the bar. */
-.MuiAppBar-root .je-header-actions-host {
-    background: none;
-    border: 0;
-    flex: 0 0 auto;
-    margin: 0;
-    padding: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton:hover,
-    .MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light:hover {
-        background-color: var(--hadal-high);
-    }
-}
-
 /* JellyNotify. Its two neutral looks follow the colours of this theme; a colourful one that
    somebody picked keeps its colours and only takes over the shapes. */
 html .jn[data-theme="amoled"],
 html .jn[data-theme="jellyfin"] {
-    --jn-bg: var(--hadal-surface);
-    --jn-border: var(--hadal-line);
+    --jn-bg: var(--hadal-island);
+    --jn-border: var(--hadal-island-line);
     --jn-glow: transparent;
     --jn-muted: var(--hadal-muted);
     --jn-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
@@ -65,19 +29,21 @@ html .jn-scrim[data-theme="jellyfin"] {
     --jn-scrim: rgba(0, 0, 0, 0.6);
 }
 
-/* The list is an island that grows out of the bell instead of a bar along the edge. */
+/* The list is a second shape that the island lets down, instead of a bar along the edge. */
 html .jn-panel {
     border: 1px solid var(--jn-border);
     border-radius: 34px;
     bottom: auto;
     box-sizing: border-box;
-    max-height: calc(100vh - 24px);
+    max-height: calc(100vh - 82px);
+    left: 50%;
+    margin-left: -220px;
     min-height: 24em;
     overflow: hidden;
-    right: 12px;
-    top: 12px;
-    transform-origin: 78% 0;
-    width: 420px;
+    right: auto;
+    top: 70px;
+    transform-origin: 50% 0;
+    width: 440px;
 }
 
 html .jn-tabs {
@@ -149,39 +115,51 @@ html .jn-bell--floating {
 @media (max-width: 600px) {
     html .jn-panel {
         left: 10px;
-        max-height: calc(100vh - 90px);
+        margin-left: 0;
+        max-height: calc(100vh - 150px);
         right: 10px;
-        top: 10px;
         width: auto;
     }
 }
 
+/* It starts with the shape of the island and unrolls from there. */
 @keyframes hadal-panel-in {
     from {
+        clip-path: inset(0 22% 88% 22% round 26px);
         opacity: 0;
-        transform: translate3d(0, -14px, 0) scale(0.72);
+        transform: translate3d(0, -56px, 0);
+    }
+
+    40% {
+        opacity: 1;
     }
 
     to {
+        clip-path: inset(0 0 0 0 round 34px);
         opacity: 1;
         transform: none;
     }
 }
 
 @keyframes hadal-panel-out {
+    from {
+        clip-path: inset(0 0 0 0 round 34px);
+    }
+
     to {
+        clip-path: inset(0 22% 88% 22% round 26px);
         opacity: 0;
-        transform: translate3d(0, -10px, 0) scale(0.86);
+        transform: translate3d(0, -56px, 0);
     }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     html .jn-panel {
-        animation: hadal-panel-in 460ms var(--hadal-spring) both;
+        animation: hadal-panel-in 620ms var(--hadal-spring) both;
     }
 
     html .jn-panel.jn-leaving {
-        animation: hadal-panel-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+        animation: hadal-panel-out 260ms cubic-bezier(0.4, 0, 0.6, 1) both;
     }
 }
 
@@ -220,27 +198,6 @@ html .jw .jw-btn {
         right: 12px;
         top: 12px;
         width: 380px;
-    }
-}
-
-/* With two or more extra buttons the bar gets too wide for phones. */
-@media (max-width: 430px) {
-    .MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root,
-    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton,
-    .MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light {
-        height: 40px !important;
-        margin: 0 2px !important;
-        width: 40px !important;
-    }
-}
-
-@media (max-width: 360px) {
-    .MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root,
-    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton,
-    .MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light {
-        height: 36px !important;
-        margin: 0 1px !important;
-        width: 36px !important;
     }
 }
 

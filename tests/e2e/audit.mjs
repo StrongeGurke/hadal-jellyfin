@@ -54,6 +54,12 @@ export function audit(page, { view }) {
                 opacity *= Number(own);
                 if (backgroundImage !== 'none') picture = true;
                 const colour = channels(backgroundColor);
+                // The mark behind the current view is drawn by the island and has to sit right behind the name.
+                const mark = node === element ? null : getComputedStyle(node, '::before');
+                if (mark && mark.position === 'absolute' && mark.content !== 'none' && Number(mark.opacity) === 1) {
+                    const left = node.getBoundingClientRect().left + node.clientLeft + parseFloat(mark.left);
+                    if (left <= box.left + 2 && left + parseFloat(mark.width) >= box.right - 2) layers.push(channels(mark.backgroundColor));
+                }
                 if (colour.length >= 3 && (colour.length > 3 ? colour[3] : 1) > 0) layers.push(colour);
                 if (picture || (colour.length >= 3 && (colour.length > 3 ? colour[3] : 1) === 1)) break;
             }

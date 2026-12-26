@@ -1,4 +1,4 @@
-/*! Hadal 2.2.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
+/*! Hadal 2.3.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
 /*
  * Design tokens. Every value here can be overridden after the @import line in the
  * custom CSS field. Tokens marked "R, G, B" hold bare channels, so that the theme can
@@ -17,6 +17,10 @@
     --hadal-raised: #1a1a1b;
     --hadal-high: #2a2a2c;
     --hadal-line: rgba(255, 255, 255, 0.11);
+
+    /* The island at the top: pure black, so that it melts into the edge of an OLED display. */
+    --hadal-island: #000000;
+    --hadal-island-line: #29292b;
 
     --hadal-text: #f5f5f7;
     --hadal-muted: #a1a1a6;
@@ -40,6 +44,13 @@
     --hadal-ease: cubic-bezier(0.16, 1, 0.3, 1);
     --hadal-glide: cubic-bezier(0.22, 0.8, 0.24, 1);
     --hadal-spring: cubic-bezier(0.16, 1.2, 0.3, 1);
+}
+
+/* A real spring where the browser can draw one: it takes about half a second and swings a little. */
+@supports (transition-timing-function: linear(0, 1)) {
+    :root {
+        --hadal-spring: linear(0, 0.063 4%, 0.206 8%, 0.375 12%, 0.579 17%, 0.746 22%, 0.867 27%, 0.947 32%, 0.993 37%, 1.017 42%, 1.025 48%, 1.022 55%, 1.013 64%, 1.004 75%, 1);
+    }
 }
 
 /* Jellyfin 12 and the experimental layout of 10.11 read these. The attribute selector
@@ -424,66 +435,6 @@ a[data-role="button"],
     letter-spacing: -0.02em;
 }
 
-.headerTop {
-    padding: 0.7em 0;
-}
-
-.headerLeft {
-    padding: 0 0.6em;
-}
-
-.headerRight {
-    background-color: #101010;
-    background-color: var(--hadal-surface);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border: 1px solid var(--hadal-line);
-    border-radius: 99px;
-    margin: 0 0.8em;
-    padding: 0.1em 0.25em;
-}
-
-.headerRight .headerButton {
-    margin: 0 0.05em;
-}
-
-.headerLeft .headerButton {
-    background-color: #101010;
-    background-color: var(--hadal-surface);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11);
-    box-shadow: inset 0 0 0 1px var(--hadal-line);
-    margin: 0 0.2em;
-}
-
-.headerLeft .headerButton:focus-visible {
-    box-shadow: inset 0 0 0 2px rgb(255, 255, 255);
-    box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
-}
-
-.headerSelectedPlayer {
-    font-size: 0.9em;
-    margin: 0 0.5em;
-}
-
-.headerSelectedPlayer:empty {
-    margin: 0;
-}
-
-/* The tabs share one island, which keeps the width of its content. */
-.headerTabs .tabs-viewmenubar {
-    text-align: center;
-}
-
-.headerTabs .emby-tabs-slider {
-    background-color: #101010;
-    background-color: var(--hadal-surface);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border: 1px solid var(--hadal-line);
-    border-radius: 99px;
-    display: inline-block;
-    margin: 0.25em 0.8em 0.5em;
-    padding: 0.25em;
-}
-
 .emby-tab-button {
     border-radius: 99px;
     color: #a1a1a6;
@@ -658,20 +609,6 @@ a[data-role="button"],
         margin: 0;
         padding: 0.42em;
     }
-
-    .headerRight {
-        margin: 0 0.4em;
-        padding: 0.1em;
-    }
-
-    .headerRight .headerButton {
-        margin: 0;
-        padding: 0.42em;
-    }
-
-    .headerLeft {
-        padding: 0 0 0 0.3em;
-    }
 }
 
 /* The React interface: "Modern" in Jellyfin 12, "Experimental" in 10.11. Only stable
@@ -690,15 +627,6 @@ a[data-role="button"],
     background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.92) 0%, rgba(var(--hadal-bg), 0.6) 55%, rgba(var(--hadal-bg), 0) 100%);
 }
 
-/* Jellyfin measures this bar without its padding, so the distance is a margin inside. */
-.MuiAppBar-root > .MuiToolbar-root:first-child {
-    margin-top: 10px;
-}
-
-.MuiAppBar-root > .MuiToolbar-root:last-child {
-    margin-bottom: 8px;
-}
-
 /* Jellyfin 12 puts a spacer behind the bar and follows its height. The experimental layout of
    10.11 counts on 48 pixels, so its pages need the distance themselves. */
 .MuiAppBar-root ~ main .libraryPage:not(.itemDetailPage) {
@@ -710,71 +638,15 @@ a[data-role="button"],
 }
 
 .layout-mobile .MuiAppBar-root + div[aria-hidden] ~ main .itemBackdrop {
-    margin-top: -66px !important;
+    margin-top: -70px !important;
 }
 
 .layout-mobile .MuiAppBar-root + div[aria-hidden] ~ main .detailLogo {
-    margin-top: -66px;
+    margin-top: -70px;
 }
 
 .layout-mobile .itemBackdrop::before {
     background: none !important;
-}
-
-/* Navigation: one island with the current view as a pill */
-.MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root {
-    background-color: #101010;
-    background-color: var(--hadal-surface);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border: 1px solid var(--hadal-line);
-    border-radius: 99px;
-    padding: 3px;
-}
-
-.MuiAppBar-root .MuiStack-root > .MuiButton-text {
-    border-radius: 99px;
-    padding: 0.4em 1em;
-    transition: background-color 200ms, color 200ms;
-    transition: background-color var(--hadal-speed), color var(--hadal-speed);
-    white-space: nowrap;
-}
-
-.MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorInherit {
-    color: #a1a1a6;
-    color: var(--hadal-muted);
-}
-
-.MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary {
-    background-color: rgb(255, 255, 255);
-    background-color: rgb(var(--hadal-accent));
-    color: #000000;
-    color: var(--hadal-on-accent);
-}
-
-.MuiAppBar-root .MuiStack-root > .MuiButton-text:first-child {
-    color: #f5f5f7;
-    color: var(--hadal-text);
-    font-weight: 700;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorInherit:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-        color: #f5f5f7;
-        color: var(--hadal-text);
-    }
-}
-
-/* Everything beside it is a round button of its own. */
-.MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root {
-    background-color: #101010;
-    background-color: var(--hadal-surface);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border: 1px solid var(--hadal-line);
-    height: 44px;
-    margin: 0 3px;
-    padding: 0;
-    width: 44px;
 }
 
 /* 10.11 has the same tools inside the page. */
@@ -788,32 +660,6 @@ a[data-role="button"],
 }
 
 .libraryPage .MuiButtonGroup-text .MuiButtonGroup-grouped {
-    border-color: transparent;
-}
-
-/* The row of a library: its name, the count and groups of tools */
-.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
-    margin-top: 6px;
-}
-
-.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-text,
-.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text {
-    background-color: #101010;
-    background-color: var(--hadal-surface);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border: 1px solid var(--hadal-line);
-    border-radius: 99px;
-}
-
-.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text {
-    padding: 0.2em 0.9em;
-}
-
-.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text .MuiTypography-root {
-    font-size: 1.2rem;
-}
-
-.MuiAppBar-root .MuiButtonGroup-text .MuiButtonGroup-grouped {
     border-color: transparent;
 }
 
@@ -3067,53 +2913,12 @@ progress::-moz-progress-bar {
 /* Plugins that add something to the web client. Whatever they put into the header becomes part
    of the islands there; the two below bring their own windows and get the same shapes. */
 
-/* Any button a plugin puts into the bar of the modern interface. Jellyfin Enhanced gives all of
-   them its own size with !important, so the size has to insist here as well. */
-.MuiAppBar-root .MuiToolbar-root:first-child .headerButton,
-.MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light {
-    align-items: center;
-    background-color: #101010;
-    background-color: var(--hadal-surface);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border: 1px solid var(--hadal-line);
-    box-sizing: border-box;
-    color: #f5f5f7;
-    color: var(--hadal-text);
-    display: inline-flex;
-    flex-shrink: 0;
-    font-size: inherit;
-    height: 44px !important;
-    justify-content: center;
-    margin: 0 3px !important;
-    padding: 0 !important;
-    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms;
-    transition: transform 420ms var(--hadal-ease), background-color var(--hadal-speed);
-    width: 44px !important;
-}
-
-/* Jellyfin Enhanced collects its buttons in a bar inside the bar. */
-.MuiAppBar-root .je-header-actions-host {
-    background: none;
-    border: 0;
-    flex: 0 0 auto;
-    margin: 0;
-    padding: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton:hover,
-    .MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light:hover {
-        background-color: #2a2a2c;
-        background-color: var(--hadal-high);
-    }
-}
-
 /* JellyNotify. Its two neutral looks follow the colours of this theme; a colourful one that
    somebody picked keeps its colours and only takes over the shapes. */
 html .jn[data-theme="amoled"],
 html .jn[data-theme="jellyfin"] {
-    --jn-bg: var(--hadal-surface);
-    --jn-border: var(--hadal-line);
+    --jn-bg: var(--hadal-island);
+    --jn-border: var(--hadal-island-line);
     --jn-glow: transparent;
     --jn-muted: var(--hadal-muted);
     --jn-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
@@ -3136,19 +2941,21 @@ html .jn-scrim[data-theme="jellyfin"] {
     --jn-scrim: rgba(0, 0, 0, 0.6);
 }
 
-/* The list is an island that grows out of the bell instead of a bar along the edge. */
+/* The list is a second shape that the island lets down, instead of a bar along the edge. */
 html .jn-panel {
     border: 1px solid var(--jn-border);
     border-radius: 34px;
     bottom: auto;
     box-sizing: border-box;
-    max-height: calc(100vh - 24px);
+    max-height: calc(100vh - 82px);
+    left: 50%;
+    margin-left: -220px;
     min-height: 24em;
     overflow: hidden;
-    right: 12px;
-    top: 12px;
-    transform-origin: 78% 0;
-    width: 420px;
+    right: auto;
+    top: 70px;
+    transform-origin: 50% 0;
+    width: 440px;
 }
 
 html .jn-tabs {
@@ -3224,62 +3031,92 @@ html .jn-bell--floating {
 @media (max-width: 600px) {
     html .jn-panel {
         left: 10px;
-        max-height: calc(100vh - 90px);
+        margin-left: 0;
+        max-height: calc(100vh - 150px);
         right: 10px;
-        top: 10px;
         width: auto;
     }
 }
 
+/* It starts with the shape of the island and unrolls from there. */
 @-webkit-keyframes hadal-panel-in {
     from {
+        -webkit-clip-path: inset(0 22% 88% 22% round 26px);
+                clip-path: inset(0 22% 88% 22% round 26px);
         opacity: 0;
-        transform: translate3d(0, -14px, 0) scale(0.72);
+        transform: translate3d(0, -56px, 0);
+    }
+
+    40% {
+        opacity: 1;
     }
 
     to {
+        -webkit-clip-path: inset(0 0 0 0 round 34px);
+                clip-path: inset(0 0 0 0 round 34px);
         opacity: 1;
         transform: none;
     }
 }
-
 @keyframes hadal-panel-in {
     from {
+        -webkit-clip-path: inset(0 22% 88% 22% round 26px);
+                clip-path: inset(0 22% 88% 22% round 26px);
         opacity: 0;
-        transform: translate3d(0, -14px, 0) scale(0.72);
+        transform: translate3d(0, -56px, 0);
+    }
+
+    40% {
+        opacity: 1;
     }
 
     to {
+        -webkit-clip-path: inset(0 0 0 0 round 34px);
+                clip-path: inset(0 0 0 0 round 34px);
         opacity: 1;
         transform: none;
     }
 }
 
 @-webkit-keyframes hadal-panel-out {
+    from {
+        -webkit-clip-path: inset(0 0 0 0 round 34px);
+                clip-path: inset(0 0 0 0 round 34px);
+    }
+
     to {
+        -webkit-clip-path: inset(0 22% 88% 22% round 26px);
+                clip-path: inset(0 22% 88% 22% round 26px);
         opacity: 0;
-        transform: translate3d(0, -10px, 0) scale(0.86);
+        transform: translate3d(0, -56px, 0);
     }
 }
 
 @keyframes hadal-panel-out {
+    from {
+        -webkit-clip-path: inset(0 0 0 0 round 34px);
+                clip-path: inset(0 0 0 0 round 34px);
+    }
+
     to {
+        -webkit-clip-path: inset(0 22% 88% 22% round 26px);
+                clip-path: inset(0 22% 88% 22% round 26px);
         opacity: 0;
-        transform: translate3d(0, -10px, 0) scale(0.86);
+        transform: translate3d(0, -56px, 0);
     }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     html .jn-panel {
-        -webkit-animation: hadal-panel-in 460ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
-                animation: hadal-panel-in 460ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
-        -webkit-animation: hadal-panel-in 460ms var(--hadal-spring) both;
-                animation: hadal-panel-in 460ms var(--hadal-spring) both;
+        -webkit-animation: hadal-panel-in 620ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
+                animation: hadal-panel-in 620ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
+        -webkit-animation: hadal-panel-in 620ms var(--hadal-spring) both;
+                animation: hadal-panel-in 620ms var(--hadal-spring) both;
     }
 
     html .jn-panel.jn-leaving {
-        -webkit-animation: hadal-panel-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
-                animation: hadal-panel-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+        -webkit-animation: hadal-panel-out 260ms cubic-bezier(0.4, 0, 0.6, 1) both;
+                animation: hadal-panel-out 260ms cubic-bezier(0.4, 0, 0.6, 1) both;
     }
 }
 
@@ -3325,27 +3162,6 @@ html .jw .jw-btn {
     }
 }
 
-/* With two or more extra buttons the bar gets too wide for phones. */
-@media (max-width: 430px) {
-    .MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root,
-    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton,
-    .MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light {
-        height: 40px !important;
-        margin: 0 2px !important;
-        width: 40px !important;
-    }
-}
-
-@media (max-width: 360px) {
-    .MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root,
-    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton,
-    .MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light {
-        height: 36px !important;
-        margin: 0 1px !important;
-        width: 36px !important;
-    }
-}
-
 /* Jellyfin Enhanced: the list of its buttons that do not fit into the bar */
 .je-launcher-panel {
     border-color: rgba(255, 255, 255, 0.11);
@@ -3358,6 +3174,773 @@ html .jw .jw-btn {
 .je-launcher-panel .je-launcher-action.emby-button {
     border-radius: 14px;
     border-radius: var(--hadal-radius-control);
+}
+
+/*
+ * The island: one black shape in the middle of the top edge that holds everything the header has
+ * to offer. Jellyfin's bar around it stays as wide as the window, because Jellyfin Enhanced takes
+ * its width as the room for buttons. So the parts of the bar stand side by side without a gap, are
+ * all black, and only the outer two are round.
+ */
+
+/* Classic interface: what is left and right in Jellyfin moves together in the middle. */
+.skinHeader,
+.skinHeader .headerTop {
+    pointer-events: none;
+}
+
+.skinHeader .headerTop {
+    justify-content: center;
+    padding: 10px 6px 8px;
+}
+
+.skinHeader .headerLeft,
+.skinHeader .headerRight {
+    background-color: #000000;
+    background-color: var(--hadal-island);
+    border: solid #29292b;
+    border: solid var(--hadal-island-line);
+    border-width: 1px 0;
+    box-sizing: border-box;
+    height: 52px;
+    margin: 0;
+    padding: 0;
+    pointer-events: auto;
+}
+
+.skinHeader .headerLeft {
+    flex: 0 1 auto;
+}
+
+[dir="ltr"] .skinHeader .headerLeft,
+[dir="rtl"] .skinHeader .headerRight {
+    border-bottom-left-radius: 26px;
+    border-left-width: 1px;
+    border-top-left-radius: 26px;
+    padding-left: 6px;
+}
+
+[dir="ltr"] .skinHeader .headerRight,
+[dir="rtl"] .skinHeader .headerLeft {
+    border-bottom-right-radius: 26px;
+    border-right-width: 1px;
+    border-top-right-radius: 26px;
+    padding-right: 6px;
+}
+
+.skinHeader .headerLeft .headerButton,
+.skinHeader .headerRight .headerButton {
+    flex-shrink: 0;
+    font-size: inherit;
+    height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 42px !important;
+}
+
+.skinHeader .headerLeft .headerButton > .material-icons,
+.skinHeader .headerRight .headerButton > .material-icons {
+    font-size: 24px;
+}
+
+.skinHeader .headerLeft .pageTitle {
+    margin: 0 14px 0 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The tabs are part of the page below it: names, and a mark behind the current one. */
+.skinHeader .headerTabs {
+    pointer-events: auto;
+}
+
+.skinHeader .headerTabs .tabs-viewmenubar {
+    text-align: center;
+}
+
+.skinHeader .headerTabs .emby-tabs-slider {
+    padding: 0.35em 0.6em;
+}
+
+/* Where Jellyfin puts the tabs into the header itself, on televisions and very wide windows, the
+   island spans the bar and takes them in. */
+@media (min-width: 100em) {
+    .skinHeader .headerTop {
+        background-color: #000000;
+        background-color: var(--hadal-island);
+        border: 1px solid #29292b;
+        border: 1px solid var(--hadal-island-line);
+        border-radius: 32px;
+        box-sizing: border-box;
+        height: 64px;
+        margin: 10px 2.4% 0;
+        padding: 0 10px;
+        pointer-events: auto;
+    }
+
+    .skinHeader .headerLeft,
+    .skinHeader .headerRight {
+        background-color: transparent;
+        border-width: 0 !important;
+        padding: 0 !important;
+    }
+
+    .skinHeader .headerLeft {
+        flex-grow: 1;
+    }
+
+    .skinHeader .headerTabs {
+        height: 64px;
+        margin-top: -64px;
+    }
+}
+
+@media (max-width: 480px) {
+    .skinHeader .headerLeft .headerButton,
+    .skinHeader .headerRight .headerButton {
+        width: 40px !important;
+    }
+
+    .skinHeader .headerLeft .pageTitle {
+        margin: 0 4px;
+    }
+}
+
+@media (max-width: 360px) {
+    .skinHeader .headerTop {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .skinHeader .headerLeft {
+        flex-shrink: 0;
+    }
+
+    .skinHeader .headerLeft .pageTitle {
+        margin: 0;
+        max-width: 5em;
+    }
+
+    .skinHeader .headerLeft .headerButton,
+    .skinHeader .headerRight .headerButton {
+        width: 33px !important;
+    }
+}
+
+/* Modern interface */
+.MuiAppBar-root,
+.MuiAppBar-root > .MuiToolbar-root {
+    pointer-events: none;
+}
+
+/* Jellyfin measures the bar without its padding, so the distance is a margin inside. */
+.MuiAppBar-root > .MuiToolbar-root:first-child {
+    justify-content: center;
+    margin-bottom: 8px;
+    margin-top: 10px;
+    min-height: 52px;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.MuiAppBar-root > .MuiToolbar-root:first-child > * {
+    align-items: center;
+    background-color: #000000;
+    background-color: var(--hadal-island);
+    border: solid #29292b;
+    border: solid var(--hadal-island-line);
+    border-radius: 0;
+    border-width: 1px 0;
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 auto;
+    height: 52px;
+    margin: 0;
+    padding: 0;
+    pointer-events: auto;
+}
+
+[dir="ltr"] .MuiAppBar-root > .MuiToolbar-root:first-child > :first-child,
+[dir="rtl"] .MuiAppBar-root > .MuiToolbar-root:first-child > :last-child {
+    border-bottom-left-radius: 26px;
+    border-left-width: 1px;
+    border-top-left-radius: 26px;
+    padding-left: 6px;
+}
+
+[dir="ltr"] .MuiAppBar-root > .MuiToolbar-root:first-child > :last-child,
+[dir="rtl"] .MuiAppBar-root > .MuiToolbar-root:first-child > :first-child {
+    border-bottom-right-radius: 26px;
+    border-right-width: 1px;
+    border-top-right-radius: 26px;
+    padding-right: 6px;
+}
+
+/* The views. This is the only part that may get shorter when the window is too small. */
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root {
+    flex: 0 1 auto;
+    min-width: 0;
+    position: relative;
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-text {
+    border-radius: 19px;
+    color: #a1a1a6;
+    color: var(--hadal-muted);
+    flex: 0 1 auto;
+    font-size: 14px;
+    font-weight: 600;
+    height: 38px;
+    letter-spacing: 0;
+    line-height: 38px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 13px;
+    text-transform: none;
+    transition: background-color 200ms, color 200ms, font-size 380ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color var(--hadal-speed), color var(--hadal-speed), font-size 380ms var(--hadal-ease);
+    white-space: nowrap;
+    z-index: 1;
+}
+
+/* A little air between the views and the tools */
+.MuiAppBar-root .MuiStack-root > .MuiButton-text:last-child {
+    margin: 0 10px 0 0;
+}
+
+[dir="rtl"] .MuiAppBar-root .MuiStack-root > .MuiButton-text:last-child {
+    margin: 0 0 0 10px;
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary {
+    background-color: rgb(255, 255, 255);
+    background-color: rgb(var(--hadal-accent));
+    color: #000000;
+    color: var(--hadal-on-accent);
+    flex-shrink: 0;
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-text .MuiButton-startIcon {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-text .MuiButton-startIcon > * {
+    font-size: 20px;
+    margin: 0 8px 0 0;
+    transition: font-size 380ms cubic-bezier(0.16, 1, 0.3, 1), margin 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms, transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: font-size 380ms var(--hadal-ease), margin 380ms var(--hadal-ease), opacity var(--hadal-speed), transform 420ms var(--hadal-spring);
+}
+
+[dir="rtl"] .MuiAppBar-root .MuiStack-root > .MuiButton-text .MuiButton-startIcon > * {
+    margin: 0 0 0 8px;
+}
+
+/* The server at the beginning: its picture, and its name while there is room */
+.MuiAppBar-root .MuiStack-root > .MuiButton-text:first-child {
+    color: #f5f5f7;
+    color: var(--hadal-text);
+    font-weight: 700;
+    padding: 0 9px;
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-text:first-child .MuiButton-startIcon > img {
+    height: 22px;
+    max-height: none !important;
+    max-width: none !important;
+    width: 22px;
+}
+
+/* Round tools, also those of plugins. Jellyfin Enhanced gives all buttons in the bar its own size
+   with !important, so the size has to insist here as well. */
+.MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root,
+.MuiAppBar-root .MuiToolbar-root:first-child .headerButton {
+    align-items: center;
+    background-image: radial-gradient(circle closest-side, #2a2a2c 97%, rgba(0, 0, 0, 0) 100%);
+    background-image: radial-gradient(circle closest-side, var(--hadal-high) 97%, rgba(0, 0, 0, 0) 100%);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 0 0;
+    box-sizing: border-box;
+    color: #f5f5f7;
+    color: var(--hadal-text);
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: inherit;
+    height: 52px !important;
+    justify-content: center;
+    margin: 0 !important;
+    min-width: 0;
+    padding: 0 !important;
+    transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: background-size 320ms var(--hadal-ease), transform 420ms var(--hadal-spring);
+    width: 42px !important;
+}
+
+/* Parts of the bar that are a button themselves keep the shape of a part. */
+.MuiAppBar-root .MuiToolbar-root:first-child > .MuiIconButton-root:not(:first-child):not(:last-child),
+.MuiAppBar-root .MuiToolbar-root:first-child > .headerButton:not(:first-child):not(:last-child) {
+    border-radius: 0;
+}
+
+.MuiAppBar-root .MuiToolbar-root:first-child > .MuiIconButton-root:first-child,
+.MuiAppBar-root .MuiToolbar-root:first-child > .MuiIconButton-root:last-child {
+    width: 48px !important;
+}
+
+.MuiAppBar-root .MuiToolbar-root:first-child .MuiAvatar-root {
+    height: 36px;
+    width: 36px;
+}
+
+/* Jellyfin Enhanced collects its buttons in a bar inside the bar. */
+.MuiAppBar-root .MuiToolbar-root:first-child > .je-header-actions-host:empty {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorInherit:hover {
+        background-color: #2a2a2c;
+        background-color: var(--hadal-high);
+        color: #f5f5f7;
+        color: var(--hadal-text);
+    }
+
+    .MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root:hover,
+    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton:hover {
+        background-size: 38px 38px;
+    }
+}
+
+/* With room for it, the island spells out where it leads: names only, as on a television. */
+.MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorInherit:not(:first-child) .MuiButton-startIcon > * {
+    font-size: 0;
+    margin: 0;
+    opacity: 0;
+}
+
+/* As soon as the page is scrolled, or on smaller windows, it draws together: the names make way
+   for symbols, and the one under the pointer opens again. Only with a mouse, since a finger could
+   not find out what the symbols mean. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .MuiAppBar-colorDefault .MuiStack-root > a.MuiButton-text.MuiButton-colorInherit:not(:hover):not(.Mui-focusVisible) {
+        font-size: 0;
+    }
+
+    .MuiAppBar-colorDefault .MuiStack-root > a.MuiButton-text.MuiButton-colorInherit:not(:hover):not(.Mui-focusVisible) .MuiButton-startIcon > * {
+        margin: 0;
+    }
+
+    .MuiAppBar-colorDefault .MuiStack-root > a.MuiButton-text.MuiButton-colorInherit:not(:first-child) .MuiButton-startIcon > * {
+        font-size: 20px;
+        opacity: 1;
+    }
+
+    .MuiAppBar-colorDefault .MuiStack-root > a.MuiButton-text.MuiButton-colorInherit:not(:first-child):hover .MuiButton-startIcon > *,
+    .MuiAppBar-colorDefault .MuiStack-root > a.MuiButton-text.MuiButton-colorInherit:not(:first-child).Mui-focusVisible .MuiButton-startIcon > * {
+        margin: 0 8px 0 0;
+    }
+}
+
+@media (min-width: 900px) and (max-width: 1499px) and (hover: hover) and (pointer: fine) {
+    .MuiAppBar-root .MuiStack-root > a.MuiButton-text.MuiButton-colorInherit:not(:hover):not(.Mui-focusVisible) {
+        font-size: 0;
+    }
+
+    .MuiAppBar-root .MuiStack-root > a.MuiButton-text.MuiButton-colorInherit:not(:hover):not(.Mui-focusVisible) .MuiButton-startIcon > * {
+        margin: 0;
+    }
+
+    .MuiAppBar-root .MuiStack-root > a.MuiButton-text.MuiButton-colorInherit:not(:first-child) .MuiButton-startIcon > * {
+        font-size: 20px;
+        opacity: 1;
+    }
+
+    .MuiAppBar-root .MuiStack-root > a.MuiButton-text.MuiButton-colorInherit:not(:first-child):hover .MuiButton-startIcon > *,
+    .MuiAppBar-root .MuiStack-root > a.MuiButton-text.MuiButton-colorInherit:not(:first-child).Mui-focusVisible .MuiButton-startIcon > * {
+        margin: 0 8px 0 0;
+    }
+}
+
+/* The mark of the current view glides from one to the next where the browser can tie an element
+   to others. All views are anchors and the mark sits at their weighted sum, in which only the
+   current one counts. That way the browser sees a value change and can animate it; Firefox does
+   not when just the anchor moves. Everywhere else the mark opens in its new place. */
+@supports (left: anchor(--view-1 left, 0px)) {
+    @supports selector(:has(*)) {
+        .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary:nth-child(-n + 11) {
+            background-color: transparent;
+            transition-delay: 0s, 120ms, 0s;
+        }
+
+        .MuiAppBar-root .MuiStack-root {
+            --view-1: 1;
+            --view-2: 0;
+            --view-3: 0;
+            --view-4: 0;
+            --view-5: 0;
+            --view-6: 0;
+            --view-7: 0;
+            --view-8: 0;
+            --view-9: 0;
+            --view-10: 0;
+            --view-11: 0;
+        }
+
+        .MuiAppBar-root .MuiStack-root > :nth-child(1) {
+            anchor-name: --view-1;
+        }
+
+        .MuiAppBar-root .MuiStack-root > :nth-child(2) {
+            anchor-name: --view-2;
+        }
+
+        .MuiAppBar-root .MuiStack-root > :nth-child(3) {
+            anchor-name: --view-3;
+        }
+
+        .MuiAppBar-root .MuiStack-root > :nth-child(4) {
+            anchor-name: --view-4;
+        }
+
+        .MuiAppBar-root .MuiStack-root > :nth-child(5) {
+            anchor-name: --view-5;
+        }
+
+        .MuiAppBar-root .MuiStack-root > :nth-child(6) {
+            anchor-name: --view-6;
+        }
+
+        .MuiAppBar-root .MuiStack-root > :nth-child(7) {
+            anchor-name: --view-7;
+        }
+
+        .MuiAppBar-root .MuiStack-root > :nth-child(8) {
+            anchor-name: --view-8;
+        }
+
+        .MuiAppBar-root .MuiStack-root > :nth-child(9) {
+            anchor-name: --view-9;
+        }
+
+        .MuiAppBar-root .MuiStack-root > :nth-child(10) {
+            anchor-name: --view-10;
+        }
+
+        .MuiAppBar-root .MuiStack-root > :nth-child(11) {
+            anchor-name: --view-11;
+        }
+
+        .MuiAppBar-root .MuiStack-root:has(> :nth-child(2).MuiButton-colorPrimary) {
+            --view-1: 0;
+            --view-2: 1;
+        }
+
+        .MuiAppBar-root .MuiStack-root:has(> :nth-child(3).MuiButton-colorPrimary) {
+            --view-1: 0;
+            --view-3: 1;
+        }
+
+        .MuiAppBar-root .MuiStack-root:has(> :nth-child(4).MuiButton-colorPrimary) {
+            --view-1: 0;
+            --view-4: 1;
+        }
+
+        .MuiAppBar-root .MuiStack-root:has(> :nth-child(5).MuiButton-colorPrimary) {
+            --view-1: 0;
+            --view-5: 1;
+        }
+
+        .MuiAppBar-root .MuiStack-root:has(> :nth-child(6).MuiButton-colorPrimary) {
+            --view-1: 0;
+            --view-6: 1;
+        }
+
+        .MuiAppBar-root .MuiStack-root:has(> :nth-child(7).MuiButton-colorPrimary) {
+            --view-1: 0;
+            --view-7: 1;
+        }
+
+        .MuiAppBar-root .MuiStack-root:has(> :nth-child(8).MuiButton-colorPrimary) {
+            --view-1: 0;
+            --view-8: 1;
+        }
+
+        .MuiAppBar-root .MuiStack-root:has(> :nth-child(9).MuiButton-colorPrimary) {
+            --view-1: 0;
+            --view-9: 1;
+        }
+
+        .MuiAppBar-root .MuiStack-root:has(> :nth-child(10).MuiButton-colorPrimary) {
+            --view-1: 0;
+            --view-10: 1;
+        }
+
+        .MuiAppBar-root .MuiStack-root:has(> :nth-child(11).MuiButton-colorPrimary) {
+            --view-1: 0;
+            --view-11: 1;
+        }
+
+        .MuiAppBar-root .MuiStack-root::before {
+            background-color: rgb(255, 255, 255);
+            background-color: rgb(var(--hadal-accent));
+            border-radius: 19px;
+            content: "";
+            height: 38px;
+            left: calc(anchor(--view-1 left, 0px) * var(--view-1) + anchor(--view-2 left, 0px) * var(--view-2) + anchor(--view-3 left, 0px) * var(--view-3) + anchor(--view-4 left, 0px) * var(--view-4) + anchor(--view-5 left, 0px) * var(--view-5) + anchor(--view-6 left, 0px) * var(--view-6) + anchor(--view-7 left, 0px) * var(--view-7) + anchor(--view-8 left, 0px) * var(--view-8) + anchor(--view-9 left, 0px) * var(--view-9) + anchor(--view-10 left, 0px) * var(--view-10) + anchor(--view-11 left, 0px) * var(--view-11));
+            opacity: 0;
+            position: absolute;
+            right: calc(anchor(--view-1 right, 0px) * var(--view-1) + anchor(--view-2 right, 0px) * var(--view-2) + anchor(--view-3 right, 0px) * var(--view-3) + anchor(--view-4 right, 0px) * var(--view-4) + anchor(--view-5 right, 0px) * var(--view-5) + anchor(--view-6 right, 0px) * var(--view-6) + anchor(--view-7 right, 0px) * var(--view-7) + anchor(--view-8 right, 0px) * var(--view-8) + anchor(--view-9 right, 0px) * var(--view-9) + anchor(--view-10 right, 0px) * var(--view-10) + anchor(--view-11 right, 0px) * var(--view-11));
+            top: 6px;
+        }
+
+        .MuiAppBar-root .MuiStack-root:has(> .MuiButton-colorPrimary)::before {
+            opacity: 1;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .MuiAppBar-root .MuiStack-root::before {
+        transition: opacity 160ms ease-out;
+    }
+
+    .MuiAppBar-colorTransparent .MuiStack-root::before {
+        transition: left 560ms cubic-bezier(0.16, 1.2, 0.3, 1), right 560ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 160ms ease-out;
+        transition: left 560ms var(--hadal-spring), right 560ms var(--hadal-spring), opacity 160ms ease-out;
+    }
+}
+
+/* Menus that open from the island are made of the same black. */
+.MuiMenu-paper,
+.MuiPopover-paper {
+    background-color: #000000;
+    background-color: var(--hadal-island);
+    border-color: #29292b;
+    border-color: var(--hadal-island-line);
+}
+
+/* The second row of a library belongs to the page and not to the island: a heading, the count and
+   quiet tools without a shape around them. */
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
+    margin-bottom: 8px;
+    margin-top: 0;
+}
+
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > * {
+    pointer-events: auto;
+}
+
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiTypography-root {
+    font-size: 1.2rem;
+}
+
+.MuiAppBar-root .MuiButtonGroup-text .MuiButtonGroup-grouped {
+    border-color: transparent;
+}
+
+/* Over posters it needs a ground of its own. That reaches up behind the island, so both become one
+   larger island. */
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
+    position: relative;
+}
+
+.MuiAppBar-colorDefault .MuiToolbar-root + .MuiToolbar-root {
+    pointer-events: auto;
+}
+
+.MuiAppBar-colorDefault .MuiToolbar-root + .MuiToolbar-root::before {
+    background-color: #000000;
+    background-color: var(--hadal-island);
+    border: 1px solid #29292b;
+    border: 1px solid var(--hadal-island-line);
+    border-radius: 28px;
+    bottom: -6px;
+    content: "";
+    left: 4px;
+    position: absolute;
+    right: 4px;
+    top: -64px;
+    z-index: -1;
+}
+
+@supports selector(:has(*)) {
+    .MuiAppBar-colorDefault > .MuiToolbar-root:first-child:has(+ .MuiToolbar-root) > * {
+        border-color: #000000;
+        border-color: var(--hadal-island);
+    }
+}
+
+/* While a library is scrolled with a mouse, that row steps back until the pointer comes near the
+   island. It keeps its place for a moment, so that the pointer can cross the gap. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
+        transition: opacity 220ms ease-out, transform 460ms cubic-bezier(0.16, 1.2, 0.3, 1), visibility 0s;
+        transition: opacity 220ms ease-out, transform 460ms var(--hadal-spring), visibility 0s;
+    }
+
+    .MuiAppBar-colorDefault .MuiToolbar-root + .MuiToolbar-root {
+        box-sizing: border-box;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 1180px;
+        width: calc(100% - 12px);
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+    }
+
+    .MuiAppBar-colorDefault:not(:hover):not(:focus-within) .MuiToolbar-root + .MuiToolbar-root {
+        opacity: 0;
+        transform: translate3d(0, -14px, 0);
+        transition: opacity 160ms ease-out, transform 220ms ease-out, visibility 0s 320ms;
+        visibility: hidden;
+    }
+}
+
+/* Phones: everything has to fit into the width of the window. */
+@media (max-width: 480px) {
+    .MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root,
+    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton {
+        width: 40px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .MuiAppBar-root > .MuiToolbar-root:first-child {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root,
+    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton {
+        width: 36px !important;
+    }
+
+    .MuiAppBar-root .MuiToolbar-root:first-child > .MuiIconButton-root:first-child {
+        width: 40px !important;
+    }
+}
+
+/* The island opens from its middle when the client starts. What a plugin adds later slips in and
+   pushes it apart, so nothing ever jumps. Jellyfin Enhanced measures its own buttons, therefore
+   only the box around them grows. */
+@-webkit-keyframes hadal-open {
+    from {
+        -webkit-clip-path: inset(0 49% 0 49% round 26px);
+                clip-path: inset(0 49% 0 49% round 26px);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    to {
+        -webkit-clip-path: inset(0 0 0 0 round 26px);
+                clip-path: inset(0 0 0 0 round 26px);
+        opacity: 1;
+    }
+}
+@keyframes hadal-open {
+    from {
+        -webkit-clip-path: inset(0 49% 0 49% round 26px);
+                clip-path: inset(0 49% 0 49% round 26px);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    to {
+        -webkit-clip-path: inset(0 0 0 0 round 26px);
+                clip-path: inset(0 0 0 0 round 26px);
+        opacity: 1;
+    }
+}
+
+@-webkit-keyframes hadal-join {
+    from {
+        -webkit-clip-path: inset(0);
+                clip-path: inset(0);
+        max-width: 0;
+        opacity: 0;
+    }
+
+    to {
+        -webkit-clip-path: inset(0);
+                clip-path: inset(0);
+        max-width: 48px;
+        opacity: 1;
+    }
+}
+
+@keyframes hadal-join {
+    from {
+        -webkit-clip-path: inset(0);
+                clip-path: inset(0);
+        max-width: 0;
+        opacity: 0;
+    }
+
+    to {
+        -webkit-clip-path: inset(0);
+                clip-path: inset(0);
+        max-width: 48px;
+        opacity: 1;
+    }
+}
+
+@-webkit-keyframes hadal-join-group {
+    from {
+        -webkit-clip-path: inset(0);
+                clip-path: inset(0);
+        max-width: 0;
+        opacity: 0;
+    }
+
+    to {
+        -webkit-clip-path: inset(0);
+                clip-path: inset(0);
+        max-width: 260px;
+        opacity: 1;
+    }
+}
+
+@keyframes hadal-join-group {
+    from {
+        -webkit-clip-path: inset(0);
+                clip-path: inset(0);
+        max-width: 0;
+        opacity: 0;
+    }
+
+    to {
+        -webkit-clip-path: inset(0);
+                clip-path: inset(0);
+        max-width: 260px;
+        opacity: 1;
+    }
+}
+
+.MuiAppBar-root > .MuiToolbar-root:first-child {
+    -webkit-animation: hadal-open 900ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
+            animation: hadal-open 900ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
+}
+
+.MuiAppBar-root > .MuiToolbar-root:first-child > .headerButton {
+    -webkit-animation: hadal-join 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-join 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-join 520ms var(--hadal-ease) backwards;
+            animation: hadal-join 520ms var(--hadal-ease) backwards;
+}
+
+.MuiAppBar-root > .MuiToolbar-root:first-child > .je-header-actions-host {
+    -webkit-animation: hadal-join-group 620ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-join-group 620ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-join-group 620ms var(--hadal-ease) backwards;
+            animation: hadal-join-group 620ms var(--hadal-ease) backwards;
 }
 
 /* Media Bar Enhanced, a plugin that puts a slideshow on top of the home page. The picture melts
@@ -4083,30 +4666,6 @@ html .jw .jw-btn {
     }
 }
 
-@-webkit-keyframes hadal-drop {
-    from {
-        opacity: 0;
-        transform: translate3d(0, -20px, 0) scale(0.94);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-@keyframes hadal-drop {
-    from {
-        opacity: 0;
-        transform: translate3d(0, -20px, 0) scale(0.94);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
 @-webkit-keyframes hadal-forward {
     from {
         transform: scale(0.6);
@@ -4222,24 +4781,6 @@ html .jw .jw-btn {
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(7) {
     -webkit-animation-delay: 330ms;
             animation-delay: 330ms;
-}
-
-/* Islands of the header drop into place when the client starts. */
-.MuiAppBar-root .MuiToolbar-root:first-child > * {
-    -webkit-animation: hadal-drop 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-drop 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-drop 640ms var(--hadal-ease) backwards;
-            animation: hadal-drop 640ms var(--hadal-ease) backwards;
-}
-
-.MuiAppBar-root .MuiToolbar-root:first-child > :nth-child(2) {
-    -webkit-animation-delay: 60ms;
-            animation-delay: 60ms;
-}
-
-.MuiAppBar-root .MuiToolbar-root:first-child > :nth-child(n + 3) {
-    -webkit-animation-delay: 120ms;
-            animation-delay: 120ms;
 }
 
 /* The pill of the current view opens from its middle. */

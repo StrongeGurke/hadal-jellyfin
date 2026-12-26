@@ -182,16 +182,58 @@ async function pluginButton(browser, server, all, ui, profile) {
             for (const animation of button.getAnimations()) animation.finish();
             const box = element => {
                 const { width, height, top } = element.getBoundingClientRect();
-                return { width, height, middle: top + (height / 2), colour: getComputedStyle(element).backgroundColor };
+                return { width, height, middle: top + (height / 2) };
             };
             return { own: box(button), other: box(host.querySelector(modern ? '.MuiIconButton-root' : '.headerSearchButton, .headerCastButton')), outside: [ ...host.children ].map(element => element.getBoundingClientRect()).filter(rect => rect.width && (rect.left < 0 || rect.right > window.innerWidth)).length };
         }, ui === 'modern');
         const problems = [];
-        if (Math.abs(found.own.width - found.own.height) > 1) problems.push(`not round: ${found.own.width}x${found.own.height}`);
+        if (Math.abs(found.own.width - found.other.width) > 6) problems.push(`width ${found.own.width} beside ${found.other.width}`);
         if (Math.abs(found.own.height - found.other.height) > 3) problems.push(`height ${found.own.height} beside ${found.other.height}`);
         if (Math.abs(found.own.middle - found.other.middle) > 1.5) problems.push('not on one line with the other buttons');
-        if (found.own.colour !== found.other.colour) problems.push(`colour ${found.own.colour} beside ${found.other.colour}`);
         if (found.outside) problems.push(`${found.outside} buttons outside the window`);
+        return problems;
+    }, page);
+    await context.close();
+}
+
+/** Everything in the header is one black shape in the middle, on every page and while it is scrolled. */
+async function island(browser, server, all, ui, profile) {
+    const context = await openContext(browser, server, profile, { ui, engine });
+    const page = await context.newPage();
+    await check(`${server.version} ${ui} ${profile} one island in the middle`, async () => {
+        const problems = [];
+        for (const [ view, y ] of [ [ 'home', 0 ], [ 'home', 400 ], [ 'movies', 0 ], [ 'movies', 400 ], [ 'movie', 0 ], [ 'settings', 0 ] ]) {
+            await visit(page, all[view]);
+            await page.evaluate(top => window.scrollTo(0, top), y);
+            await page.waitForTimeout(700);
+            const found = await page.evaluate(modern => {
+                const bar = document.querySelector(modern ? 'header.MuiAppBar-root .MuiToolbar-root' : '.skinHeader .headerTop');
+                // Jellyfin Enhanced brings a part along whose name comes from the classic interface.
+                if (modern && !bar.querySelector('.headerRight')) {
+                    const part = document.createElement('div');
+                    part.className = 'headerRight je-header-actions-host';
+                    part.innerHTML = '<button class="headerButton headerButtonRight paper-icon-button-light"></button>';
+                    bar.insertBefore(part, bar.lastElementChild);
+                    for (const animation of part.getAnimations()) animation.finish();
+                }
+                const whole = !modern && window.innerWidth >= 1600;
+                const parts = (whole ? [ bar ] : [ ...bar.children ]).filter(element => element.getBoundingClientRect().width);
+                const boxes = parts.map(element => element.getBoundingClientRect());
+                return {
+                    colours: [ ...new Set(parts.map(element => getComputedStyle(element).backgroundColor)) ].join(' '),
+                    gap: Math.max(0, ...boxes.slice(1).map((box, index) => Math.abs(box.left - boxes[index].right))),
+                    lines: [ ...new Set(parts.map(element => getComputedStyle(element).borderTopWidth)) ].join(' '),
+                    heights: [ ...new Set(boxes.map(box => Math.round(box.height))) ].length,
+                    left: boxes[0].left, right: document.documentElement.clientWidth - boxes[boxes.length - 1].right
+                };
+            }, ui === 'modern');
+            const where = `${view} at ${y}`;
+            if (found.colours !== 'rgb(0, 0, 0)') problems.push(`${where}: colours ${found.colours}`);
+            if (found.lines !== '1px') problems.push(`${where}: outline ${found.lines}`);
+            if (found.gap > 0.6 || found.heights > 1) problems.push(`${where}: the parts do not form one shape (gap ${found.gap}, ${found.heights} heights)`);
+            if (Math.abs(found.left - found.right) > 2) problems.push(`${where}: ${found.left} left, ${found.right} right of it`);
+            if (found.left < 0) problems.push(`${where}: wider than the window`);
+        }
         return problems;
     }, page);
     await context.close();
@@ -285,6 +327,7 @@ for (const version of option('versions', '12,10.11').split(',')) {
                 jobs.push(() => layout(browser, server, all, ui, profile));
                 if (profile === 'desktop') jobs.push(() => hover(browser, server, all, ui));
                 if (/^(desktop|small|tablet)$/.test(profile)) jobs.push(() => pluginButton(browser, server, all, ui, profile));
+                jobs.push(() => island(browser, server, all, ui, profile));
                 if (/^(desktop|phone|tv)$/.test(profile)) jobs.push(() => backdrops(browser, server, all, ui, profile));
                 if (/^(desktop|tv)$/.test(profile)) jobs.push(() => keyboard(browser, server, all, ui, profile));
             }

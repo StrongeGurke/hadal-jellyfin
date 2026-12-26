@@ -25,18 +25,19 @@ Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by
 
 3. Save, then reload the page. Jellyfin 12 remembers the old CSS for up to a minute.
 
-`@2` follows every 2.x release. Use `@2.2.0` to stay on one version. If you do not want your devices to contact a CDN, or are coming from Abyss, see the [installation guide](docs/installation.md). If you already use `@1`, change it to `@2` to get the new design.
+`@2` follows every 2.x release. Use `@2.3.0` to stay on one version. If you do not want your devices to contact a CDN, or are coming from Abyss, see the [installation guide](docs/installation.md). If you already use `@1`, change it to `@2` to get the new design.
 
 ## What it does
 
 - **Artwork first.** The page of a film or series is its picture, sharp and edge to edge, with the logo in place of the title and one clear play button. The interface itself is black and white, so all colour comes from your library.
-- **Islands instead of bars.** Navigation, tabs, menus, lists, settings, the music bar and the player controls are solid, rounded islands. On phones, menus rise from the bottom edge.
+- **One island at the top.** Views, search, plugins and your picture share one black island in the middle. It opens from its centre, draws together to symbols while you scroll with a mouse, opens again under the pointer, and the mark of the current view glides along. In a scrolled library it grows and takes the tools in.
+- **Islands instead of bars.** Menus, lists, settings, the music bar and the player controls are solid, rounded shapes, too. On phones, menus rise from the bottom edge.
 - **Moves like an app.** Pages settle in, menus spring open, posters come towards the pointer and rows arrive as you scroll. Only position, size and opacity are animated, and nothing keeps moving on its own.
 - **Looks native.** Text uses the typeface of the device, such as San Francisco, Segoe UI or Roboto.
 - **Covers both interfaces.** The classic and the modern interface of Jellyfin 12, and the classic and the experimental one of 10.11, look the same.
 - **Made for touch, mouse and remote.** Phones, tablets, ultrawide monitors and the ten-foot television layout each have their own rules. Keyboard and remote focus is always visible.
 - **Includes plugins.** Buttons that plugins add to the header match the rest. [JellyNotify](https://github.com/StrongeGurke/JellyNotify) and [JellyfinWrapped](https://github.com/StrongeGurke/JellyfinWrapped) get the same islands for their windows, and the slideshow of Media Bar Enhanced melts into the page.
-- **Light.** 92 KB, or 15 KB compressed. The blurred backdrop stands still, so scrolling does not pay for it. No endless animations, no web fonts, no further downloads.
+- **Light.** 104 KB, or 16 KB compressed. The blurred backdrop stands still, so scrolling does not pay for it. No endless animations, no web fonts, no further downloads.
 - **Works in old browsers.** Each colour has a static fallback, and recent CSS features only add to a page that works without them. Checked down to Chrome 56.
 - **Translated.** The label of the play button comes from Jellyfin, so it appears in the user's language. Right-to-left languages are supported.
 - **Accessible.** Text colours reach WCAG AA on every surface, and `prefers-reduced-motion` is respected.

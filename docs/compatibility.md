@@ -8,10 +8,10 @@ All tests ran against real Jellyfin servers in containers, with a library of gen
 
 | Engine | Jellyfin | Scope | Result |
 |---|---|---|---|
-| Chromium 159 | 12.4 | 9 screen sizes, classic and modern interface, 21 pages, 9 menus and players, keyboard, hover, header buttons of plugins, backdrop, reduced motion, real installation | 497 of 497 checks |
-| Chromium 159 | 10.11.11 | the same | 497 of 497 checks |
-| Firefox 159 | 12.4 | desktop, tablet, phone and television | 228 of 228 checks |
-| WebKit 27.2 (Linux build) | 12.4 | desktop, tablet, phone and television | 219 of 228 checks, see below |
+| Chromium 159 | 12.4 | 9 screen sizes, classic and modern interface, 21 pages, 9 menus and players, keyboard, hover, the island at the top with buttons of plugins, backdrop, reduced motion, real installation | 513 of 513 checks |
+| Chromium 159 | 10.11.11 | the same | 513 of 513 checks |
+| Firefox 159 | 12.4 | desktop, tablet, phone and television | 235 of 235 checks |
+| WebKit 27.2 (Linux build) | 12.4 | desktop, tablet, phone and television | 226 of 235 checks, see below |
 | Chrome 64 | 12.4 | television, 6 pages | no problems |
 | Chrome 56 | 12.4 and 10.11.11 | television, 6 pages | no problems |
 
@@ -46,13 +46,15 @@ These clients show the web interface of the server or of a bundled web client, s
 - Of the plugins, only JellyNotify 1.2.0 and JellyfinWrapped 1.0.2 were tested on Jellyfin 12.4 and 10.11.11, and Media Bar Enhanced 3.14.0 and the header buttons of Jellyfin Enhanced 12.19.0 on 12.4, in Chromium and Firefox. Trailers inside the slideshow were not played, and of its transitions only the fade was looked at. Others are covered as far as they use the elements of Jellyfin, such as its header buttons and dialogs. If a colourful look was picked in one of the two, its colours stay and only the shapes change. The story of JellyfinWrapped keeps its own look.
 - Settings pages of plugins are part of the dashboard and therefore not reachable.
 - The posters of a library do not follow the scrolling. With a hundred of them this doubled the cost of a frame.
+- The mark of the current view only glides in browsers with anchor positioning, seen in Chromium 159 and Firefox 159. The names in the island only fold away with a mouse, because a finger could not find out what the symbols mean.
+- Until the custom CSS has arrived, Jellyfin shows its own header for a moment. A stylesheet cannot change that.
 - Rows of the home page only follow the scrolling in browsers with view timelines. Others show the same entrance once, when the page opens. The picture of the slideshow dissolves under the same condition.
 - The backdrop is only blurred in browsers with `:has()`, and never on televisions. Opening a page on a desktop takes up to a third more CPU time than without a theme because of it and the entrances.
 - Jellyfin before 10.11 is not supported.
 
 ## Speed
 
-`tests/tools/perf.mjs` adds up the CPU time of all browser processes while it opens pages and scrolls for three seconds. Chromium drew in software, slowed down four times, with backdrops on. The table shows the median of three rounds. The desktop numbers of Jellyfin and Hadal are from version 2.2.0, the others from 2.0.0.
+`tests/tools/perf.mjs` adds up the CPU time of all browser processes while it opens pages and scrolls for three seconds. Chromium drew in software, slowed down four times, with backdrops on. The table shows the median of three rounds. The desktop numbers of Jellyfin and Hadal are from version 2.2.0, the others from 2.0.0. With the pointer over the page, scrolling 2.3.0 cost the same as 2.2.0.
 
 | | Without a theme | Abyss 1.2.3 | Hadal |
 |---|---|---|---|

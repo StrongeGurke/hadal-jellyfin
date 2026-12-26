@@ -31,6 +31,9 @@ export const ACTIONS = {
     async dialog(page, all) {
         await visit(page, all.movie);
         await page.locator('.page:not(.hide) .btnMoreCommands:visible').click();
+        // The menu still moves while it opens; a click that starts on one entry may end on the next.
+        await page.waitForSelector('.actionSheet');
+        await page.waitForTimeout(400);
         await page.locator('.actionSheet [data-id="playlist"], .actionSheet [data-id="addtoplaylist"]').first().click();
         await page.waitForSelector('.formDialog');
         await settled(page);

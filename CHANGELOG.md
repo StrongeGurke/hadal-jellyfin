@@ -2,6 +2,28 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] - 2026-12-26
+
+### Changed
+
+- The header is one black island in the middle, in both interfaces and on every screen size. Before, it was a bar of views and a row of round buttons.
+- While a page is scrolled with a mouse, the island draws together to symbols. The view under the pointer, or with the focus, shows its name again. Windows below 1500 pixels start that way.
+- The mark of the current view glides from one to the next. This needs anchor positioning and `:has()`; other browsers open it in its new place, as before.
+- The name of a library, its count and its tools are plain text and symbols on the page. When the library is scrolled, they become part of the island. With a mouse they appear when the pointer comes near.
+- Tabs of the classic interface are plain names with a mark behind the current one. On televisions and very wide windows they sit inside the island.
+- The list of JellyNotify unrolls from the island, and menus of the header are black like it.
+- `--hadal-spring` is a real spring in browsers that know `linear()`.
+- The stylesheet grew from 92 to 104 KB, or from 15 to 16 KB compressed.
+
+### Fixed
+
+- Buttons in the header jumped to the middle and back while the client started, because plugins add theirs one after the other. Late buttons now slip into the island and push it apart.
+
+### Added
+
+- `--hadal-island` and `--hadal-island-line` for the colours of the island.
+- Tests that the header is one shape in the middle, and that nothing refers to Abyss.
+
 ## [2.2.0] - 2026-12-26
 
 ### Added
@@ -87,6 +109,7 @@ First release of Hadal, the successor of [Abyss](https://github.com/AumGupta/aby
 
 - The Spotlight banner and the installers, because they replace files of the web client.
 
+[2.3.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.3.0
 [2.2.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.2.0
 [2.1.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.1.0
 [2.0.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.0.0

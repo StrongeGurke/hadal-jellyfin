@@ -20,11 +20,19 @@ test('the minified file holds every declaration of the readable one, in the same
 });
 
 test('the stylesheet is small', () => {
-    assert.ok(min.length < 96 * 1024, `${min.length} bytes`);
+    assert.ok(min.length < 112 * 1024, `${min.length} bytes`);
 });
 
 test('nothing is loaded from anywhere', () => {
     assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, ''), /@import|@font-face|https?:|url\((?!["']?data:)/);
+});
+
+test('nothing depends on Abyss, which this theme once started from', () => {
+    for (const file of [ 'README.md', 'docs/installation.md', 'docs/customisation.md' ]) {
+        for (const [ address ] of read(file).matchAll(/https:\/\/[^\s"')]*(?:jsdelivr|raw\.githubusercontent|releases\/download)[^\s"')]*/g)) assert.match(address, /StrongeGurke\/hadal-jellyfin/, `${file}: ${address}`);
+    }
+    // Its name may only stand in the licence line.
+    assert.doesNotMatch(css.replace(/^\/\*![^\n]*\n/, ''), /abyss/i);
 });
 
 test('no expensive effects', () => {

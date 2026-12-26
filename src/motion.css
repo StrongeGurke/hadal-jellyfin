@@ -183,18 +183,6 @@
     }
 }
 
-@keyframes hadal-drop {
-    from {
-        opacity: 0;
-        transform: translate3d(0, -20px, 0) scale(0.94);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
 @keyframes hadal-forward {
     from {
         transform: scale(0.6);
@@ -267,19 +255,6 @@
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(7) {
     animation-delay: 330ms;
-}
-
-/* Islands of the header drop into place when the client starts. */
-.MuiAppBar-root .MuiToolbar-root:first-child > * {
-    animation: hadal-drop 640ms var(--hadal-ease) backwards;
-}
-
-.MuiAppBar-root .MuiToolbar-root:first-child > :nth-child(2) {
-    animation-delay: 60ms;
-}
-
-.MuiAppBar-root .MuiToolbar-root:first-child > :nth-child(n + 3) {
-    animation-delay: 120ms;
 }
 
 /* The pill of the current view opens from its middle. */

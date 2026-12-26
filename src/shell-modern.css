@@ -13,15 +13,6 @@
     background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.92) 0%, rgba(var(--hadal-bg), 0.6) 55%, rgba(var(--hadal-bg), 0) 100%);
 }
 
-/* Jellyfin measures this bar without its padding, so the distance is a margin inside. */
-.MuiAppBar-root > .MuiToolbar-root:first-child {
-    margin-top: 10px;
-}
-
-.MuiAppBar-root > .MuiToolbar-root:last-child {
-    margin-bottom: 8px;
-}
-
 /* Jellyfin 12 puts a spacer behind the bar and follows its height. The experimental layout of
    10.11 counts on 48 pixels, so its pages need the distance themselves. */
 .MuiAppBar-root ~ main .libraryPage:not(.itemDetailPage) {
@@ -33,61 +24,15 @@
 }
 
 .layout-mobile .MuiAppBar-root + div[aria-hidden] ~ main .itemBackdrop {
-    margin-top: -66px !important;
+    margin-top: -70px !important;
 }
 
 .layout-mobile .MuiAppBar-root + div[aria-hidden] ~ main .detailLogo {
-    margin-top: -66px;
+    margin-top: -70px;
 }
 
 .layout-mobile .itemBackdrop::before {
     background: none !important;
-}
-
-/* Navigation: one island with the current view as a pill */
-.MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root {
-    background-color: var(--hadal-surface);
-    border: 1px solid var(--hadal-line);
-    border-radius: 99px;
-    padding: 3px;
-}
-
-.MuiAppBar-root .MuiStack-root > .MuiButton-text {
-    border-radius: 99px;
-    padding: 0.4em 1em;
-    transition: background-color var(--hadal-speed), color var(--hadal-speed);
-    white-space: nowrap;
-}
-
-.MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorInherit {
-    color: var(--hadal-muted);
-}
-
-.MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary {
-    background-color: rgb(var(--hadal-accent));
-    color: var(--hadal-on-accent);
-}
-
-.MuiAppBar-root .MuiStack-root > .MuiButton-text:first-child {
-    color: var(--hadal-text);
-    font-weight: 700;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorInherit:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-        color: var(--hadal-text);
-    }
-}
-
-/* Everything beside it is a round button of its own. */
-.MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root {
-    background-color: var(--hadal-surface);
-    border: 1px solid var(--hadal-line);
-    height: 44px;
-    margin: 0 3px;
-    padding: 0;
-    width: 44px;
 }
 
 /* 10.11 has the same tools inside the page. */
@@ -99,30 +44,6 @@
 }
 
 .libraryPage .MuiButtonGroup-text .MuiButtonGroup-grouped {
-    border-color: transparent;
-}
-
-/* The row of a library: its name, the count and groups of tools */
-.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
-    margin-top: 6px;
-}
-
-.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-text,
-.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text {
-    background-color: var(--hadal-surface);
-    border: 1px solid var(--hadal-line);
-    border-radius: 99px;
-}
-
-.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text {
-    padding: 0.2em 0.9em;
-}
-
-.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text .MuiTypography-root {
-    font-size: 1.2rem;
-}
-
-.MuiAppBar-root .MuiButtonGroup-text .MuiButtonGroup-grouped {
     border-color: transparent;
 }
 
