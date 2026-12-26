@@ -45,13 +45,14 @@ These clients show the web interface of the server or of a bundled web client, s
 - Subtitles overlap the player controls while these are visible, as they do without a theme.
 - Of the plugins, only JellyNotify 1.2.0 and JellyfinWrapped 1.0.2 were tested on Jellyfin 12.4 and 10.11.11, and Media Bar Enhanced 3.14.0 and the header buttons of Jellyfin Enhanced 12.19.0 on 12.4, in Chromium and Firefox. Trailers inside the slideshow were not played, and of its transitions only the fade was looked at. Others are covered as far as they use the elements of Jellyfin, such as its header buttons and dialogs. If a colourful look was picked in one of the two, its colours stay and only the shapes change. The story of JellyfinWrapped keeps its own look.
 - Settings pages of plugins are part of the dashboard and therefore not reachable.
+- The posters of a library do not follow the scrolling. With a hundred of them this doubled the cost of a frame.
 - Rows of the home page only follow the scrolling in browsers with view timelines. Others show the same entrance once, when the page opens. The picture of the slideshow dissolves under the same condition.
-- The backdrop is only blurred in browsers with `:has()`, and never on televisions. Opening a library on a desktop takes about a fifth more CPU time because of it; scrolling does not.
+- The backdrop is only blurred in browsers with `:has()`, and never on televisions. Opening a page on a desktop takes up to a third more CPU time than without a theme because of it and the entrances.
 - Jellyfin before 10.11 is not supported.
 
 ## Speed
 
-`tests/tools/perf.mjs` adds up the CPU time of all browser processes while it opens pages and scrolls for three seconds. Chromium drew in software, slowed down four times, with backdrops on. The table shows the median of three rounds. The desktop numbers of Jellyfin and Hadal are from version 2.1.0, the others from 2.0.0.
+`tests/tools/perf.mjs` adds up the CPU time of all browser processes while it opens pages and scrolls for three seconds. Chromium drew in software, slowed down four times, with backdrops on. The table shows the median of three rounds. The desktop numbers of Jellyfin and Hadal are from version 2.2.0, the others from 2.0.0.
 
 | | Without a theme | Abyss 1.2.3 | Hadal |
 |---|---|---|---|
@@ -62,12 +63,12 @@ These clients show the web interface of the server or of a bundled web client, s
 | Scroll a library, per frame | 20.9 ms | 21.9 ms | 21.0 ms |
 | Scroll a series, per frame | 19.8 ms | 23.2 ms | 21.3 ms |
 | **Desktop, 1440x900** |  |  |  |
-| Open a library | 1670 ms | 1970 ms | 2060 ms |
-| Open a series | 2040 ms | 2270 ms | 1980 ms |
-| Scroll home, per frame | 21.6 ms | 26.1 ms | 21.4 ms |
-| Scroll a library, per frame | 17.7 ms | 19.1 ms | 18.3 ms |
-| Scroll a series, per frame | 18.6 ms | 21.5 ms | 18.9 ms |
+| Open a library | 1620 ms | 1970 ms | 2120 ms |
+| Open a series | 1970 ms | 2270 ms | 2320 ms |
+| Scroll home, per frame | 22.0 ms | 26.1 ms | 21.3 ms |
+| Scroll a library, per frame | 18.2 ms | 19.1 ms | 19.0 ms |
+| Scroll a series, per frame | 19.0 ms | 21.5 ms | 20.8 ms |
 
-Hadal shortens the fade of the backdrop, which pays for the animations it adds on desktops. The numbers vary by about 10 percent between runs, opening a library on television by up to 30, so small differences mean little. A device with a graphics chip will show other numbers.
+On televisions Hadal shortens the fade of the backdrop. The numbers vary by about 10 percent between runs, opening a library on television by up to 30, so small differences mean little. A device with a graphics chip will show other numbers.
 
 There is no separate low-power version. Removing all corners, shadows and transitions on top did not make scrolling measurably cheaper, and the one costly effect that was found, the fade of the backdrop, is already off on televisions.

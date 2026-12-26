@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-26
+
+### Added
+
+- Rows glide when they are paged with their arrows, over 760 ms instead of 270.
+- The cards of the first rows, the posters of a library and the entries of lists arrive one after the other.
+- The picture of a film comes to rest while its title arrives, and rows below the description glide up while they are scrolled into view. On phones the picture stays behind and goes out.
+- Islands of the header drop into place at the start, and the pill of the current view opens from its middle.
+- Progress bars fill up, check marks pop, and buttons give way when they are pressed.
+- Under the pointer, the play button of a poster comes forward, symbols in the header grow, and the letters of the alphabet swell around it.
+- Texts of the slideshow leave upwards before the next ones arrive.
+
+All of this is off with reduced motion. Televisions keep their pages still.
+
 ## [2.1.0] - 2026-12-26
 
 ### Added
@@ -73,6 +87,7 @@ First release of Hadal, the successor of [Abyss](https://github.com/AumGupta/aby
 
 - The Spotlight banner and the installers, because they replace files of the web client.
 
+[2.2.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.2.0
 [2.1.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.1.0
 [2.0.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.0.0
 [1.0.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v1.0.0

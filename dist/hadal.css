@@ -1,4 +1,4 @@
-/*! Hadal 2.1.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
+/*! Hadal 2.2.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
 /*
  * Design tokens. Every value here can be overridden after the @import line in the
  * custom CSS field. Tokens marked "R, G, B" hold bare channels, so that the theme can
@@ -3626,6 +3626,18 @@ html .jw .jw-btn {
     }
 }
 
+/* A slide that leaves takes its text upwards. */
+@media (min-width: 768px) and (min-height: 768px) {
+    .layout-desktop #slides-container .slide:not(.active) .button-container,
+    .layout-desktop #slides-container .slide:not(.active) .genre,
+    .layout-desktop #slides-container .slide:not(.active) .info-container,
+    .layout-desktop #slides-container .slide:not(.active) .logo-container,
+    .layout-desktop #slides-container .slide:not(.active) .plot-container {
+        transform: translate3d(0, -18px, 0);
+        transition: opacity 240ms ease-out, transform 240ms ease-in;
+    }
+}
+
 /* The picture dissolves into the blurred backdrop while the page is scrolled. */
 @-webkit-keyframes hadal-dissolve {
     to {
@@ -3953,12 +3965,12 @@ html .jw .jw-btn {
 }
 
 /* The first rows of a library arrive one card after the other. */
-.layout-desktop .vertical-wrap > .card:nth-child(-n + 16),
+.layout-desktop .vertical-wrap > .card:nth-child(-n + 24),
 .layout-mobile .vertical-wrap > .card:nth-child(-n + 9) {
-    -webkit-animation: hadal-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-rise 460ms var(--hadal-ease) backwards;
-            animation: hadal-rise 460ms var(--hadal-ease) backwards;
+    -webkit-animation: hadal-arrive 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-arrive 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-arrive 640ms var(--hadal-ease) backwards;
+            animation: hadal-arrive 640ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .vertical-wrap > .card:nth-child(4n + 2),
@@ -4043,6 +4055,460 @@ html .jw .jw-btn {
             animation-range: entry 0% entry 55%;
             animation-timeline: view();
         }
+    }
+}
+
+/* Second layer of motion: things follow each other, glide to where they belong and answer to the
+   pointer. All of it moves with transform and opacity, so nothing is laid out again. */
+@-webkit-keyframes hadal-arrive {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes hadal-arrive {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@-webkit-keyframes hadal-drop {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -20px, 0) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes hadal-drop {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -20px, 0) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@-webkit-keyframes hadal-forward {
+    from {
+        transform: scale(0.6);
+    }
+}
+
+@keyframes hadal-forward {
+    from {
+        transform: scale(0.6);
+    }
+}
+
+@-webkit-keyframes hadal-follow {
+    from {
+        transform: translate3d(0, 14px, 0);
+    }
+}
+
+@keyframes hadal-follow {
+    from {
+        transform: translate3d(0, 14px, 0);
+    }
+}
+
+@-webkit-keyframes hadal-grow {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@keyframes hadal-grow {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@-webkit-keyframes hadal-settle {
+    from {
+        transform: scale(1.09);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@keyframes hadal-settle {
+    from {
+        transform: scale(1.09);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+/* Rows page with an inline transition of 270 ms. Only its length and curve change here; while a
+   row follows a finger or trackpad, the client switches the transition itself off. */
+@media (prefers-reduced-motion: no-preference) {
+    .layout-desktop .animatedScrollX {
+        transition-duration: 760ms !important;
+        transition-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1) !important;
+        transition-timing-function: var(--hadal-glide) !important;
+    }
+}
+
+/* The cards of the first rows arrive one after the other. */
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(-n + 8) {
+    -webkit-animation: hadal-arrive 720ms 385ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-arrive 720ms 385ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-arrive 720ms 385ms var(--hadal-ease) backwards;
+            animation: hadal-arrive 720ms 385ms var(--hadal-ease) backwards;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(1) {
+    -webkit-animation-delay: 0ms;
+            animation-delay: 0ms;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(2) {
+    -webkit-animation-delay: 55ms;
+            animation-delay: 55ms;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(3) {
+    -webkit-animation-delay: 110ms;
+            animation-delay: 110ms;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(4) {
+    -webkit-animation-delay: 165ms;
+            animation-delay: 165ms;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(5) {
+    -webkit-animation-delay: 220ms;
+            animation-delay: 220ms;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(6) {
+    -webkit-animation-delay: 275ms;
+            animation-delay: 275ms;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(7) {
+    -webkit-animation-delay: 330ms;
+            animation-delay: 330ms;
+}
+
+/* Islands of the header drop into place when the client starts. */
+.MuiAppBar-root .MuiToolbar-root:first-child > * {
+    -webkit-animation: hadal-drop 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-drop 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-drop 640ms var(--hadal-ease) backwards;
+            animation: hadal-drop 640ms var(--hadal-ease) backwards;
+}
+
+.MuiAppBar-root .MuiToolbar-root:first-child > :nth-child(2) {
+    -webkit-animation-delay: 60ms;
+            animation-delay: 60ms;
+}
+
+.MuiAppBar-root .MuiToolbar-root:first-child > :nth-child(n + 3) {
+    -webkit-animation-delay: 120ms;
+            animation-delay: 120ms;
+}
+
+/* The pill of the current view opens from its middle. */
+.MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary,
+.layout-desktop .emby-tab-button-active,
+.layout-mobile .emby-tab-button-active {
+    -webkit-animation: hadal-pill 460ms cubic-bezier(0.16, 1.2, 0.3, 1);
+            animation: hadal-pill 460ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    -webkit-animation: hadal-pill 460ms var(--hadal-spring);
+            animation: hadal-pill 460ms var(--hadal-spring);
+}
+
+@-webkit-keyframes hadal-pill {
+    from {
+        opacity: 0.4;
+        transform: scale(0.86);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes hadal-pill {
+    from {
+        opacity: 0.4;
+        transform: scale(0.86);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* What was watched fills up. */
+.layout-desktop .itemProgressBarForeground,
+.layout-mobile .itemProgressBarForeground {
+    -webkit-animation: hadal-grow 1100ms 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-grow 1100ms 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-grow 1100ms 420ms var(--hadal-ease) backwards;
+            animation: hadal-grow 1100ms 420ms var(--hadal-ease) backwards;
+    transform-origin: left center;
+}
+
+[dir="rtl"] .itemProgressBarForeground {
+    transform-origin: right center;
+}
+
+/* Tracks, episodes and other lists */
+.layout-desktop .vertical-list > .listItem:nth-child(-n + 12),
+.layout-mobile .vertical-list > .listItem:nth-child(-n + 12) {
+    -webkit-animation: hadal-rise 460ms 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-rise 460ms 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-rise 460ms 200ms var(--hadal-ease) backwards;
+            animation: hadal-rise 460ms 200ms var(--hadal-ease) backwards;
+}
+
+.layout-desktop .vertical-list > .listItem:nth-child(1),
+.layout-mobile .vertical-list > .listItem:nth-child(1) {
+    -webkit-animation-delay: 0ms;
+            animation-delay: 0ms;
+}
+
+.layout-desktop .vertical-list > .listItem:nth-child(2),
+.layout-mobile .vertical-list > .listItem:nth-child(2) {
+    -webkit-animation-delay: 40ms;
+            animation-delay: 40ms;
+}
+
+.layout-desktop .vertical-list > .listItem:nth-child(3),
+.layout-mobile .vertical-list > .listItem:nth-child(3) {
+    -webkit-animation-delay: 80ms;
+            animation-delay: 80ms;
+}
+
+.layout-desktop .vertical-list > .listItem:nth-child(4),
+.layout-mobile .vertical-list > .listItem:nth-child(4) {
+    -webkit-animation-delay: 120ms;
+            animation-delay: 120ms;
+}
+
+.layout-desktop .vertical-list > .listItem:nth-child(5),
+.layout-mobile .vertical-list > .listItem:nth-child(5) {
+    -webkit-animation-delay: 160ms;
+            animation-delay: 160ms;
+}
+
+/* Sign-in */
+.layout-desktop #loginPage .manualLoginForm,
+.layout-desktop #loginPage .visualLoginForm,
+.layout-mobile #loginPage .manualLoginForm,
+.layout-mobile #loginPage .visualLoginForm {
+    -webkit-animation: hadal-arrive 720ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-arrive 720ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-arrive 720ms var(--hadal-ease) backwards;
+            animation: hadal-arrive 720ms var(--hadal-ease) backwards;
+}
+
+/* A set check mark pops. */
+.layout-desktop .checkboxIcon-checked,
+.layout-mobile .checkboxIcon-checked {
+    -webkit-animation: hadal-pop 320ms cubic-bezier(0.16, 1.2, 0.3, 1);
+            animation: hadal-pop 320ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    -webkit-animation: hadal-pop 320ms var(--hadal-spring);
+            animation: hadal-pop 320ms var(--hadal-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    /* The play button of a poster comes forward, the small ones follow from below. Nothing is
+       transformed while it is hidden: a hundred posters would pay for it while scrolling. */
+    .layout-desktop .card-hoverable:hover .cardOverlayContainer > .cardOverlayFab-primary {
+        -webkit-animation: hadal-forward 520ms cubic-bezier(0.16, 1.2, 0.3, 1);
+                animation: hadal-forward 520ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        -webkit-animation: hadal-forward 520ms var(--hadal-spring);
+                animation: hadal-forward 520ms var(--hadal-spring);
+        transition: transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: transform 420ms var(--hadal-spring);
+    }
+
+    .layout-desktop .card-hoverable .cardOverlayContainer > .cardOverlayFab-primary:hover {
+        transform: scale(1.12);
+    }
+
+    .layout-desktop .card-hoverable:hover .cardOverlayButton-br {
+        -webkit-animation: hadal-follow 520ms cubic-bezier(0.16, 1, 0.3, 1);
+                animation: hadal-follow 520ms cubic-bezier(0.16, 1, 0.3, 1);
+        -webkit-animation: hadal-follow 520ms var(--hadal-ease);
+                animation: hadal-follow 520ms var(--hadal-ease);
+    }
+
+    /* Symbols in the header lean towards the pointer. */
+    .MuiAppBar-root .MuiIconButton-root .MuiSvgIcon-root,
+    .MuiAppBar-root .MuiButton-text .MuiButton-startIcon,
+    .headerButton > .material-icons {
+        transition: transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: transform 420ms var(--hadal-spring);
+    }
+
+    .MuiAppBar-root .MuiIconButton-root:hover .MuiSvgIcon-root,
+    .MuiAppBar-root .MuiButton-text:hover .MuiButton-startIcon,
+    .headerButton:hover > .material-icons {
+        transform: scale(1.16);
+    }
+
+    /* The arrow behind a heading points the way. */
+    .sectionTitleTextButton > .material-icons {
+        transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 420ms var(--hadal-ease);
+    }
+
+    .sectionTitleTextButton:hover > .material-icons {
+        transform: translate3d(5px, 0, 0);
+    }
+
+    [dir="rtl"] .sectionTitleTextButton:hover > .material-icons {
+        transform: translate3d(-5px, 0, 0);
+    }
+
+    /* The letters swell around the pointer. */
+    .layout-desktop .alphaPicker-fixed-right .alphaPickerButton,
+    .layout-desktop .alphaPicker-fixed-right .MuiToggleButton-root {
+        transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms, color 200ms;
+        transition: transform 320ms var(--hadal-ease), background-color var(--hadal-speed), color var(--hadal-speed);
+    }
+
+    .layout-desktop .alphaPicker-fixed-right .alphaPickerButton:hover,
+    .layout-desktop .alphaPicker-fixed-right .MuiToggleButton-root:hover {
+        transform: scale(1.5);
+        z-index: 1;
+    }
+
+    .layout-desktop .alphaPicker-fixed-right .alphaPickerButton:hover + .alphaPickerButton,
+    .layout-desktop .alphaPicker-fixed-right .MuiToggleButton-root:hover + .MuiToggleButton-root {
+        transform: translate3d(0, 3px, 0) scale(1.3);
+    }
+
+    /* Arrows beside a row */
+    .emby-scrollbuttons-button > .material-icons {
+        transition: transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: transform 420ms var(--hadal-spring);
+    }
+
+    .emby-scrollbuttons-button:hover > .material-icons {
+        transform: scale(1.25);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    @supports selector(:has(*)) {
+        .layout-desktop .alphaPicker-fixed-right .alphaPickerButton:has(+ .alphaPickerButton:hover),
+        .layout-desktop .alphaPicker-fixed-right .MuiToggleButton-root:has(+ .MuiToggleButton-root:hover) {
+            transform: translate3d(0, -3px, 0) scale(1.3);
+        }
+    }
+}
+
+@supports selector(:has(*)) {
+    /* The picture of a film comes to rest while its title arrives. */
+    .layout-desktop:has(.itemDetailPage:not(.hide)) .backdropContainer {
+        -webkit-animation: hadal-settle 2200ms cubic-bezier(0.16, 1, 0.3, 1);
+                animation: hadal-settle 2200ms cubic-bezier(0.16, 1, 0.3, 1);
+        -webkit-animation: hadal-settle 2200ms var(--hadal-ease);
+                animation: hadal-settle 2200ms var(--hadal-ease);
+    }
+}
+
+/* Everything that can be pressed gives way a little. */
+.layout-desktop .emby-button:not(.card):not(.listItem):active,
+.layout-mobile .emby-button:not(.card):not(.listItem):active,
+.MuiAppBar-root .MuiButtonBase-root:active {
+    transform: scale(0.95);
+    transition-duration: 90ms;
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        /* Rows below the description glide up. They do not fade, which would cost twice as much,
+           and the posters of a library do neither: with a hundred of them scrolling would stutter. */
+        .layout-desktop .detailVerticalSection,
+        .layout-mobile .detailVerticalSection {
+            -webkit-animation: hadal-lift linear backwards;
+                    animation: hadal-lift linear backwards;
+            animation-range: entry 0% entry 80%;
+            animation-timeline: view();
+        }
+
+        /* On phones the picture stays behind and goes out while the page moves on. */
+        .layout-mobile .itemBackdrop {
+            -webkit-animation: hadal-sink linear both;
+                    animation: hadal-sink linear both;
+            animation-range: 0 46vh;
+            animation-timeline: scroll(root);
+        }
+    }
+}
+
+@-webkit-keyframes hadal-lift {
+    from {
+        transform: translate3d(0, 56px, 0);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@keyframes hadal-lift {
+    from {
+        transform: translate3d(0, 56px, 0);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@-webkit-keyframes hadal-sink {
+    to {
+        opacity: 0;
+        transform: translate3d(0, 14vh, 0);
+    }
+}
+
+@keyframes hadal-sink {
+    to {
+        opacity: 0;
+        transform: translate3d(0, 14vh, 0);
     }
 }
 

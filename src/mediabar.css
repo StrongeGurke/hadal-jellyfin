@@ -233,6 +233,18 @@
     }
 }
 
+/* A slide that leaves takes its text upwards. */
+@media (min-width: 768px) and (min-height: 768px) {
+    .layout-desktop #slides-container .slide:not(.active) .button-container,
+    .layout-desktop #slides-container .slide:not(.active) .genre,
+    .layout-desktop #slides-container .slide:not(.active) .info-container,
+    .layout-desktop #slides-container .slide:not(.active) .logo-container,
+    .layout-desktop #slides-container .slide:not(.active) .plot-container {
+        transform: translate3d(0, -18px, 0);
+        transition: opacity 240ms ease-out, transform 240ms ease-in;
+    }
+}
+
 /* The picture dissolves into the blurred backdrop while the page is scrolled. */
 @keyframes hadal-dissolve {
     to {

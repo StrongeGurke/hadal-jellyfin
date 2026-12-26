@@ -178,6 +178,8 @@ async function pluginButton(browser, server, all, ui, profile) {
             button.className = 'headerButton headerButtonRight paper-icon-button-light';
             button.innerHTML = '<span class="material-icons star" aria-hidden="true"></span>';
             host.insertBefore(button, host.lastElementChild);
+            // New buttons glide into the bar. What counts is where they end up.
+            for (const animation of button.getAnimations()) animation.finish();
             const box = element => {
                 const { width, height, top } = element.getBoundingClientRect();
                 return { width, height, middle: top + (height / 2), colour: getComputedStyle(element).backgroundColor };

@@ -20,7 +20,7 @@ test('the minified file holds every declaration of the readable one, in the same
 });
 
 test('the stylesheet is small', () => {
-    assert.ok(min.length < 82 * 1024, `${min.length} bytes`);
+    assert.ok(min.length < 96 * 1024, `${min.length} bytes`);
 });
 
 test('nothing is loaded from anywhere', () => {
