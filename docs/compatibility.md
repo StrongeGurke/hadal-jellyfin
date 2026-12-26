@@ -11,14 +11,14 @@ All tests ran against real Jellyfin servers in containers, with a library of gen
 | Chromium 159 | 12.4 | 9 screen sizes, classic and modern interface, 21 pages, 9 menus and players, keyboard, hover, the island at the top with buttons of plugins and without a user, backdrop, reduced motion, real installation | 529 of 529 checks |
 | Chromium 159 | 10.11.11 | the same | 529 of 529 checks |
 | Firefox 159 | 12.4 | desktop, tablet, phone and television | 308 of 308 checks |
-| WebKit 27.2 (Linux build) | 12.4 | desktop, tablet, phone and television | 307 of 308 checks, see below |
+| WebKit 27.2 (Linux build) | 12.4 | desktop, tablet, phone and television | 308 of 308 checks, see below |
 | Chrome 70, 79, 87 and 94 | 12.4 | television, 6 pages | no problems |
 | Chrome 64 | 12.4 | television, 6 pages | no problems |
 | Chrome 56 | 12.4 and 10.11.11 | television, 6 pages | no problems |
 
 The screen sizes are 1440x900, 2560x1080, 820x1180, 480x800, 390x844, 320x568, 844x390, 1920x1080 and 1280x720. Each check looks for sideways scrolling, unreadable contrast, covered titles, missing focus, script errors, requests for outside stylesheets, fonts or images, blur and endless animations.
 
-The one deviation in WebKit was the notice "ResizeObserver loop completed with undelivered notifications" on one page of one run. The page looked right, and the notice did not come back in 37 more tries with and without the theme.
+Two oddities came up once and could not be repeated. In an earlier WebKit run, one page reported "ResizeObserver loop completed with undelivered notifications" and looked right; it did not come back in 37 more tries with and without the theme. In the last run on 10.11.11, the first browser session after the server had started never received the custom CSS, so 21 of its checks failed. The same group passed when it was repeated, and so did eight more sessions after a restart. The cause is unknown.
 
 Two things differ in WebKit, both also without any custom CSS. Jellyfin sends HLS to an iPhone, which only WebKit on Apple systems plays by itself, so the phone tests get the file directly. And WebKit loses the keyboard focus when Jellyfin changes the page, so the keyboard tests open each page anew. Video playback in Safari itself remains **untested**.
 
