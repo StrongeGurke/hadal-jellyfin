@@ -374,6 +374,52 @@ async function answers(browser, server, all, ui, profile) {
     await context.close();
 }
 
+/** Buttons, parts and menus that do not exist yet must fit in, and a menu has to be one shape with the island. */
+async function future(browser, server, all, profile) {
+    const context = await openContext(browser, server, profile, { ui: 'modern', engine });
+    const page = await context.newPage();
+    await check(`${server.version} modern ${profile} unknown buttons and menus become part of the island`, async () => {
+        const problems = [];
+        await visit(page, all.home);
+        await page.evaluate(() => {
+            const bar = document.querySelector('header.MuiAppBar-root .MuiToolbar-root');
+            const part = document.createElement('section');
+            part.innerHTML = '<style>.new-one:hover { background: rgba(255, 255, 255, 0.1); }</style><button class="new-one paper-icon-button-light">x</button>';
+            bar.insertBefore(part, bar.lastElementChild);
+        });
+        const button = page.locator('.new-one');
+        if (profile === 'desktop') await button.hover();
+        await page.waitForTimeout(500);
+        const found = await button.evaluate(element => ({
+            background: getComputedStyle(element).backgroundColor, height: element.parentElement.offsetHeight,
+            part: getComputedStyle(element.parentElement).backgroundColor
+        }));
+        if (found.background !== 'rgba(0, 0, 0, 0)') problems.push(`a second shape behind the button: ${found.background}`);
+        if (found.part !== 'rgb(0, 0, 0)' || found.height !== 52) problems.push(`a new part is ${found.part} and ${found.height} high`);
+        for (const id of [ 'app-user-menu', 'app-new-menu' ]) {
+            await page.evaluate(name => {
+                document.querySelector('#app-user-menu').id = name;
+            }, id);
+            await page.locator('button[aria-label="User Menu"]').click();
+            await page.waitForTimeout(900);
+            const { menu, island, items } = await page.evaluate(name => ({
+                menu: document.querySelector(`#${name} .MuiMenu-paper`).getBoundingClientRect().toJSON(),
+                items: [ ...document.querySelectorAll(`#${name} .MuiMenuItem-root`) ].map(item => item.getBoundingClientRect()).filter(box => !document.elementFromPoint(box.left + 30, box.top + box.height / 2)?.closest(`#${name}`)).length,
+                island: document.querySelector('header.MuiAppBar-root .MuiToolbar-root').lastElementChild.getBoundingClientRect().toJSON()
+            }), id);
+            if (menu.top > island.bottom || menu.bottom < island.top) problems.push(`${id} does not touch the island`);
+            if (items) problems.push(`${items} entries of ${id} are covered`);
+            // Once beside the menu and once on the island
+            if (id === 'app-user-menu') await page.mouse.click(40, profile === 'landscape' ? 30 : 400);
+            else await page.mouse.click(island.left + island.width / 2, island.top + island.height / 2);
+            await page.waitForTimeout(500);
+            if (await page.locator('.MuiMenu-paper:visible').count()) problems.push(`${id} stays open`);
+        }
+        return problems;
+    }, page);
+    await context.close();
+}
+
 /** The backdrop is blurred behind rows and posters only, and the slideshow of Media Bar Enhanced fits in. */
 async function backdrops(browser, server, all, ui, profile) {
     const context = await openContext(browser, server, profile, { ui, engine, backdrops: true });
@@ -464,6 +510,7 @@ for (const version of option('versions', '12,10.11').split(',')) {
                 if (/^(desktop|small|tablet)$/.test(profile)) jobs.push(() => pluginButton(browser, server, all, ui, profile));
                 jobs.push(() => island(browser, server, all, ui, profile));
                 jobs.push(() => island(browser, server, all, ui, profile, false));
+                if (ui === 'modern' && /^(desktop|tablet|phone|landscape)$/.test(profile)) jobs.push(() => future(browser, server, all, profile));
                 if (PHONES.test(profile)) jobs.push(() => thumb(browser, server, all, ui, profile));
                 if (/^(desktop|phone|tv)$/.test(profile)) jobs.push(() => answers(browser, server, all, ui, profile));
                 if (/^(desktop|phone|tv)$/.test(profile)) jobs.push(() => backdrops(browser, server, all, ui, profile));

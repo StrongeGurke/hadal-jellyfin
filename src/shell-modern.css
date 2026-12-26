@@ -8,9 +8,35 @@
     box-shadow: none;
 }
 
-/* The colour changes as soon as the page is scrolled. */
-.MuiAppBar-root.MuiAppBar-colorDefault {
+/* The shade behind the island. It is drawn into the island and out of it again, because a gradient
+   itself can only switch. */
+.MuiAppBar-root::after,
+.skinHeader:not(.osdHeader)::after {
     background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.92) 0%, rgba(var(--hadal-bg), 0.6) 55%, rgba(var(--hadal-bg), 0) 100%);
+    content: "";
+    height: 100%;
+    left: 0;
+    max-height: 170px;
+    min-height: 70px;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translate3d(0, -45%, 0);
+    transition: opacity 420ms ease-out, transform 560ms var(--hadal-ease);
+    z-index: -1;
+}
+
+.MuiAppBar-root.MuiAppBar-colorDefault::after,
+.skinHeader-withBackground:not(.osdHeader)::after {
+    opacity: 1;
+    transform: none;
+}
+
+.skinHeader.semiTransparent:not(.osdHeader)::after {
+    opacity: 0.55;
+    transform: none;
 }
 
 /* Jellyfin 12 puts a spacer behind the bar and follows its height. The experimental layout of

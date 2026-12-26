@@ -16,6 +16,8 @@
         bottom: calc(var(--hadal-bottom) + 10px);
         left: 0;
         margin: 0;
+        padding-left: 7px;
+        padding-right: 7px;
         position: fixed;
         right: 0;
         top: auto;
@@ -34,11 +36,29 @@
         will-change: auto;
     }
 
+    /* However many buttons there are, they move closer together before the island gets too wide. */
+    .layout-mobile .MuiAppBar-root > .MuiToolbar-root:first-child > *,
+    .layout-mobile .skinHeader:not(.osdHeader) .headerRight {
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .layout-mobile .MuiAppBar-root .MuiToolbar-root:first-child button,
+    .layout-mobile .MuiAppBar-root .MuiToolbar-root:first-child a,
+    .layout-mobile .skinHeader:not(.osdHeader) .headerRight .headerButton {
+        flex-shrink: 1;
+        min-width: 24px;
+    }
+
     /* What stays at the top */
     .layout-mobile .MuiAppBar-root::before {
         content: "";
         flex-shrink: 0;
         height: calc(var(--hadal-top) + 10px);
+    }
+
+    .layout-mobile .MuiAppBar-root::after {
+        max-height: 90px;
     }
 
     .layout-mobile .skinHeader:not(.osdHeader) .headerTabs {
@@ -50,7 +70,7 @@
         transform: translate3d(0, -110%, 0);
     }
 
-    .layout-mobile .MuiAppBar-colorDefault .MuiToolbar-root + .MuiToolbar-root::before {
+    .layout-mobile .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root::before {
         top: -6px;
     }
 
@@ -59,8 +79,6 @@
        the height of the header, which therefore has to be told: a library's row has one or two lines. */
     @supports selector(:has(*)) {
         .layout-mobile .MuiAppBar-root {
-            background-repeat: no-repeat;
-            background-size: 100% 90px;
             bottom: 0;
         }
 
@@ -153,29 +171,6 @@
         pointer-events: none;
         transform: none;
         transition: clip-path 300ms var(--hadal-ease), opacity 160ms ease-in 140ms;
-    }
-
-    /* The menus of the island open above it. */
-    .layout-mobile #app-remote-play-active-menu .MuiMenu-paper,
-    .layout-mobile #app-remote-play-menu .MuiMenu-paper,
-    .layout-mobile #app-sync-play-menu .MuiMenu-paper,
-    .layout-mobile #app-user-menu .MuiMenu-paper {
-        bottom: calc(var(--hadal-bottom) + 72px) !important;
-        left: 0 !important;
-        margin: 0 auto;
-        max-height: calc(100% - 100px);
-        right: 0 !important;
-        top: auto !important;
-        transform-origin: 50% 100% !important;
-        width: 280px;
-    }
-
-    html.layout-mobile .jn-panel {
-        bottom: calc(var(--hadal-bottom) + 72px);
-        max-height: calc(100vh - 110px);
-        min-height: 0;
-        top: auto;
-        transform-origin: 50% 100%;
     }
 
     .layout-mobile .toastContainer,
@@ -305,29 +300,6 @@
 
         to {
             clip-path: inset(calc(100% - 52px) 20% 0 20% round 26px);
-            opacity: 0;
-        }
-    }
-
-    @keyframes hadal-panel-in {
-        from {
-            clip-path: inset(88% 22% 0 22% round 26px);
-            opacity: 0;
-        }
-
-        30% {
-            opacity: 1;
-        }
-
-        to {
-            clip-path: inset(0 0 0 0 round 34px);
-            opacity: 1;
-        }
-    }
-
-    @keyframes hadal-panel-out {
-        to {
-            clip-path: inset(88% 22% 0 22% round 26px);
             opacity: 0;
         }
     }

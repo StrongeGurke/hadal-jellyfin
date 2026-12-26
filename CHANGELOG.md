@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.5.0] - 2026-12-26
+
+### Changed
+
+- The menus of the header are no longer windows of their own: the island grows into them. In a wide window the user menu, SyncPlay, the remote players and the list of JellyNotify flow out of its lower edge, and on phones and tablets the whole island becomes the menu. A click on the island closes them.
+- All other menus of the modern interface unroll from their button.
+- The shade behind the island fades out into it when the page is back at the top. Before, it vanished at once. The black ground of a library's row does the same.
+- The stylesheet grew from 119 to 130 KB, or from 18 to 19 KB compressed.
+
+### Fixed
+
+- Search, casting and the buttons of some plugins had two circles under the pointer.
+- On phones with many plugins the island could get wider than the window. Its buttons now move closer together.
+
+### Added
+
+- Buttons, parts and header menus that Jellyfin or a plugin adds in the future are recognised by how they are built and named, not by a list. A test puts unknown ones into the island.
+
 ## [2.4.0] - 2026-12-26
 
 ### Changed
@@ -142,6 +160,7 @@ First release of Hadal, the successor of [Abyss](https://github.com/AumGupta/aby
 
 - The Spotlight banner and the installers, because they replace files of the web client.
 
+[2.5.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.5.0
 [2.4.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.4.0
 [2.3.1]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.3.1
 [2.3.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.3.0

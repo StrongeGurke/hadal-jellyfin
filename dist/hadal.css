@@ -1,4 +1,4 @@
-/*! Hadal 2.4.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
+/*! Hadal 2.5.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
 /*
  * Design tokens. Every value here can be overridden after the @import line in the
  * custom CSS field. Tokens marked "R, G, B" hold bare channels, so that the theme can
@@ -425,11 +425,15 @@ a[data-role="button"],
 
 .skinHeader-withBackground {
     background-color: transparent;
+    background-image: none;
+}
+
+.osdHeader.skinHeader-withBackground {
     background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%);
     background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.92) 0%, rgba(var(--hadal-bg), 0.6) 55%, rgba(var(--hadal-bg), 0) 100%);
 }
 
-.skinHeader.semiTransparent {
+.osdHeader.skinHeader.semiTransparent {
     background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%);
     background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.5) 0%, rgba(var(--hadal-bg), 0) 100%);
 }
@@ -625,10 +629,37 @@ a[data-role="button"],
     box-shadow: none;
 }
 
-/* The colour changes as soon as the page is scrolled. */
-.MuiAppBar-root.MuiAppBar-colorDefault {
+/* The shade behind the island. It is drawn into the island and out of it again, because a gradient
+   itself can only switch. */
+.MuiAppBar-root::after,
+.skinHeader:not(.osdHeader)::after {
     background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%);
     background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.92) 0%, rgba(var(--hadal-bg), 0.6) 55%, rgba(var(--hadal-bg), 0) 100%);
+    content: "";
+    height: 100%;
+    left: 0;
+    max-height: 170px;
+    min-height: 70px;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translate3d(0, -45%, 0);
+    transition: opacity 420ms ease-out, transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 420ms ease-out, transform 560ms var(--hadal-ease);
+    z-index: -1;
+}
+
+.MuiAppBar-root.MuiAppBar-colorDefault::after,
+.skinHeader-withBackground:not(.osdHeader)::after {
+    opacity: 1;
+    transform: none;
+}
+
+.skinHeader.semiTransparent:not(.osdHeader)::after {
+    opacity: 0.55;
+    transform: none;
 }
 
 /* Jellyfin 12 puts a spacer behind the bar and follows its height. The experimental layout of
@@ -2945,21 +2976,11 @@ html .jn-scrim[data-theme="jellyfin"] {
     --jn-scrim: rgba(0, 0, 0, 0.6);
 }
 
-/* The list is a second shape that the island lets down, instead of a bar along the edge. */
+/* Where the list of JellyNotify opens is described in grow.css, together with the menus. */
 html .jn-panel {
-    border: 1px solid var(--jn-border);
-    border-radius: 34px;
-    bottom: auto;
     box-sizing: border-box;
-    max-height: calc(100vh - 82px);
-    left: 50%;
-    margin-left: -220px;
     min-height: 24em;
     overflow: hidden;
-    right: auto;
-    top: 70px;
-    transform-origin: 50% 0;
-    width: 440px;
 }
 
 html .jn-tabs {
@@ -3030,98 +3051,6 @@ html .jn-bell--floating {
     box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
     color: #f5f5f7;
     color: var(--hadal-text);
-}
-
-@media (max-width: 600px) {
-    html .jn-panel {
-        left: 10px;
-        margin-left: 0;
-        max-height: calc(100vh - 150px);
-        right: 10px;
-        width: auto;
-    }
-}
-
-/* It starts with the shape of the island and unrolls from there. */
-@-webkit-keyframes hadal-panel-in {
-    from {
-        -webkit-clip-path: inset(0 22% 88% 22% round 26px);
-                clip-path: inset(0 22% 88% 22% round 26px);
-        opacity: 0;
-        transform: translate3d(0, -56px, 0);
-    }
-
-    40% {
-        opacity: 1;
-    }
-
-    to {
-        -webkit-clip-path: inset(0 0 0 0 round 34px);
-                clip-path: inset(0 0 0 0 round 34px);
-        opacity: 1;
-        transform: none;
-    }
-}
-@keyframes hadal-panel-in {
-    from {
-        -webkit-clip-path: inset(0 22% 88% 22% round 26px);
-                clip-path: inset(0 22% 88% 22% round 26px);
-        opacity: 0;
-        transform: translate3d(0, -56px, 0);
-    }
-
-    40% {
-        opacity: 1;
-    }
-
-    to {
-        -webkit-clip-path: inset(0 0 0 0 round 34px);
-                clip-path: inset(0 0 0 0 round 34px);
-        opacity: 1;
-        transform: none;
-    }
-}
-
-@-webkit-keyframes hadal-panel-out {
-    from {
-        -webkit-clip-path: inset(0 0 0 0 round 34px);
-                clip-path: inset(0 0 0 0 round 34px);
-    }
-
-    to {
-        -webkit-clip-path: inset(0 22% 88% 22% round 26px);
-                clip-path: inset(0 22% 88% 22% round 26px);
-        opacity: 0;
-        transform: translate3d(0, -56px, 0);
-    }
-}
-
-@keyframes hadal-panel-out {
-    from {
-        -webkit-clip-path: inset(0 0 0 0 round 34px);
-                clip-path: inset(0 0 0 0 round 34px);
-    }
-
-    to {
-        -webkit-clip-path: inset(0 22% 88% 22% round 26px);
-                clip-path: inset(0 22% 88% 22% round 26px);
-        opacity: 0;
-        transform: translate3d(0, -56px, 0);
-    }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    html .jn-panel {
-        -webkit-animation: hadal-panel-in 620ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
-                animation: hadal-panel-in 620ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
-        -webkit-animation: hadal-panel-in 620ms var(--hadal-spring) both;
-                animation: hadal-panel-in 620ms var(--hadal-spring) both;
-    }
-
-    html .jn-panel.jn-leaving {
-        -webkit-animation: hadal-panel-out 260ms cubic-bezier(0.4, 0, 0.6, 1) both;
-                animation: hadal-panel-out 260ms cubic-bezier(0.4, 0, 0.6, 1) both;
-    }
 }
 
 /* JellyfinWrapped. The announcement is part of the page and looks like it. The story itself is
@@ -3492,7 +3421,8 @@ html .jw .jw-btn {
 /* Round tools, also those of plugins. Jellyfin Enhanced gives all buttons in the bar its own size
    with !important, so the size has to insist here as well. */
 .MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root,
-.MuiAppBar-root .MuiToolbar-root:first-child .headerButton {
+.MuiAppBar-root .MuiToolbar-root:first-child .headerButton,
+.MuiAppBar-root .MuiToolbar-root:first-child .paper-icon-button-light {
     align-items: center;
     background-image: radial-gradient(circle closest-side, #2a2a2c 97%, rgba(0, 0, 0, 0) 100%);
     background-image: radial-gradient(circle closest-side, var(--hadal-high) 97%, rgba(0, 0, 0, 0) 100%);
@@ -3513,6 +3443,26 @@ html .jw .jw-btn {
     transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
     transition: background-size 320ms var(--hadal-ease), transform 420ms var(--hadal-spring);
     width: 42px !important;
+}
+
+/* The circle above is the only one: Jellyfin and plugins colour the whole button as well. */
+.MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root,
+.MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root:hover,
+.MuiAppBar-root .MuiToolbar-root:first-child .headerButton,
+.MuiAppBar-root .MuiToolbar-root:first-child .headerButton:hover,
+.MuiAppBar-root .MuiToolbar-root:first-child .paper-icon-button-light,
+.MuiAppBar-root .MuiToolbar-root:first-child .paper-icon-button-light:hover {
+    background-color: transparent !important;
+}
+
+.MuiAppBar-root .MuiToolbar-root:first-child > .MuiIconButton-root,
+.MuiAppBar-root .MuiToolbar-root:first-child > .MuiIconButton-root:hover,
+.MuiAppBar-root .MuiToolbar-root:first-child > .headerButton,
+.MuiAppBar-root .MuiToolbar-root:first-child > .headerButton:hover,
+.MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light,
+.MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light:hover {
+    background-color: #000000 !important;
+    background-color: var(--hadal-island) !important;
 }
 
 /* Parts of the bar that are a button themselves keep the shape of a part. */
@@ -3545,7 +3495,8 @@ html .jw .jw-btn {
     }
 
     .MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root:hover,
-    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton:hover {
+    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton:hover,
+    .MuiAppBar-root .MuiToolbar-root:first-child .paper-icon-button-light:hover {
         background-size: 38px 38px;
     }
 }
@@ -3836,6 +3787,11 @@ html .jw .jw-btn {
 }
 
 .MuiAppBar-colorDefault .MuiToolbar-root + .MuiToolbar-root::before {
+    opacity: 1;
+    transform: none;
+}
+
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root::before {
     background-color: #000000;
     background-color: var(--hadal-island);
     border: 1px solid #29292b;
@@ -3844,9 +3800,15 @@ html .jw .jw-btn {
     bottom: -6px;
     content: "";
     left: 4px;
+    opacity: 0;
+    pointer-events: none;
     position: absolute;
     right: 4px;
     top: -64px;
+    transform: scale(0.7, 0.5);
+    transform-origin: 50% 0;
+    transition: opacity 260ms ease-out, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 260ms ease-out, transform 420ms var(--hadal-ease);
     z-index: -1;
 }
 
@@ -4049,17 +4011,7 @@ html .jw .jw-btn {
     }
 
     @supports selector(:has(*)) {
-        /* It leans towards a menu that it lets out ... */
-        body:has(> #app-user-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
-        body:has(> #app-sync-play-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
-        body:has(> #app-remote-play-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
-        body:has(> #app-remote-play-active-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child,
-        body:has(> .jn-panel:not(.jn-leaving)) .MuiAppBar-root > .MuiToolbar-root:first-child,
-        body:has(> .jn-panel:not(.jn-leaving)) .skinHeader .headerTop {
-            transform: scale(1.04);
-        }
-
-        /* ... and steps back behind a dialog. */
+        /* It steps back behind a dialog. */
         body:has(> .dialogBackdropOpened) .MuiAppBar-root > .MuiToolbar-root:first-child,
         body:has(> .dialogBackdropOpened) .skinHeader .headerTop {
             transform: scale(0.94);
@@ -4072,11 +4024,6 @@ html .jw .jw-btn {
     .layout-desktop .skinHeader .headerTop:active {
         transform: scale(0.965);
         transition-duration: 180ms, 160ms;
-    }
-
-    .MuiPopover-paper {
-        transition: opacity 180ms ease-out, transform 440ms cubic-bezier(0.16, 1.2, 0.3, 1) !important;
-        transition: opacity 180ms ease-out, transform 440ms var(--hadal-spring) !important;
     }
 }
 
@@ -4192,6 +4139,8 @@ html .jw .jw-btn {
         bottom: calc(var(--hadal-bottom) + 10px);
         left: 0;
         margin: 0;
+        padding-left: 7px;
+        padding-right: 7px;
         position: fixed;
         right: 0;
         top: auto;
@@ -4210,12 +4159,30 @@ html .jw .jw-btn {
         will-change: auto;
     }
 
+    /* However many buttons there are, they move closer together before the island gets too wide. */
+    .layout-mobile .MuiAppBar-root > .MuiToolbar-root:first-child > *,
+    .layout-mobile .skinHeader:not(.osdHeader) .headerRight {
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .layout-mobile .MuiAppBar-root .MuiToolbar-root:first-child button,
+    .layout-mobile .MuiAppBar-root .MuiToolbar-root:first-child a,
+    .layout-mobile .skinHeader:not(.osdHeader) .headerRight .headerButton {
+        flex-shrink: 1;
+        min-width: 24px;
+    }
+
     /* What stays at the top */
     .layout-mobile .MuiAppBar-root::before {
         content: "";
         flex-shrink: 0;
         height: calc(0px + 10px);
         height: calc(var(--hadal-top) + 10px);
+    }
+
+    .layout-mobile .MuiAppBar-root::after {
+        max-height: 90px;
     }
 
     .layout-mobile .skinHeader:not(.osdHeader) .headerTabs {
@@ -4229,7 +4196,7 @@ html .jw .jw-btn {
         transform: translate3d(0, -110%, 0);
     }
 
-    .layout-mobile .MuiAppBar-colorDefault .MuiToolbar-root + .MuiToolbar-root::before {
+    .layout-mobile .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root::before {
         top: -6px;
     }
 
@@ -4238,8 +4205,6 @@ html .jw .jw-btn {
        the height of the header, which therefore has to be told: a library's row has one or two lines. */
     @supports selector(:has(*)) {
         .layout-mobile .MuiAppBar-root {
-            background-repeat: no-repeat;
-            background-size: 100% 90px;
             bottom: 0;
         }
 
@@ -4357,31 +4322,6 @@ html .jw .jw-btn {
         transition: opacity 160ms ease-in 140ms, -webkit-clip-path 300ms var(--hadal-ease);
         transition: clip-path 300ms var(--hadal-ease), opacity 160ms ease-in 140ms;
         transition: clip-path 300ms var(--hadal-ease), opacity 160ms ease-in 140ms, -webkit-clip-path 300ms var(--hadal-ease);
-    }
-
-    /* The menus of the island open above it. */
-    .layout-mobile #app-remote-play-active-menu .MuiMenu-paper,
-    .layout-mobile #app-remote-play-menu .MuiMenu-paper,
-    .layout-mobile #app-sync-play-menu .MuiMenu-paper,
-    .layout-mobile #app-user-menu .MuiMenu-paper {
-        bottom: calc(0px + 72px) !important;
-        bottom: calc(var(--hadal-bottom) + 72px) !important;
-        left: 0 !important;
-        margin: 0 auto;
-        max-height: calc(100% - 100px);
-        right: 0 !important;
-        top: auto !important;
-        transform-origin: 50% 100% !important;
-        width: 280px;
-    }
-
-    html.layout-mobile .jn-panel {
-        bottom: calc(0px + 72px);
-        bottom: calc(var(--hadal-bottom) + 72px);
-        max-height: calc(100vh - 110px);
-        min-height: 0;
-        top: auto;
-        transform-origin: 50% 100%;
     }
 
     .layout-mobile .toastContainer,
@@ -4558,57 +4498,450 @@ html .jw .jw-btn {
             opacity: 0;
         }
     }
+}
+/*
+ * Menus of the header are not windows of their own: the island grows into them. A menu starts with
+ * the shape of the island, right behind it, and opens from there, so both are one black shape. The
+ * menus are found by the way Jellyfin names them (app-...-menu), which includes ones to come.
+ */
+.MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper,
+.MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
+    border-radius: 32px;
+    box-shadow: none;
+    box-sizing: border-box;
+    left: 0 !important;
+    margin: 0 auto;
+    max-height: calc(100% - 100px);
+    max-width: none;
+    opacity: 1 !important;
+    padding: 58px 0 0;
+    right: 0 !important;
+    top: 4px !important;
+    transform: none !important;
+    width: 420px;
+}
 
-    @-webkit-keyframes hadal-panel-in {
-        from {
-            -webkit-clip-path: inset(88% 22% 0 22% round 26px);
-                    clip-path: inset(88% 22% 0 22% round 26px);
-            opacity: 0;
-        }
+/* What lies behind the island lets a click pass, which closes the menu. */
+.MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper,
+.MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper,
+html .jn-panel {
+    pointer-events: none;
+}
 
-        30% {
-            opacity: 1;
-        }
+.MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper > *,
+.MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper > *,
+html .jn-panel > * {
+    pointer-events: auto;
+}
 
-        to {
-            -webkit-clip-path: inset(0 0 0 0 round 34px);
-                    clip-path: inset(0 0 0 0 round 34px);
-            opacity: 1;
-        }
+/* Behind the island, but above the page */
+.MuiMenu-root[id^="app-"][id$="-menu"],
+.MuiMenu-root#user-view-overflow-menu {
+    z-index: 1099 !important;
+}
+
+html .jn-scrim {
+    z-index: 997;
+}
+
+html .jn-panel {
+    border: 1px solid var(--jn-border);
+    border-radius: 32px;
+    bottom: auto;
+    box-shadow: none;
+    left: 0;
+    margin: 0 auto;
+    max-height: calc(100vh - 100px);
+    padding-top: 58px;
+    right: 0;
+    top: 4px;
+    width: 460px;
+    z-index: 998;
+}
+
+/* Every other menu unrolls from the button it belongs to. */
+.MuiPopover-paper {
+    -webkit-clip-path: inset(-40px -40px -40px -40px round 60px);
+            clip-path: inset(-40px -40px -40px -40px round 60px);
+    transform: none !important;
+}
+
+.MuiPopover-paper[style*="opacity: 0"] {
+    -webkit-clip-path: inset(0 12% 92% 12% round 26px);
+            clip-path: inset(0 12% 92% 12% round 26px);
+}
+
+.MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper,
+.MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
+    -webkit-clip-path: inset(0 0 0 0 round 32px);
+            clip-path: inset(0 0 0 0 round 32px);
+}
+
+.MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"],
+.MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper[style*="opacity: 0"] {
+    -webkit-clip-path: inset(6px 24% calc(100% - 58px) 24% round 26px);
+            clip-path: inset(6px 24% calc(100% - 58px) 24% round 26px);
+}
+
+.MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"] .MuiList-root,
+.MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper[style*="opacity: 0"] .MuiList-root {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+}
+
+@supports selector(:has(*)) {
+    /* One shape has one outline. A click on the island closes the menu, like one beside it. */
+    body:has(> .MuiMenu-root[id^="app-"][id$="-menu"]:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child > *,
+    body:has(> .MuiMenu-root[id^="app-"][id$="-menu"]:not(.MuiModal-hidden)) .skinHeader .headerTop > *,
+    body:has(> #user-view-overflow-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child > *,
+    body:has(> #user-view-overflow-menu:not(.MuiModal-hidden)) .skinHeader .headerTop > *,
+    body:has(> .jn-panel:not(.jn-leaving)) .MuiAppBar-root > .MuiToolbar-root:first-child > *,
+    body:has(> .jn-panel:not(.jn-leaving)) .skinHeader .headerTop > * {
+        border-color: #000000;
+        border-color: var(--hadal-island);
+        pointer-events: none;
+    }
+}
+
+@-webkit-keyframes hadal-panel-in {
+    from {
+        -webkit-clip-path: inset(6px 24% calc(100% - 58px) 24% round 26px);
+                clip-path: inset(6px 24% calc(100% - 58px) 24% round 26px);
     }
 
-    @keyframes hadal-panel-in {
-        from {
-            -webkit-clip-path: inset(88% 22% 0 22% round 26px);
-                    clip-path: inset(88% 22% 0 22% round 26px);
-            opacity: 0;
+    to {
+        -webkit-clip-path: inset(0 0 0 0 round 32px);
+                clip-path: inset(0 0 0 0 round 32px);
+    }
+}
+
+@keyframes hadal-panel-in {
+    from {
+        -webkit-clip-path: inset(6px 24% calc(100% - 58px) 24% round 26px);
+                clip-path: inset(6px 24% calc(100% - 58px) 24% round 26px);
+    }
+
+    to {
+        -webkit-clip-path: inset(0 0 0 0 round 32px);
+                clip-path: inset(0 0 0 0 round 32px);
+    }
+}
+
+@-webkit-keyframes hadal-tongue-in {
+    from {
+        -webkit-clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
+                clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
+    }
+
+    to {
+        -webkit-clip-path: inset(0 -20px 0 -20px round 0 0 28px 28px);
+                clip-path: inset(0 -20px 0 -20px round 0 0 28px 28px);
+    }
+}
+
+@keyframes hadal-tongue-in {
+    from {
+        -webkit-clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
+                clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
+    }
+
+    to {
+        -webkit-clip-path: inset(0 -20px 0 -20px round 0 0 28px 28px);
+                clip-path: inset(0 -20px 0 -20px round 0 0 28px 28px);
+    }
+}
+
+@-webkit-keyframes hadal-tongue-out {
+    from {
+        -webkit-clip-path: inset(0 -20px 0 -20px round 0 0 28px 28px);
+                clip-path: inset(0 -20px 0 -20px round 0 0 28px 28px);
+    }
+
+    to {
+        -webkit-clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
+                clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
+    }
+}
+
+@keyframes hadal-tongue-out {
+    from {
+        -webkit-clip-path: inset(0 -20px 0 -20px round 0 0 28px 28px);
+                clip-path: inset(0 -20px 0 -20px round 0 0 28px 28px);
+    }
+
+    to {
+        -webkit-clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
+                clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
+    }
+}
+
+@-webkit-keyframes hadal-panel-out {
+    from {
+        -webkit-clip-path: inset(0 0 0 0 round 32px);
+                clip-path: inset(0 0 0 0 round 32px);
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    to {
+        -webkit-clip-path: inset(6px 24% calc(100% - 58px) 24% round 26px);
+                clip-path: inset(6px 24% calc(100% - 58px) 24% round 26px);
+        opacity: 0;
+    }
+}
+
+@keyframes hadal-panel-out {
+    from {
+        -webkit-clip-path: inset(0 0 0 0 round 32px);
+                clip-path: inset(0 0 0 0 round 32px);
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    to {
+        -webkit-clip-path: inset(6px 24% calc(100% - 58px) 24% round 26px);
+                clip-path: inset(6px 24% calc(100% - 58px) 24% round 26px);
+        opacity: 0;
+    }
+}
+
+/* In a wide window the island is wider than a menu. There the menu comes out of its lower edge, and
+   two hollow corners make the edge flow into it. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    @supports selector(:has(*)) {
+        .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper,
+        .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
+            border-radius: 0 0 28px 28px;
+            border-top-width: 0;
+            -webkit-clip-path: inset(0 0 0 0 round 0 0 28px 28px);
+                    clip-path: inset(0 0 0 0 round 0 0 28px 28px);
+            max-height: calc(100% - 90px);
+            padding: 0;
+            top: 61px !important;
+            width: 260px;
         }
 
-        30% {
-            opacity: 1;
+        .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"],
+        .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper[style*="opacity: 0"] {
+            -webkit-clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
+                    clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
+        }
+
+        .MuiMenu-root[id^="app-"][id$="-menu"],
+        .MuiMenu-root#user-view-overflow-menu {
+            z-index: 1300 !important;
+        }
+
+        .MuiMenu-root[id^="app-"][id$="-menu"]::before,
+        .MuiMenu-root#user-view-overflow-menu::before {
+            background-image: radial-gradient(circle at 0 100%, rgba(0, 0, 0, 0) 19px, #29292b 19.5px, #29292b 20px, #000000 20.5px), radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0) 19px, #29292b 19.5px, #29292b 20px, #000000 20.5px);
+            background-image: radial-gradient(circle at 0 100%, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px), radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px);
+            background-position: 0 0, 100% 0;
+            background-repeat: no-repeat;
+            background-size: 20px 20px;
+            content: "";
+            height: 20px;
+            left: 50%;
+            margin-left: -149px;
+            pointer-events: none;
+            position: fixed;
+            top: 61px;
+            transform-origin: 50% 0;
+            width: 298px;
+            z-index: 1;
+        }
+
+        .MuiMenu-root[id^="app-"][id$="-menu"]:has(> .MuiMenu-paper[style*="opacity: 0"])::before,
+        .MuiMenu-root#user-view-overflow-menu:has(> .MuiMenu-paper[style*="opacity: 0"])::before {
+            opacity: 0;
+            transform: scale(0.6, 0);
+        }
+
+        /* The outline of the island stays, except where the menu hangs. */
+        body:has(> .MuiMenu-root[id^="app-"][id$="-menu"]:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child > *,
+        body:has(> #user-view-overflow-menu:not(.MuiModal-hidden)) .MuiAppBar-root > .MuiToolbar-root:first-child > *,
+        body:has(> .jn-panel:not(.jn-leaving)) .MuiAppBar-root > .MuiToolbar-root:first-child > * {
+            border-color: #29292b;
+            border-color: var(--hadal-island-line);
+        }
+
+        #reactRoot:has(.MuiAppBar-root) ~ .jn-panel {
+            border-radius: 0 0 28px 28px;
+            border-top-width: 0;
+            padding-top: 0;
+            overflow: visible;
+            top: 61px;
+            width: 380px;
+            z-index: 1101;
+        }
+
+        #reactRoot:has(.MuiAppBar-root) ~ .jn-panel::before {
+            background-image: radial-gradient(circle at 0 100%, rgba(0, 0, 0, 0) 19px, var(--jn-border) 19.5px, var(--jn-border) 20px, var(--jn-bg) 20.5px), radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0) 19px, var(--jn-border) 19.5px, var(--jn-border) 20px, var(--jn-bg) 20.5px);
+            background-position: 0 0, 100% 0;
+            background-repeat: no-repeat;
+            background-size: 20px 20px;
+            content: "";
+            height: 20px;
+            left: -20px;
+            pointer-events: none;
+            position: absolute;
+            right: -20px;
+            top: 0;
+        }
+    }
+}
+
+@media (max-width: 600px), (max-height: 480px) {
+    .layout-mobile .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper,
+    .layout-mobile .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper,
+    html.layout-mobile .jn-panel {
+        bottom: calc(0px + 4px);
+        bottom: calc(var(--hadal-bottom) + 4px);
+        max-height: calc(100% - 40px);
+        padding: 0 0 60px;
+        top: auto !important;
+        width: 96%;
+    }
+
+    html.layout-mobile .jn-panel {
+        max-height: calc(100vh - 60px);
+        min-height: 0;
+    }
+
+    .layout-mobile .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"],
+    .layout-mobile .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper[style*="opacity: 0"] {
+        -webkit-clip-path: inset(calc(100% - 58px) 24% 6px 24% round 26px);
+                clip-path: inset(calc(100% - 58px) 24% 6px 24% round 26px);
+    }
+
+    .layout-mobile .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"] .MuiList-root,
+    .layout-mobile .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper[style*="opacity: 0"] .MuiList-root {
+        transform: translate3d(0, 14px, 0);
+    }
+}
+
+@media (max-width: 600px) and (hover: none), (max-height: 480px) and (hover: none) {
+    @-webkit-keyframes hadal-panel-in {
+        from {
+            -webkit-clip-path: inset(calc(100% - 58px) 24% 6px 24% round 26px);
+                    clip-path: inset(calc(100% - 58px) 24% 6px 24% round 26px);
         }
 
         to {
-            -webkit-clip-path: inset(0 0 0 0 round 34px);
-                    clip-path: inset(0 0 0 0 round 34px);
-            opacity: 1;
+            -webkit-clip-path: inset(0 0 0 0 round 32px);
+                    clip-path: inset(0 0 0 0 round 32px);
+        }
+    }
+    @keyframes hadal-panel-in {
+        from {
+            -webkit-clip-path: inset(calc(100% - 58px) 24% 6px 24% round 26px);
+                    clip-path: inset(calc(100% - 58px) 24% 6px 24% round 26px);
+        }
+
+        to {
+            -webkit-clip-path: inset(0 0 0 0 round 32px);
+                    clip-path: inset(0 0 0 0 round 32px);
         }
     }
 
     @-webkit-keyframes hadal-panel-out {
         to {
-            -webkit-clip-path: inset(88% 22% 0 22% round 26px);
-                    clip-path: inset(88% 22% 0 22% round 26px);
+            -webkit-clip-path: inset(calc(100% - 58px) 24% 6px 24% round 26px);
+                    clip-path: inset(calc(100% - 58px) 24% 6px 24% round 26px);
             opacity: 0;
         }
     }
 
     @keyframes hadal-panel-out {
         to {
-            -webkit-clip-path: inset(88% 22% 0 22% round 26px);
-                    clip-path: inset(88% 22% 0 22% round 26px);
+            -webkit-clip-path: inset(calc(100% - 58px) 24% 6px 24% round 26px);
+                    clip-path: inset(calc(100% - 58px) 24% 6px 24% round 26px);
             opacity: 0;
         }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .MuiAppBar-root > .MuiToolbar-root:first-child > *,
+    .skinHeader .headerTop > * {
+        transition: border-color 200ms ease-out;
+    }
+
+    .MuiPopover-paper,
+    .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper,
+    .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
+        transition: opacity 160ms ease-out, -webkit-clip-path 520ms cubic-bezier(0.16, 1.2, 0.3, 1) !important;
+        transition: clip-path 520ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 160ms ease-out !important;
+        transition: clip-path 520ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 160ms ease-out, -webkit-clip-path 520ms cubic-bezier(0.16, 1.2, 0.3, 1) !important;
+        transition: opacity 160ms ease-out, -webkit-clip-path 520ms var(--hadal-spring) !important;
+        transition: clip-path 520ms var(--hadal-spring), opacity 160ms ease-out !important;
+        transition: clip-path 520ms var(--hadal-spring), opacity 160ms ease-out, -webkit-clip-path 520ms var(--hadal-spring) !important;
+    }
+
+    .MuiPopover-paper[style*="opacity: 0"],
+    .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"],
+    .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper[style*="opacity: 0"] {
+        transition: opacity 160ms ease-in 50ms, -webkit-clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1) !important;
+        transition: clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1), opacity 160ms ease-in 50ms !important;
+        transition: clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1), opacity 160ms ease-in 50ms, -webkit-clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1) !important;
+    }
+
+    .MuiMenu-root[id^="app-"][id$="-menu"] .MuiList-root,
+    .MuiMenu-root#user-view-overflow-menu .MuiList-root {
+        transition: opacity 240ms ease-out 90ms, transform 520ms cubic-bezier(0.16, 1.2, 0.3, 1) 40ms;
+        transition: opacity 240ms ease-out 90ms, transform 520ms var(--hadal-spring) 40ms;
+    }
+
+    .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"] .MuiList-root,
+    .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper[style*="opacity: 0"] .MuiList-root {
+        transition: opacity 110ms ease-in, transform 200ms ease-in;
+    }
+
+    .MuiMenu-root[id^="app-"][id$="-menu"]::before,
+    .MuiMenu-root#user-view-overflow-menu::before {
+        transition: opacity 160ms ease-out, transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: opacity 160ms ease-out, transform 420ms var(--hadal-spring);
+    }
+
+    html .jn-panel {
+        -webkit-animation: hadal-panel-in 560ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
+                animation: hadal-panel-in 560ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
+        -webkit-animation: hadal-panel-in 560ms var(--hadal-spring) both;
+                animation: hadal-panel-in 560ms var(--hadal-spring) both;
+    }
+
+    html .jn-panel.jn-leaving {
+        -webkit-animation: hadal-panel-out 240ms cubic-bezier(0.4, 0, 0.6, 1) both;
+                animation: hadal-panel-out 240ms cubic-bezier(0.4, 0, 0.6, 1) both;
+    }
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @supports selector(:has(*)) {
+        #reactRoot:has(.MuiAppBar-root) ~ .jn-panel {
+            -webkit-animation-name: hadal-tongue-in;
+                    animation-name: hadal-tongue-in;
+        }
+
+        #reactRoot:has(.MuiAppBar-root) ~ .jn-panel.jn-leaving {
+            -webkit-animation-name: hadal-tongue-out;
+                    animation-name: hadal-tongue-out;
+        }
+    }
+}
+
+/* The list in which Jellyfin Enhanced collects its buttons looks for room below them. */
+@media (max-width: 600px), (max-height: 480px) {
+    html.layout-mobile .je-launcher-panel {
+        bottom: calc(0px + 72px) !important;
+        bottom: calc(var(--hadal-bottom) + 72px) !important;
+        top: auto !important;
     }
 }
 /* Media Bar Enhanced, a plugin that puts a slideshow on top of the home page. The picture melts

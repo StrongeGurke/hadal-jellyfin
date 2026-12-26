@@ -25,13 +25,13 @@ Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by
 
 3. Save, then reload the page. Jellyfin 12 remembers the old CSS for up to a minute.
 
-`@2` follows every 2.x release. Use `@2.4.0` to stay on one version. If you do not want your devices to contact a CDN, or are coming from Abyss, see the [installation guide](docs/installation.md). If you already use `@1`, change it to `@2` to get the new design.
+`@2` follows every 2.x release. Use `@2.5.0` to stay on one version. If you do not want your devices to contact a CDN, or are coming from Abyss, see the [installation guide](docs/installation.md). If you already use `@1`, change it to `@2` to get the new design.
 
 ## What it does
 
 - **Artwork first.** The page of a film or series is its picture, sharp and edge to edge, with the logo in place of the title and one clear play button. The interface itself is black and white, so all colour comes from your library.
 - **One island.** Views, search, plugins and your picture share one black island: in the middle of the top edge, and on phones at the bottom, within reach of the thumb. It opens from its centre, draws together to symbols while you scroll with a mouse, opens again under the pointer, and the mark of the current view glides along. In a scrolled library it grows and takes the tools in.
-- **It answers.** Messages and the loading sign come out of the island, menus unfold from it, and on phones it grows around the music that plays.
+- **It answers.** Messages and the loading sign come out of the island, the island grows into its menus, and on phones it grows around the music that plays.
 - **Islands instead of bars.** Menus, lists, settings, the music bar and the player controls are solid, rounded shapes, too. On phones, menus rise from the bottom edge.
 - **Moves like an app.** Pages settle in, menus spring open, posters come towards the pointer and rows arrive as you scroll. Only position, size and opacity are animated, and nothing keeps moving on its own.
 - **Looks native.** Text uses the typeface of the device, such as San Francisco, Segoe UI or Roboto.
