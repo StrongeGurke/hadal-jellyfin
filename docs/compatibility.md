@@ -20,7 +20,9 @@ The screen sizes are 1440x900, 2560x1080, 820x1180, 480x800, 390x844, 320x568, 8
 
 In Chromium, 540 checks passed in one run of 2.4.0 on each version. The other 6 all concerned the end of pages and the header on phones; after a fix they passed when the 30 checks of the island on phones were repeated. The rows with Chrome 56 to 94 are from 2.3.1.
 
-Two oddities came up once and could not be repeated. In an earlier WebKit run, one page reported "ResizeObserver loop completed with undelivered notifications" and looked right; it did not come back in 37 more tries with and without the theme. In a run of 2.3.1 on 10.11.11, the first browser session after the server had started never received the custom CSS, so 21 of its checks failed. The same group passed when it was repeated, and so did eight more sessions after a restart. The cause is unknown.
+One oddity came up once and could not be repeated: in an earlier WebKit run, one page reported "ResizeObserver loop completed with undelivered notifications" and looked right. It did not come back in 37 more tries with and without the theme.
+
+Jellyfin 10.11.11 can leave out the custom CSS on the very first visit of a new user, with any theme: when several sessions open at the same moment, the server answers one of them with an error (`UNIQUE constraint failed: DisplayPreferences`), and the web client then skips the custom CSS. Reloading the page helps. Jellyfin 12.4 did not do this.
 
 Two things differ in WebKit, both also without any custom CSS. Jellyfin sends HLS to an iPhone, which only WebKit on Apple systems plays by itself, so the phone tests get the file directly. And WebKit loses the keyboard focus when Jellyfin changes the page, so the keyboard tests open each page anew. Video playback in Safari itself remains **untested**.
 

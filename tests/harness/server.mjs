@@ -88,6 +88,8 @@ async function configure(server, mediaFolder) {
     const login = await until('the login', () => server.api('/Users/AuthenticateByName', 'POST', { Username: USER, Pw: PASSWORD }));
     server.token = login.AccessToken;
     server.userId = login.User.Id;
+    // Jellyfin 10.11 fails when several sessions of a new user ask for these at once, and its client then loads no custom CSS.
+    await server.api(`/DisplayPreferences/usersettings?userId=${server.userId}&client=emby`);
 
     const options = { EnableInternetProviders: false, EnableRealtimeMonitor: false, EnableChapterImageExtraction: false, ExtractChapterImagesDuringLibraryScan: false, EnableTrickplayImageExtraction: false, TypeOptions: [], PathInfos: [] };
     for (const [ name, type, folder ] of [ [ 'Movies', 'movies', 'movies' ], [ 'Shows', 'tvshows', 'shows' ], [ 'Music', 'music', 'music' ] ]) {
