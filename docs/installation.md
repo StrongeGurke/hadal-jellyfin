@@ -18,13 +18,13 @@ Browsers ignore an `@import` that comes after other rules. Your own additions be
 | Address | Behaviour |
 |---|---|
 | `hadal-jellyfin@2` | Follows every 2.x release. The CDN picks up a new one within a day, browsers may keep the old file for up to a week. |
-| `hadal-jellyfin@2.5.0` | Never changes. |
+| `hadal-jellyfin@2.6.0` | Never changes. |
 
 Every device that opens Jellyfin then loads this one file from jsDelivr.
 
 ## Without a CDN
 
-Copy the content of [`dist/hadal.min.css`](https://raw.githubusercontent.com/StrongeGurke/hadal-jellyfin/v2.5.0/dist/hadal.min.css) into the **Custom CSS code** field instead of the line above. Nothing is loaded from outside your server then. This also helps on networks without internet access. To update, replace the text.
+Copy the content of [`dist/hadal.min.css`](https://raw.githubusercontent.com/StrongeGurke/hadal-jellyfin/v2.6.0/dist/hadal.min.css) into the **Custom CSS code** field instead of the line above. Nothing is loaded from outside your server then. This also helps on networks without internet access. To update, replace the text.
 
 ## Without the short flash at the start
 

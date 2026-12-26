@@ -1,4 +1,4 @@
-/*! Hadal 2.5.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
+/*! Hadal 2.6.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
 /*
  * Design tokens. Every value here can be overridden after the @import line in the
  * custom CSS field. Tokens marked "R, G, B" hold bare channels, so that the theme can
@@ -2319,10 +2319,10 @@ progress::-moz-progress-bar {
 
 /* The controls sit in an island above the edge of the picture. */
 .osdControls {
-    background-color: #101010;
-    background-color: var(--hadal-surface);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border: 1px solid var(--hadal-line);
+    background-color: #000000;
+    background-color: var(--hadal-island);
+    border: 1px solid #29292b;
+    border: 1px solid var(--hadal-island-line);
     border-radius: 34px;
     box-sizing: border-box;
     margin: 0 1em;
@@ -2375,12 +2375,12 @@ progress::-moz-progress-bar {
 }
 
 .upNextContainer {
-    background-color: #101010;
-    background-color: var(--hadal-surface);
+    background-color: #000000;
+    background-color: var(--hadal-island);
     border-radius: 28px;
     border-radius: var(--hadal-radius-panel);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11);
-    box-shadow: 0 0 0 1px var(--hadal-line);
+    box-shadow: 0 0 0 1px #29292b;
+    box-shadow: 0 0 0 1px var(--hadal-island-line);
 }
 
 .upNextDialog-button {
@@ -4719,9 +4719,10 @@ html .jn-panel {
         .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
             border-radius: 0 0 28px 28px;
             border-top-width: 0;
-            -webkit-clip-path: inset(0 0 0 0 round 0 0 28px 28px);
-                    clip-path: inset(0 0 0 0 round 0 0 28px 28px);
-            max-height: calc(100% - 90px);
+            -webkit-clip-path: inset(0 -21px 0 -21px round 0 0 28px 28px);
+                    clip-path: inset(0 -21px 0 -21px round 0 0 28px 28px);
+            max-height: none;
+            overflow: visible;
             padding: 0;
             top: 61px !important;
             width: 260px;
@@ -4733,13 +4734,19 @@ html .jn-panel {
                     clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
         }
 
+        .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper > .MuiList-root,
+        .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper > .MuiList-root {
+            max-height: calc(100vh - 110px);
+            overflow: auto;
+        }
+
         .MuiMenu-root[id^="app-"][id$="-menu"],
         .MuiMenu-root#user-view-overflow-menu {
             z-index: 1300 !important;
         }
 
-        .MuiMenu-root[id^="app-"][id$="-menu"]::before,
-        .MuiMenu-root#user-view-overflow-menu::before {
+        .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper::before,
+        .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper::before {
             background-image: radial-gradient(circle at 0 100%, rgba(0, 0, 0, 0) 19px, #29292b 19.5px, #29292b 20px, #000000 20.5px), radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0) 19px, #29292b 19.5px, #29292b 20px, #000000 20.5px);
             background-image: radial-gradient(circle at 0 100%, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px), radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px);
             background-position: 0 0, 100% 0;
@@ -4747,20 +4754,11 @@ html .jn-panel {
             background-size: 20px 20px;
             content: "";
             height: 20px;
-            left: 50%;
-            margin-left: -149px;
+            left: -20px;
             pointer-events: none;
-            position: fixed;
-            top: 61px;
-            transform-origin: 50% 0;
-            width: 298px;
-            z-index: 1;
-        }
-
-        .MuiMenu-root[id^="app-"][id$="-menu"]:has(> .MuiMenu-paper[style*="opacity: 0"])::before,
-        .MuiMenu-root#user-view-overflow-menu:has(> .MuiMenu-paper[style*="opacity: 0"])::before {
-            opacity: 0;
-            transform: scale(0.6, 0);
+            position: absolute;
+            right: -20px;
+            top: 0;
         }
 
         /* The outline of the island stays, except where the menu hangs. */
@@ -4903,12 +4901,6 @@ html .jn-panel {
         transition: opacity 110ms ease-in, transform 200ms ease-in;
     }
 
-    .MuiMenu-root[id^="app-"][id$="-menu"]::before,
-    .MuiMenu-root#user-view-overflow-menu::before {
-        transition: opacity 160ms ease-out, transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        transition: opacity 160ms ease-out, transform 420ms var(--hadal-spring);
-    }
-
     html .jn-panel {
         -webkit-animation: hadal-panel-in 560ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
                 animation: hadal-panel-in 560ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
@@ -4942,6 +4934,404 @@ html .jn-panel {
         bottom: calc(0px + 72px) !important;
         bottom: calc(var(--hadal-bottom) + 72px) !important;
         top: auto !important;
+    }
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    /* A menu opens where it was asked for. The one at the end of the island goes down along its edge,
+       the others stay clear of the round end. Browsers without anchors open them in the middle. */
+    @supports (left: anchor(--island-end left, 0px)) {
+        .MuiAppBar-root > .MuiToolbar-root:first-child > :last-child,
+        .videoOsd-appBar > :last-child {
+            anchor-name: --island-end;
+        }
+
+        [aria-controls="app-sync-play-menu"] {
+            anchor-name: --button-sync;
+        }
+
+        [aria-controls^="app-remote-play"] {
+            anchor-name: --button-cast;
+        }
+
+        [aria-controls="user-view-overflow-menu"] {
+            anchor-name: --button-views;
+        }
+
+        .jn-bell {
+            anchor-name: --button-bell;
+        }
+
+        [dir="ltr"] .MuiMenu-root#app-user-menu > .MuiMenu-paper,
+        [dir="ltr"] .MuiMenu-root#app-sync-play-menu > .MuiMenu-paper,
+        [dir="ltr"] .MuiMenu-root[id^="app-remote-play"] > .MuiMenu-paper,
+        [dir="ltr"] .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
+            left: auto !important;
+            margin: 0;
+            position: fixed;
+        }
+
+        [dir="ltr"] .MuiMenu-root#app-user-menu > .MuiMenu-paper {
+            -webkit-clip-path: inset(-27px 0 0 -21px round 0 0 28px 28px);
+                    clip-path: inset(-27px 0 0 -21px round 0 0 28px 28px);
+            right: anchor(--island-end right, 16px) !important;
+        }
+
+        [dir="ltr"] .MuiMenu-root#app-user-menu > .MuiMenu-paper[style*="opacity: 0"] {
+            -webkit-clip-path: inset(0 0 100% 75% round 0 0 28px 28px);
+                    clip-path: inset(0 0 100% 75% round 0 0 28px 28px);
+        }
+
+        [dir="ltr"] .MuiMenu-root#app-user-menu > .MuiMenu-paper::before {
+            background-image: radial-gradient(circle at 0 100%, rgba(0, 0, 0, 0) 19px, #29292b 19.5px, #29292b 20px, #000000 20.5px);
+            background-image: radial-gradient(circle at 0 100%, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px);
+        }
+
+        /* fills the round end of the island, which becomes the straight side of the menu */
+        [dir="ltr"] .MuiMenu-root#app-user-menu > .MuiMenu-paper::after {
+            background-image: radial-gradient(circle at 0 0, rgba(0, 0, 0, 0) 24px, #000000 24.5px);
+            background-image: radial-gradient(circle at 0 0, rgba(0, 0, 0, 0) 24px, var(--hadal-island) 24.5px);
+            border-right: 1px solid #29292b;
+            border-right: 1px solid var(--hadal-island-line);
+            box-sizing: border-box;
+            content: "";
+            height: 26px;
+            pointer-events: none;
+            position: absolute;
+            right: -1px;
+            top: -25px;
+            width: 26px;
+        }
+
+        [dir="ltr"] .MuiMenu-root#app-sync-play-menu > .MuiMenu-paper {
+            right: max(anchor(--island-end right, 16px) + 47px, anchor(--button-sync center, 50%) - 130px) !important;
+        }
+
+        [dir="ltr"] .MuiMenu-root[id^="app-remote-play"] > .MuiMenu-paper {
+            right: max(anchor(--island-end right, 16px) + 47px, anchor(--button-cast center, 50%) - 130px) !important;
+        }
+
+        [dir="ltr"] .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
+            right: max(anchor(--island-end right, 16px) + 47px, anchor(--button-views center, 50%) - 130px) !important;
+        }
+
+        @supports selector(:has(*)) {
+            [dir="ltr"] #reactRoot:has(.MuiAppBar-root) ~ .jn-panel {
+                left: auto;
+                right: max(anchor(--island-end right, 16px) + 47px, anchor(--button-bell center, 50%) - 190px);
+            }
+        }
+    }
+}
+/*
+ * Watching a film. There are two islands: the title with its tools at the top, and the controls at
+ * the bottom. Both draw together when they leave, and menus grow out of the upper edge of the
+ * controls, so the film stays in view.
+ */
+.videoOsd-appBar {
+    justify-content: center;
+    margin-top: 10px;
+    padding: 0 8px;
+    pointer-events: none;
+}
+
+.videoOsd-appBar > * {
+    align-items: center;
+    background-color: #000000 !important;
+    background-color: var(--hadal-island) !important;
+    border: solid #29292b;
+    border: solid var(--hadal-island-line);
+    border-radius: 0;
+    border-width: 1px 0;
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 auto;
+    height: 52px;
+    margin: 0;
+    padding: 0;
+    pointer-events: auto;
+}
+
+.videoOsd-appBar > .MuiTypography-root {
+    display: block;
+    flex-shrink: 1;
+    font-weight: 700;
+    line-height: 50px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 14px 0 4px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+[dir="ltr"] .videoOsd-appBar > :first-child,
+[dir="rtl"] .videoOsd-appBar > :last-child {
+    border-bottom-left-radius: 26px;
+    border-left-width: 1px;
+    border-top-left-radius: 26px;
+    padding-left: 6px;
+}
+
+[dir="ltr"] .videoOsd-appBar > :last-child,
+[dir="rtl"] .videoOsd-appBar > :first-child {
+    border-bottom-right-radius: 26px;
+    border-right-width: 1px;
+    border-top-right-radius: 26px;
+    padding-right: 6px;
+}
+
+.videoOsd-appBar button {
+    background-color: transparent !important;
+    background-image: radial-gradient(circle closest-side, #2a2a2c 97%, rgba(0, 0, 0, 0) 100%);
+    background-image: radial-gradient(circle closest-side, var(--hadal-high) 97%, rgba(0, 0, 0, 0) 100%);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 0 0;
+    border-radius: 0;
+    height: 52px;
+    margin: 0;
+    padding: 0;
+    width: 42px;
+}
+
+.videoOsd-appBar > button {
+    background-color: #000000 !important;
+    background-color: var(--hadal-island) !important;
+    width: 48px;
+}
+
+.osdControls .sliderBubble,
+.playerStats {
+    background: #000000;
+    background: var(--hadal-island);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .videoOsd-appBar button:hover {
+        background-size: 38px 38px;
+    }
+}
+
+/* On phones the menus of the title open below it, since the controls are at the bottom. */
+@media (max-width: 600px), (max-height: 480px) {
+    .layout-mobile .videoPlayerContainer ~ .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper {
+        bottom: auto;
+        -webkit-clip-path: inset(0 0 0 0 round 28px);
+                clip-path: inset(0 0 0 0 round 28px);
+        max-height: calc(100% - 90px);
+        padding: 0;
+        top: 68px !important;
+    }
+
+    .layout-mobile .videoPlayerContainer ~ .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"] {
+        -webkit-clip-path: inset(0 24% 100% 24% round 26px);
+                clip-path: inset(0 24% 100% 24% round 26px);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .videoOsd-appBar button {
+        transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background-size 320ms var(--hadal-ease);
+    }
+
+    .osdHeader > .headerTop,
+    .osdHeader > .videoOsd-appBar {
+        transition: transform 520ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: transform 520ms var(--hadal-spring);
+    }
+
+    .osdHeader.osdHeader-hidden > .headerTop,
+    .osdHeader.osdHeader-hidden > .videoOsd-appBar {
+        transform: translate3d(0, -34px, 0) scale(0.78);
+        transition: transform 300ms ease-in;
+    }
+
+    .osdControls {
+        transform-origin: 50% 100%;
+        transition: border-radius 260ms cubic-bezier(0.16, 1, 0.3, 1), transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: border-radius 260ms var(--hadal-ease), transform 560ms var(--hadal-spring);
+    }
+
+    .videoOsdBottom-hidden .osdControls {
+        transform: translate3d(0, 34px, 0) scale(0.78);
+        transition: transform 300ms ease-in;
+    }
+
+    .osdControls .buttons,
+    .osdControls > .flex {
+        transition: opacity 260ms ease-out 80ms, transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1) 40ms;
+        transition: opacity 260ms ease-out 80ms, transform 560ms var(--hadal-spring) 40ms;
+    }
+
+    .videoOsdBottom-hidden .osdControls .buttons,
+    .videoOsdBottom-hidden .osdControls > .flex {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+        transition: opacity 160ms ease-in, transform 300ms ease-in;
+    }
+
+    .osdControls .btnPause {
+        transition: background-color 200ms, color 200ms, transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: background-color var(--hadal-speed), color var(--hadal-speed), transform 420ms var(--hadal-spring);
+    }
+
+    .osdControls .btnPause:active {
+        transform: scale(0.86);
+        transition-duration: 90ms;
+    }
+}
+
+@-webkit-keyframes hadal-watch-in {
+    from {
+        -webkit-clip-path: inset(100% 18% 0 18% round 28px 28px 0 0);
+                clip-path: inset(100% 18% 0 18% round 28px 28px 0 0);
+    }
+
+    to {
+        -webkit-clip-path: inset(0 -21px 0 -21px round 28px 28px 0 0);
+                clip-path: inset(0 -21px 0 -21px round 28px 28px 0 0);
+    }
+}
+
+@keyframes hadal-watch-in {
+    from {
+        -webkit-clip-path: inset(100% 18% 0 18% round 28px 28px 0 0);
+                clip-path: inset(100% 18% 0 18% round 28px 28px 0 0);
+    }
+
+    to {
+        -webkit-clip-path: inset(0 -21px 0 -21px round 28px 28px 0 0);
+                clip-path: inset(0 -21px 0 -21px round 28px 28px 0 0);
+    }
+}
+
+@-webkit-keyframes hadal-watch-out {
+    from {
+        -webkit-clip-path: inset(0 -21px 0 -21px round 28px 28px 0 0);
+                clip-path: inset(0 -21px 0 -21px round 28px 28px 0 0);
+    }
+
+    to {
+        -webkit-clip-path: inset(100% 18% 0 18% round 28px 28px 0 0);
+                clip-path: inset(100% 18% 0 18% round 28px 28px 0 0);
+    }
+}
+
+@keyframes hadal-watch-out {
+    from {
+        -webkit-clip-path: inset(0 -21px 0 -21px round 28px 28px 0 0);
+                clip-path: inset(0 -21px 0 -21px round 28px 28px 0 0);
+    }
+
+    to {
+        -webkit-clip-path: inset(100% 18% 0 18% round 28px 28px 0 0);
+                clip-path: inset(100% 18% 0 18% round 28px 28px 0 0);
+    }
+}
+
+/* A menu knows the edge of the controls through an anchor. Without that it opens over its button. */
+@supports (left: anchor(--island-end left, 0px)) {
+    @supports selector(:has(*)) {
+        .osdControls {
+            anchor-name: --controls;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ .dialogContainer:has(> .actionsheet-not-fullscreen),
+        .layout-mobile .videoPlayerContainer ~ .dialogContainer:has(> .actionsheet-not-fullscreen) {
+            contain: none;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ .dialogBackdrop:has(+ .dialogContainer > .actionsheet-not-fullscreen),
+        .layout-mobile .videoPlayerContainer ~ .dialogBackdrop:has(+ .dialogContainer > .actionsheet-not-fullscreen) {
+            opacity: 0.2 !important;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen,
+        .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen {
+            background-color: #000000;
+            background-color: var(--hadal-island);
+            border: 1px solid #29292b;
+            border: 1px solid var(--hadal-island-line);
+            border-bottom-width: 0;
+            border-radius: 28px 28px 0 0 !important;
+            bottom: calc(anchor(--controls top, 140px) - 1px) !important;
+            box-shadow: none !important;
+            contain: none;
+            max-height: 60vh !important;
+            overflow: visible;
+            top: auto !important;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen {
+            margin-left: -34px !important;
+        }
+
+        .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen .actionSheetTitle {
+            padding: 0 24px;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen::after {
+            background-image: radial-gradient(circle at 0 0, rgba(0, 0, 0, 0) 19px, #29292b 19.5px, #29292b 20px, #000000 20.5px), radial-gradient(circle at 100% 0, rgba(0, 0, 0, 0) 19px, #29292b 19.5px, #29292b 20px, #000000 20.5px);
+            background-image: radial-gradient(circle at 0 0, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px), radial-gradient(circle at 100% 0, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px);
+            background-position: 0 0, 100% 0;
+            background-repeat: no-repeat;
+            background-size: 20px 20px;
+            bottom: 0;
+            content: "";
+            height: 20px;
+            left: -20px;
+            pointer-events: none;
+            position: absolute;
+            right: -20px;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ #reactRoot:has(~ .dialogContainer > .actionsheet-not-fullscreen) .osdControls {
+            border-top-right-radius: 16px;
+        }
+
+        /* On a phone the menu is as wide as the controls, and both are one card. */
+        .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen {
+            left: anchor(--controls left, 10px) !important;
+            max-height: calc(100vh - 250px) !important;
+            max-width: none !important;
+            right: anchor(--controls right, 10px) !important;
+            width: auto !important;
+        }
+
+        @media (max-height: 480px) {
+            .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen {
+                max-height: calc(100vh - 145px) !important;
+            }
+        }
+
+        .layout-mobile .videoPlayerContainer ~ #reactRoot:has(~ .dialogContainer > .actionsheet-not-fullscreen) .osdControls {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaleup"],
+            .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaleup"] {
+                -webkit-animation-duration: 520ms !important;
+                        animation-duration: 520ms !important;
+                -webkit-animation-name: hadal-watch-in !important;
+                        animation-name: hadal-watch-in !important;
+                -webkit-animation-timing-function: cubic-bezier(0.16, 1.2, 0.3, 1) !important;
+                        animation-timing-function: cubic-bezier(0.16, 1.2, 0.3, 1) !important;
+                -webkit-animation-timing-function: var(--hadal-spring) !important;
+                        animation-timing-function: var(--hadal-spring) !important;
+            }
+
+            .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaledown"],
+            .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaledown"] {
+                -webkit-animation-duration: 200ms !important;
+                        animation-duration: 200ms !important;
+                -webkit-animation-name: hadal-watch-out !important;
+                        animation-name: hadal-watch-out !important;
+                -webkit-animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1) !important;
+                        animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1) !important;
+            }
+        }
     }
 }
 /* Media Bar Enhanced, a plugin that puts a slideshow on top of the home page. The picture melts

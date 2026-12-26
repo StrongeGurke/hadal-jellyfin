@@ -9,8 +9,8 @@
 
 /* The controls sit in an island above the edge of the picture. */
 .osdControls {
-    background-color: var(--hadal-surface);
-    border: 1px solid var(--hadal-line);
+    background-color: var(--hadal-island);
+    border: 1px solid var(--hadal-island-line);
     border-radius: 34px;
     box-sizing: border-box;
     margin: 0 1em;
@@ -56,9 +56,9 @@
 }
 
 .upNextContainer {
-    background-color: var(--hadal-surface);
+    background-color: var(--hadal-island);
     border-radius: var(--hadal-radius-panel);
-    box-shadow: 0 0 0 1px var(--hadal-line);
+    box-shadow: 0 0 0 1px var(--hadal-island-line);
 }
 
 .upNextDialog-button {

@@ -1,0 +1,261 @@
+/*
+ * Watching a film. There are two islands: the title with its tools at the top, and the controls at
+ * the bottom. Both draw together when they leave, and menus grow out of the upper edge of the
+ * controls, so the film stays in view.
+ */
+.videoOsd-appBar {
+    justify-content: center;
+    margin-top: 10px;
+    padding: 0 8px;
+    pointer-events: none;
+}
+
+.videoOsd-appBar > * {
+    align-items: center;
+    background-color: var(--hadal-island) !important;
+    border: solid var(--hadal-island-line);
+    border-radius: 0;
+    border-width: 1px 0;
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 auto;
+    height: 52px;
+    margin: 0;
+    padding: 0;
+    pointer-events: auto;
+}
+
+.videoOsd-appBar > .MuiTypography-root {
+    display: block;
+    flex-shrink: 1;
+    font-weight: 700;
+    line-height: 50px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 14px 0 4px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+[dir="ltr"] .videoOsd-appBar > :first-child,
+[dir="rtl"] .videoOsd-appBar > :last-child {
+    border-bottom-left-radius: 26px;
+    border-left-width: 1px;
+    border-top-left-radius: 26px;
+    padding-left: 6px;
+}
+
+[dir="ltr"] .videoOsd-appBar > :last-child,
+[dir="rtl"] .videoOsd-appBar > :first-child {
+    border-bottom-right-radius: 26px;
+    border-right-width: 1px;
+    border-top-right-radius: 26px;
+    padding-right: 6px;
+}
+
+.videoOsd-appBar button {
+    background-color: transparent !important;
+    background-image: radial-gradient(circle closest-side, var(--hadal-high) 97%, rgba(0, 0, 0, 0) 100%);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 0 0;
+    border-radius: 0;
+    height: 52px;
+    margin: 0;
+    padding: 0;
+    width: 42px;
+}
+
+.videoOsd-appBar > button {
+    background-color: var(--hadal-island) !important;
+    width: 48px;
+}
+
+.osdControls .sliderBubble,
+.playerStats {
+    background: var(--hadal-island);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .videoOsd-appBar button:hover {
+        background-size: 38px 38px;
+    }
+}
+
+/* On phones the menus of the title open below it, since the controls are at the bottom. */
+@media (max-width: 600px), (max-height: 480px) {
+    .layout-mobile .videoPlayerContainer ~ .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper {
+        bottom: auto;
+        clip-path: inset(0 0 0 0 round 28px);
+        max-height: calc(100% - 90px);
+        padding: 0;
+        top: 68px !important;
+    }
+
+    .layout-mobile .videoPlayerContainer ~ .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"] {
+        clip-path: inset(0 24% 100% 24% round 26px);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .videoOsd-appBar button {
+        transition: background-size 320ms var(--hadal-ease);
+    }
+
+    .osdHeader > .headerTop,
+    .osdHeader > .videoOsd-appBar {
+        transition: transform 520ms var(--hadal-spring);
+    }
+
+    .osdHeader.osdHeader-hidden > .headerTop,
+    .osdHeader.osdHeader-hidden > .videoOsd-appBar {
+        transform: translate3d(0, -34px, 0) scale(0.78);
+        transition: transform 300ms ease-in;
+    }
+
+    .osdControls {
+        transform-origin: 50% 100%;
+        transition: border-radius 260ms var(--hadal-ease), transform 560ms var(--hadal-spring);
+    }
+
+    .videoOsdBottom-hidden .osdControls {
+        transform: translate3d(0, 34px, 0) scale(0.78);
+        transition: transform 300ms ease-in;
+    }
+
+    .osdControls .buttons,
+    .osdControls > .flex {
+        transition: opacity 260ms ease-out 80ms, transform 560ms var(--hadal-spring) 40ms;
+    }
+
+    .videoOsdBottom-hidden .osdControls .buttons,
+    .videoOsdBottom-hidden .osdControls > .flex {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+        transition: opacity 160ms ease-in, transform 300ms ease-in;
+    }
+
+    .osdControls .btnPause {
+        transition: background-color var(--hadal-speed), color var(--hadal-speed), transform 420ms var(--hadal-spring);
+    }
+
+    .osdControls .btnPause:active {
+        transform: scale(0.86);
+        transition-duration: 90ms;
+    }
+}
+
+@keyframes hadal-watch-in {
+    from {
+        clip-path: inset(100% 18% 0 18% round 28px 28px 0 0);
+    }
+
+    to {
+        clip-path: inset(0 -21px 0 -21px round 28px 28px 0 0);
+    }
+}
+
+@keyframes hadal-watch-out {
+    from {
+        clip-path: inset(0 -21px 0 -21px round 28px 28px 0 0);
+    }
+
+    to {
+        clip-path: inset(100% 18% 0 18% round 28px 28px 0 0);
+    }
+}
+
+/* A menu knows the edge of the controls through an anchor. Without that it opens over its button. */
+@supports (left: anchor(--island-end left, 0px)) {
+    @supports selector(:has(*)) {
+        .osdControls {
+            anchor-name: --controls;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ .dialogContainer:has(> .actionsheet-not-fullscreen),
+        .layout-mobile .videoPlayerContainer ~ .dialogContainer:has(> .actionsheet-not-fullscreen) {
+            contain: none;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ .dialogBackdrop:has(+ .dialogContainer > .actionsheet-not-fullscreen),
+        .layout-mobile .videoPlayerContainer ~ .dialogBackdrop:has(+ .dialogContainer > .actionsheet-not-fullscreen) {
+            opacity: 0.2 !important;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen,
+        .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen {
+            background-color: var(--hadal-island);
+            border: 1px solid var(--hadal-island-line);
+            border-bottom-width: 0;
+            border-radius: 28px 28px 0 0 !important;
+            bottom: calc(anchor(--controls top, 140px) - 1px) !important;
+            box-shadow: none !important;
+            contain: none;
+            max-height: 60vh !important;
+            overflow: visible;
+            top: auto !important;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen {
+            margin-left: -34px !important;
+        }
+
+        .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen .actionSheetTitle {
+            padding: 0 24px;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen::after {
+            background-image: radial-gradient(circle at 0 0, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px), radial-gradient(circle at 100% 0, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px);
+            background-position: 0 0, 100% 0;
+            background-repeat: no-repeat;
+            background-size: 20px 20px;
+            bottom: 0;
+            content: "";
+            height: 20px;
+            left: -20px;
+            pointer-events: none;
+            position: absolute;
+            right: -20px;
+        }
+
+        .layout-desktop .videoPlayerContainer ~ #reactRoot:has(~ .dialogContainer > .actionsheet-not-fullscreen) .osdControls {
+            border-top-right-radius: 16px;
+        }
+
+        /* On a phone the menu is as wide as the controls, and both are one card. */
+        .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen {
+            left: anchor(--controls left, 10px) !important;
+            max-height: calc(100vh - 250px) !important;
+            max-width: none !important;
+            right: anchor(--controls right, 10px) !important;
+            width: auto !important;
+        }
+
+        @media (max-height: 480px) {
+            .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen {
+                max-height: calc(100vh - 145px) !important;
+            }
+        }
+
+        .layout-mobile .videoPlayerContainer ~ #reactRoot:has(~ .dialogContainer > .actionsheet-not-fullscreen) .osdControls {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaleup"],
+            .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaleup"] {
+                animation-duration: 520ms !important;
+                animation-name: hadal-watch-in !important;
+                animation-timing-function: var(--hadal-spring) !important;
+            }
+
+            .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaledown"],
+            .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaledown"] {
+                animation-duration: 200ms !important;
+                animation-name: hadal-watch-out !important;
+                animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1) !important;
+            }
+        }
+    }
+}

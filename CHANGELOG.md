@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.6.0] - 2026-12-26
+
+### Changed
+
+- With a mouse, the menus of the header open where they were asked for. The user menu goes down along the end of the island below the picture, and SyncPlay, the remote players and the list of JellyNotify hang below their buttons. Before, all of them opened in the middle.
+- The video player is made of black islands: one with the title and its tools, one with the controls. Both draw together when they leave and spring back when they return.
+- The menus of the player, such as settings, audio and subtitles, grow out of the upper edge of the controls. On phones they are as wide as the controls, and both form one card.
+- While a menu of the player is open, the film is dimmed less.
+- The stylesheet grew from 130 to 141 KB.
+
+### Added
+
+- Tests that the user menu opens at the end of the island, and that the menus of the player touch the controls, stay inside the window and close.
+
 ## [2.5.0] - 2026-12-26
 
 ### Changed
@@ -160,6 +174,7 @@ First release of Hadal, the successor of [Abyss](https://github.com/AumGupta/aby
 
 - The Spotlight banner and the installers, because they replace files of the web client.
 
+[2.6.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.6.0
 [2.5.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.5.0
 [2.4.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.4.0
 [2.3.1]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.3.1

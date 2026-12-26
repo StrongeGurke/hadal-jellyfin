@@ -25,7 +25,7 @@ Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by
 
 3. Save, then reload the page. Jellyfin 12 remembers the old CSS for up to a minute.
 
-`@2` follows every 2.x release. Use `@2.5.0` to stay on one version. If you do not want your devices to contact a CDN, or are coming from Abyss, see the [installation guide](docs/installation.md). If you already use `@1`, change it to `@2` to get the new design.
+`@2` follows every 2.x release. Use `@2.6.0` to stay on one version. If you do not want your devices to contact a CDN, or are coming from Abyss, see the [installation guide](docs/installation.md). If you already use `@1`, change it to `@2` to get the new design.
 
 ## What it does
 

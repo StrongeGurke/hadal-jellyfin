@@ -151,8 +151,9 @@ html .jn-panel {
         .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
             border-radius: 0 0 28px 28px;
             border-top-width: 0;
-            clip-path: inset(0 0 0 0 round 0 0 28px 28px);
-            max-height: calc(100% - 90px);
+            clip-path: inset(0 -21px 0 -21px round 0 0 28px 28px);
+            max-height: none;
+            overflow: visible;
             padding: 0;
             top: 61px !important;
             width: 260px;
@@ -163,33 +164,30 @@ html .jn-panel {
             clip-path: inset(0 20% 100% 20% round 0 0 28px 28px);
         }
 
+        .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper > .MuiList-root,
+        .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper > .MuiList-root {
+            max-height: calc(100vh - 110px);
+            overflow: auto;
+        }
+
         .MuiMenu-root[id^="app-"][id$="-menu"],
         .MuiMenu-root#user-view-overflow-menu {
             z-index: 1300 !important;
         }
 
-        .MuiMenu-root[id^="app-"][id$="-menu"]::before,
-        .MuiMenu-root#user-view-overflow-menu::before {
+        .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper::before,
+        .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper::before {
             background-image: radial-gradient(circle at 0 100%, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px), radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px);
             background-position: 0 0, 100% 0;
             background-repeat: no-repeat;
             background-size: 20px 20px;
             content: "";
             height: 20px;
-            left: 50%;
-            margin-left: -149px;
+            left: -20px;
             pointer-events: none;
-            position: fixed;
-            top: 61px;
-            transform-origin: 50% 0;
-            width: 298px;
-            z-index: 1;
-        }
-
-        .MuiMenu-root[id^="app-"][id$="-menu"]:has(> .MuiMenu-paper[style*="opacity: 0"])::before,
-        .MuiMenu-root#user-view-overflow-menu:has(> .MuiMenu-paper[style*="opacity: 0"])::before {
-            opacity: 0;
-            transform: scale(0.6, 0);
+            position: absolute;
+            right: -20px;
+            top: 0;
         }
 
         /* The outline of the island stays, except where the menu hangs. */
@@ -299,11 +297,6 @@ html .jn-panel {
         transition: opacity 110ms ease-in, transform 200ms ease-in;
     }
 
-    .MuiMenu-root[id^="app-"][id$="-menu"]::before,
-    .MuiMenu-root#user-view-overflow-menu::before {
-        transition: opacity 160ms ease-out, transform 420ms var(--hadal-spring);
-    }
-
     html .jn-panel {
         animation: hadal-panel-in 560ms var(--hadal-spring) both;
     }
@@ -330,5 +323,86 @@ html .jn-panel {
     html.layout-mobile .je-launcher-panel {
         bottom: calc(var(--hadal-bottom) + 72px) !important;
         top: auto !important;
+    }
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    /* A menu opens where it was asked for. The one at the end of the island goes down along its edge,
+       the others stay clear of the round end. Browsers without anchors open them in the middle. */
+    @supports (left: anchor(--island-end left, 0px)) {
+        .MuiAppBar-root > .MuiToolbar-root:first-child > :last-child,
+        .videoOsd-appBar > :last-child {
+            anchor-name: --island-end;
+        }
+
+        [aria-controls="app-sync-play-menu"] {
+            anchor-name: --button-sync;
+        }
+
+        [aria-controls^="app-remote-play"] {
+            anchor-name: --button-cast;
+        }
+
+        [aria-controls="user-view-overflow-menu"] {
+            anchor-name: --button-views;
+        }
+
+        .jn-bell {
+            anchor-name: --button-bell;
+        }
+
+        [dir="ltr"] .MuiMenu-root#app-user-menu > .MuiMenu-paper,
+        [dir="ltr"] .MuiMenu-root#app-sync-play-menu > .MuiMenu-paper,
+        [dir="ltr"] .MuiMenu-root[id^="app-remote-play"] > .MuiMenu-paper,
+        [dir="ltr"] .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
+            left: auto !important;
+            margin: 0;
+            position: fixed;
+        }
+
+        [dir="ltr"] .MuiMenu-root#app-user-menu > .MuiMenu-paper {
+            clip-path: inset(-27px 0 0 -21px round 0 0 28px 28px);
+            right: anchor(--island-end right, 16px) !important;
+        }
+
+        [dir="ltr"] .MuiMenu-root#app-user-menu > .MuiMenu-paper[style*="opacity: 0"] {
+            clip-path: inset(0 0 100% 75% round 0 0 28px 28px);
+        }
+
+        [dir="ltr"] .MuiMenu-root#app-user-menu > .MuiMenu-paper::before {
+            background-image: radial-gradient(circle at 0 100%, rgba(0, 0, 0, 0) 19px, var(--hadal-island-line) 19.5px, var(--hadal-island-line) 20px, var(--hadal-island) 20.5px);
+        }
+
+        /* fills the round end of the island, which becomes the straight side of the menu */
+        [dir="ltr"] .MuiMenu-root#app-user-menu > .MuiMenu-paper::after {
+            background-image: radial-gradient(circle at 0 0, rgba(0, 0, 0, 0) 24px, var(--hadal-island) 24.5px);
+            border-right: 1px solid var(--hadal-island-line);
+            box-sizing: border-box;
+            content: "";
+            height: 26px;
+            pointer-events: none;
+            position: absolute;
+            right: -1px;
+            top: -25px;
+            width: 26px;
+        }
+
+        [dir="ltr"] .MuiMenu-root#app-sync-play-menu > .MuiMenu-paper {
+            right: max(anchor(--island-end right, 16px) + 47px, anchor(--button-sync center, 50%) - 130px) !important;
+        }
+
+        [dir="ltr"] .MuiMenu-root[id^="app-remote-play"] > .MuiMenu-paper {
+            right: max(anchor(--island-end right, 16px) + 47px, anchor(--button-cast center, 50%) - 130px) !important;
+        }
+
+        [dir="ltr"] .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
+            right: max(anchor(--island-end right, 16px) + 47px, anchor(--button-views center, 50%) - 130px) !important;
+        }
+
+        @supports selector(:has(*)) {
+            [dir="ltr"] #reactRoot:has(.MuiAppBar-root) ~ .jn-panel {
+                left: auto;
+                right: max(anchor(--island-end right, 16px) + 47px, anchor(--button-bell center, 50%) - 190px);
+            }
+        }
     }
 }

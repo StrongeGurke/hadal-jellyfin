@@ -26,6 +26,8 @@ Jellyfin 10.11.11 can leave out the custom CSS on the very first visit of a new 
 
 The table is from 2.4.0. For 2.5.0, the checks of the island, its menus, music and messages were repeated in Chromium on both versions (112 of 112) and in Firefox on 12.4, and the desktop, phone and television runs of the automatic tests. WebKit was not repeated.
 
+For 2.6.0, the checks of the island, the player, its menus and music ran in Chromium on both versions (70 each) and those of the player and the header menus in Firefox on 12.4 (21), and the automatic tests again. WebKit was not repeated, and no physical phone, tablet or television was used. Menus find their button through CSS anchor positioning. In browsers without it, header menus open in the middle of the island and those of the player at their button.
+
 Two things differ in WebKit, both also without any custom CSS. Jellyfin sends HLS to an iPhone, which only WebKit on Apple systems plays by itself, so the phone tests get the file directly. And WebKit loses the keyboard focus when Jellyfin changes the page, so the keyboard tests open each page anew. Video playback in Safari itself remains **untested**.
 
 Arabic (right to left) was checked by eye in Chromium, on desktop and phone. For 1.0.0, German and the base themes Light, Purple Haze and Blue Radiance were checked as well.

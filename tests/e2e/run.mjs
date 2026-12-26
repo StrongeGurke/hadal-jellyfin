@@ -49,6 +49,8 @@ const OVERLAYS = [ 'drawer', 'userMenu', 'actionSheet', 'dialog', 'filter', 'now
 const skipped = (ui, profile, action) => (action === 'nowPlaying' && profile.startsWith('tv')) || action === 'drawer' && (profile.startsWith('tv') || (ui === 'modern' && !/phone|small|narrow|tablet|landscape/.test(profile)));
 
 // The sizes that get the island at the bottom.
+/** Older browsers open menus in the middle or at the button instead. */
+const ANCHORS = "CSS.supports('left', 'anchor(--a left, 0px)')";
 const PHONES = /^(phone|small|landscape)$/;
 
 /** Collects everything a page must not do. */
@@ -409,12 +411,48 @@ async function future(browser, server, all, profile) {
             }), id);
             if (menu.top > island.bottom || menu.bottom < island.top) problems.push(`${id} does not touch the island`);
             if (items) problems.push(`${items} entries of ${id} are covered`);
+            // With a mouse, it opens below its button at the end of the island.
+            if (profile === 'desktop' && id === 'app-user-menu' && await page.evaluate(ANCHORS) && Math.abs(menu.right - island.right) > 1) problems.push(`${id} ends at ${menu.right}, the island at ${island.right}`);
             // Once beside the menu and once on the island
             if (id === 'app-user-menu') await page.mouse.click(40, profile === 'landscape' ? 30 : 400);
             else await page.mouse.click(island.left + island.width / 2, island.top + island.height / 2);
             await page.waitForTimeout(500);
             if (await page.locator('.MuiMenu-paper:visible').count()) problems.push(`${id} stays open`);
         }
+        return problems;
+    }, page);
+    await context.close();
+}
+
+/** The title and the controls of a film are islands, and a menu grows out of the controls. */
+async function watching(browser, server, all, ui, profile) {
+    const context = await openContext(browser, server, profile, { ui, engine });
+    const page = await context.newPage();
+    await check(`${server.version} ${ui} ${profile} the player and its menus are islands`, async () => {
+        const problems = [];
+        await ACTIONS.playerMenu(page, all);
+        await page.waitForTimeout(500);
+        const found = await page.evaluate(() => {
+            const box = selector => document.querySelector(selector).getBoundingClientRect().toJSON();
+            const colour = selector => getComputedStyle(document.querySelector(selector)).backgroundColor;
+            const bar = document.querySelector('.osdHeader .videoOsd-appBar');
+            return {
+                menu: box('.actionSheet'), controls: box('.osdControls'), width: window.innerWidth,
+                colours: [ colour('.actionSheet'), colour('.osdControls'), ...(bar ? [ ...bar.children ].map(part => getComputedStyle(part).backgroundColor) : []) ],
+                covered: [ ...document.querySelectorAll('.actionSheetMenuItem') ].filter(item => {
+                    item.scrollIntoView({ block: 'nearest' });
+                    const { left, top, height } = item.getBoundingClientRect();
+                    return !item.contains(document.elementFromPoint(left + 30, top + height / 2));
+                }).length
+            };
+        });
+        const { menu, controls } = found;
+        if (found.colours.some(colour => colour !== 'rgb(0, 0, 0)')) problems.push(`colours: ${found.colours.join(' ')}`);
+        if (menu.left < 0 || menu.right > found.width || menu.top < 0) problems.push('the menu leaves the window');
+        if (found.covered) problems.push(`${found.covered} entries are covered`);
+        if (await page.evaluate(ANCHORS) && Math.abs(menu.bottom - controls.top) > 2) problems.push(`the menu ends at ${menu.bottom}, the controls start at ${controls.top}`);
+        await page.mouse.click(5, 200);
+        await page.waitForSelector('.actionSheet', { state: 'detached', timeout: 3000 }).catch(() => problems.push('the menu stays open'));
         return problems;
     }, page);
     await context.close();
@@ -511,6 +549,8 @@ for (const version of option('versions', '12,10.11').split(',')) {
                 jobs.push(() => island(browser, server, all, ui, profile));
                 jobs.push(() => island(browser, server, all, ui, profile, false));
                 if (ui === 'modern' && /^(desktop|tablet|phone|landscape)$/.test(profile)) jobs.push(() => future(browser, server, all, profile));
+                // The WebKit for Linux cannot play the films of the test library.
+                if (engine !== 'webkit' && /^(desktop|tablet|phone|landscape)$/.test(profile)) jobs.push(() => watching(browser, server, all, ui, profile));
                 if (PHONES.test(profile)) jobs.push(() => thumb(browser, server, all, ui, profile));
                 if (/^(desktop|phone|tv)$/.test(profile)) jobs.push(() => answers(browser, server, all, ui, profile));
                 if (/^(desktop|phone|tv)$/.test(profile)) jobs.push(() => backdrops(browser, server, all, ui, profile));
