@@ -17,7 +17,7 @@ Browsers ignore an `@import` that comes after other rules. Your own additions be
 
 | Address | Behaviour |
 |---|---|
-| `hadal-jellyfin@1` | Follows every 1.x release. The CDN can take a day or more to pass on a new one. |
+| `hadal-jellyfin@1` | Follows every 1.x release. The CDN picks up a new one within a day, browsers may keep the old file for up to a week. |
 | `hadal-jellyfin@1.0.0` | Never changes. |
 
 Every device that opens Jellyfin then loads this one file from jsDelivr.
