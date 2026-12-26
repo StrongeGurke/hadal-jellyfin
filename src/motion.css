@@ -29,6 +29,11 @@
     }
 }
 
+.layout-desktop .libraryPage:not(.hide),
+.layout-mobile .libraryPage:not(.hide) {
+    animation: hadal-fade 280ms ease-out backwards;
+}
+
 .layout-desktop .detailRibbon,
 .layout-desktop .detailLogo,
 .layout-mobile .detailRibbon,

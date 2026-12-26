@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-26
+
+### Added
+
+- The look for the slideshow of the plugin Media Bar Enhanced: black buttons with one white play button, the typeface of the rest, a narrow text column, and slides that fade over each other without a dark moment in between. Its picture dissolves into the backdrop while the page is scrolled.
+- The buttons and the button list of Jellyfin Enhanced fit into the header.
+- `--hadal-glide` for the curve of posters under the pointer.
+
+### Changed
+
+- The backdrop behind the home page and libraries is blurred. Pages of films keep it sharp, and televisions and browsers without `:has()` keep the plain gradient.
+- Posters glide instead of springing, and a rim of light replaces the glint that ran across them.
+- Pages fade in.
+
+### Fixed
+
+- Header buttons of other plugins keep their size and distance next to Jellyfin Enhanced, and no longer overlap on phones.
+
 ## [2.0.0] - 2026-12-26
 
 A new design. Everything set through the variables keeps working, but the defaults look different, which is why this is a new major version. To update, change `@1` to `@2` in your `@import` line. `@1` stays as it was.
@@ -55,5 +73,6 @@ First release of Hadal, the successor of [Abyss](https://github.com/AumGupta/aby
 
 - The Spotlight banner and the installers, because they replace files of the web client.
 
+[2.1.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.1.0
 [2.0.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.0.0
 [1.0.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v1.0.0

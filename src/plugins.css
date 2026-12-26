@@ -1,8 +1,9 @@
 /* Plugins that add something to the web client. Whatever they put into the header becomes part
    of the islands there; the two below bring their own windows and get the same shapes. */
 
-/* Any button a plugin puts into the bar of the modern interface */
-.MuiAppBar-root .MuiToolbar-root:first-child > .headerButton,
+/* Any button a plugin puts into the bar of the modern interface. Jellyfin Enhanced gives all of
+   them its own size with !important, so the size has to insist here as well. */
+.MuiAppBar-root .MuiToolbar-root:first-child .headerButton,
 .MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light {
     align-items: center;
     background-color: var(--hadal-surface);
@@ -12,15 +13,25 @@
     display: inline-flex;
     flex-shrink: 0;
     font-size: inherit;
-    height: 44px;
+    height: 44px !important;
     justify-content: center;
-    margin: 0 3px;
+    margin: 0 3px !important;
+    padding: 0 !important;
+    transition: transform 420ms var(--hadal-ease), background-color var(--hadal-speed);
+    width: 44px !important;
+}
+
+/* Jellyfin Enhanced collects its buttons in a bar inside the bar. */
+.MuiAppBar-root .je-header-actions-host {
+    background: none;
+    border: 0;
+    flex: 0 0 auto;
+    margin: 0;
     padding: 0;
-    width: 44px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .MuiAppBar-root .MuiToolbar-root:first-child > .headerButton:hover,
+    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton:hover,
     .MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light:hover {
         background-color: var(--hadal-high);
     }
@@ -212,13 +223,34 @@ html .jw .jw-btn {
     }
 }
 
-/* With two or more extra buttons the bar gets too wide for the smallest phones. */
+/* With two or more extra buttons the bar gets too wide for phones. */
+@media (max-width: 430px) {
+    .MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root,
+    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton,
+    .MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light {
+        height: 40px !important;
+        margin: 0 2px !important;
+        width: 40px !important;
+    }
+}
+
 @media (max-width: 360px) {
     .MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root,
-    .MuiAppBar-root .MuiToolbar-root:first-child > .headerButton,
+    .MuiAppBar-root .MuiToolbar-root:first-child .headerButton,
     .MuiAppBar-root .MuiToolbar-root:first-child > .paper-icon-button-light {
-        height: 36px;
-        margin: 0 1px;
-        width: 36px;
+        height: 36px !important;
+        margin: 0 1px !important;
+        width: 36px !important;
     }
+}
+
+/* Jellyfin Enhanced: the list of its buttons that do not fit into the bar */
+.je-launcher-panel {
+    border-color: var(--hadal-line);
+    border-radius: var(--hadal-radius-panel);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
+}
+
+.je-launcher-panel .je-launcher-action.emby-button {
+    border-radius: var(--hadal-radius-control);
 }

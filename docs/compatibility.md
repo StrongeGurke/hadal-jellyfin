@@ -8,16 +8,16 @@ All tests ran against real Jellyfin servers in containers, with a library of gen
 
 | Engine | Jellyfin | Scope | Result |
 |---|---|---|---|
-| Chromium 159 | 12.4 | 9 screen sizes, classic and modern interface, 21 pages, 9 menus and players, keyboard, hover, header buttons of plugins, reduced motion, real installation | 492 of 492 checks |
-| Chromium 159 | 10.11.11 | the same | 492 of 492 checks |
-| Firefox 159 | 12.4 | desktop, tablet, phone and television | 223 of 223 checks |
-| WebKit 27.2 (Linux build) | 12.4 | desktop, tablet, phone and television | 218 of 223 checks, see below |
+| Chromium 159 | 12.4 | 9 screen sizes, classic and modern interface, 21 pages, 9 menus and players, keyboard, hover, header buttons of plugins, backdrop, reduced motion, real installation | 497 of 497 checks |
+| Chromium 159 | 10.11.11 | the same | 497 of 497 checks |
+| Firefox 159 | 12.4 | desktop, tablet, phone and television | 228 of 228 checks |
+| WebKit 27.2 (Linux build) | 12.4 | desktop, tablet, phone and television | 219 of 228 checks, see below |
 | Chrome 64 | 12.4 | television, 6 pages | no problems |
 | Chrome 56 | 12.4 and 10.11.11 | television, 6 pages | no problems |
 
 The screen sizes are 1440x900, 2560x1080, 820x1180, 480x800, 390x844, 320x568, 844x390, 1920x1080 and 1280x720. Each check looks for sideways scrolling, unreadable contrast, covered titles, missing focus, script errors, requests for outside stylesheets, fonts or images, blur and endless animations.
 
-The five deviations in WebKit are not caused by the theme as far as could be determined. Video did not start on the phone layout, and the keyboard only reached one element on a settings page. Both kinds of failure also occurred without any custom CSS. Video playback in Safari therefore remains **untested**.
+The nine deviations in WebKit are not caused by the theme as far as could be determined. Video did not start on the phone layouts, and the keyboard only reached one element on a settings page. Both kinds of failure also occurred without any custom CSS. Video playback in Safari therefore remains **untested**.
 
 Arabic (right to left) was checked by eye in Chromium, on desktop and phone. For 1.0.0, German and the base themes Light, Purple Haze and Blue Radiance were checked as well.
 
@@ -43,14 +43,15 @@ These clients show the web interface of the server or of a bundled web client, s
 - Titles are replaced by logos only in browsers with `:has()`, such as Chrome 105, Safari 15.4 and Firefox 121 or newer. Older ones show both.
 - Typefaces were only seen as they appear on Linux. San Francisco, Segoe UI and Roboto were not checked.
 - Subtitles overlap the player controls while these are visible, as they do without a theme.
-- Of the plugins, only JellyNotify 1.2.0 and JellyfinWrapped 1.0.2 were tested, on Jellyfin 12.4 and 10.11.11. Others are covered as far as they use the elements of Jellyfin, such as its header buttons and dialogs. If a colourful look was picked in one of the two, its colours stay and only the shapes change. The story of JellyfinWrapped keeps its own look.
+- Of the plugins, only JellyNotify 1.2.0 and JellyfinWrapped 1.0.2 were tested on Jellyfin 12.4 and 10.11.11, and Media Bar Enhanced 3.14.0 and the header buttons of Jellyfin Enhanced 12.19.0 on 12.4, in Chromium and Firefox. Trailers inside the slideshow were not played, and of its transitions only the fade was looked at. Others are covered as far as they use the elements of Jellyfin, such as its header buttons and dialogs. If a colourful look was picked in one of the two, its colours stay and only the shapes change. The story of JellyfinWrapped keeps its own look.
 - Settings pages of plugins are part of the dashboard and therefore not reachable.
-- Rows of the home page only follow the scrolling in browsers with view timelines. Others show the same entrance once, when the page opens.
+- Rows of the home page only follow the scrolling in browsers with view timelines. Others show the same entrance once, when the page opens. The picture of the slideshow dissolves under the same condition.
+- The backdrop is only blurred in browsers with `:has()`, and never on televisions. Opening a library on a desktop takes about a fifth more CPU time because of it; scrolling does not.
 - Jellyfin before 10.11 is not supported.
 
 ## Speed
 
-`tests/tools/perf.mjs` adds up the CPU time of all browser processes while it opens pages and scrolls for three seconds. Chromium drew in software, slowed down four times, with backdrops on. The table shows the median of three rounds.
+`tests/tools/perf.mjs` adds up the CPU time of all browser processes while it opens pages and scrolls for three seconds. Chromium drew in software, slowed down four times, with backdrops on. The table shows the median of three rounds. The desktop numbers of Jellyfin and Hadal are from version 2.1.0, the others from 2.0.0.
 
 | | Without a theme | Abyss 1.2.3 | Hadal |
 |---|---|---|---|
@@ -61,12 +62,12 @@ These clients show the web interface of the server or of a bundled web client, s
 | Scroll a library, per frame | 20.9 ms | 21.9 ms | 21.0 ms |
 | Scroll a series, per frame | 19.8 ms | 23.2 ms | 21.3 ms |
 | **Desktop, 1440x900** |  |  |  |
-| Open a library | 1800 ms | 1970 ms | 1890 ms |
-| Open a series | 2010 ms | 2270 ms | 1990 ms |
-| Scroll home, per frame | 22.3 ms | 26.1 ms | 24.5 ms |
-| Scroll a library, per frame | 18.1 ms | 19.1 ms | 18.8 ms |
-| Scroll a series, per frame | 19.1 ms | 21.5 ms | 19.2 ms |
+| Open a library | 1670 ms | 1970 ms | 2060 ms |
+| Open a series | 2040 ms | 2270 ms | 1980 ms |
+| Scroll home, per frame | 21.6 ms | 26.1 ms | 21.4 ms |
+| Scroll a library, per frame | 17.7 ms | 19.1 ms | 18.3 ms |
+| Scroll a series, per frame | 18.6 ms | 21.5 ms | 18.9 ms |
 
-Hadal shortens the fade of the backdrop, which pays for the animations it adds on desktops. The numbers vary by about 10 percent between runs, opening a library on television by up to 30, so small differences mean little. The home page on desktops was a little slower in every run, because its rows follow the scrolling. A device with a graphics chip will show other numbers.
+Hadal shortens the fade of the backdrop, which pays for the animations it adds on desktops. The numbers vary by about 10 percent between runs, opening a library on television by up to 30, so small differences mean little. A device with a graphics chip will show other numbers.
 
 There is no separate low-power version. Removing all corners, shadows and transitions on top did not make scrolling measurably cheaper, and the one costly effect that was found, the fade of the backdrop, is already off on televisions.

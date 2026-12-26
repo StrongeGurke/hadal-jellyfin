@@ -37,6 +37,7 @@
     /* Motion: small feedback, things that arrive, and islands that spring into place. */
     --hadal-speed: 200ms;
     --hadal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --hadal-glide: cubic-bezier(0.22, 0.8, 0.24, 1);
     --hadal-spring: cubic-bezier(0.16, 1.2, 0.3, 1);
 }
 

@@ -20,7 +20,7 @@ test('the minified file holds every declaration of the readable one, in the same
 });
 
 test('the stylesheet is small', () => {
-    assert.ok(min.length < 76 * 1024, `${min.length} bytes`);
+    assert.ok(min.length < 82 * 1024, `${min.length} bytes`);
 });
 
 test('nothing is loaded from anywhere', () => {
@@ -29,8 +29,13 @@ test('nothing is loaded from anywhere', () => {
 
 test('no expensive effects', () => {
     root.walkDecls(decl => {
-        assert.doesNotMatch(decl.prop, /backdrop-filter|mix-blend-mode|mask|will-change/, decl.toString());
-        if (decl.prop === 'filter' || decl.prop === '-webkit-filter') assert.equal(decl.value, 'none', decl.parent.selector);
+        const { selector } = decl.parent;
+        assert.doesNotMatch(decl.prop, /mix-blend-mode/, decl.toString());
+        // These may only be switched off, apart from two pictures that stand still: the blurred
+        // backdrop, and the slideshow of a plugin, where one mask takes the place of three.
+        if (/^(-webkit-)?(backdrop-)?filter$/.test(decl.prop) && !/\) \.backdropContainer$/.test(selector)) assert.equal(decl.value, 'none', selector);
+        if (/^(-webkit-)?mask/.test(decl.prop)) assert.equal(selector, '#slides-container .backdrop-container');
+        if (decl.prop === 'will-change') assert.equal(decl.value, 'auto', selector);
         if (decl.prop === 'transition') assert.doesNotMatch(decl.value, /\ball\b|width|height|box-shadow/, decl.toString());
         if (decl.prop === 'box-shadow' && decl.value !== 'none') {
             const blur = decl.value.replace(/(rgba?|var)\([^()]*(\([^()]*\))?[^()]*\)/g, '').match(/-?[\d.]+(px|em)?/g) || [];

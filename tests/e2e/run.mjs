@@ -170,6 +170,10 @@ async function pluginButton(browser, server, all, ui, profile) {
         await visit(page, all.home);
         const found = await page.evaluate(modern => {
             const host = document.querySelector(modern ? 'header.MuiAppBar-root .MuiToolbar-root' : '.skinHeader .headerRight');
+            // Jellyfin Enhanced forces a size of its own on the buttons of every plugin.
+            const style = document.createElement('style');
+            style.textContent = '.MuiToolbar-root .headerButton.paper-icon-button-light { height: 48px !important; margin: 0 !important; padding: 0 !important; width: 48px !important; }';
+            document.head.append(style);
             const button = document.createElement('button');
             button.className = 'headerButton headerButtonRight paper-icon-button-light';
             button.innerHTML = '<span class="material-icons star" aria-hidden="true"></span>';
@@ -186,6 +190,37 @@ async function pluginButton(browser, server, all, ui, profile) {
         if (Math.abs(found.own.middle - found.other.middle) > 1.5) problems.push('not on one line with the other buttons');
         if (found.own.colour !== found.other.colour) problems.push(`colour ${found.own.colour} beside ${found.other.colour}`);
         if (found.outside) problems.push(`${found.outside} buttons outside the window`);
+        return problems;
+    }, page);
+    await context.close();
+}
+
+/** The backdrop is blurred behind rows and posters only, and the slideshow of Media Bar Enhanced fits in. */
+async function backdrops(browser, server, all, ui, profile) {
+    const context = await openContext(browser, server, profile, { ui, engine, backdrops: true });
+    const page = await context.newPage();
+    await check(`${server.version} ${ui} ${profile} backdrop and slideshow`, async () => {
+        const problems = [];
+        const blurred = () => page.evaluate(() => /blur/.test(getComputedStyle(document.querySelector('.backdropContainer')).filter));
+        await visit(page, all.home);
+        if (await blurred() === profile.startsWith('tv')) problems.push('wrong backdrop on the home page');
+        const slide = await page.evaluate(() => {
+            const slides = document.createElement('div');
+            slides.id = 'slides-container';
+            slides.className = 'transition-effect-fade';
+            slides.innerHTML = '<div class="slide active"><div class="backdrop-container"><div class="backdrop-overlay"></div></div><div class="gradient-overlay"></div><div class="button-container"><button class="detailButton detail-button"></button><button class="detailButton trailer-button">Trailer</button><button class="favorite-button"></button></div></div><div class="slide"></div>';
+            document.body.append(slides);
+            const style = selector => getComputedStyle(slides.querySelector(selector));
+            return {
+                buttons: [ ...slides.querySelectorAll('button') ].map(button => getComputedStyle(button).backgroundColor),
+                layers: [ '.backdrop-overlay', '.gradient-overlay' ].filter(selector => style(selector).display !== 'none').length,
+                old: style('.slide:not(.active)').visibility
+            };
+        });
+        if (slide.buttons.some(colour => colour !== 'rgb(16, 16, 16)')) problems.push(`slideshow buttons: ${slide.buttons.join(' ')}`);
+        if (slide.layers || slide.old !== 'hidden') problems.push('the slideshow keeps layers that nobody sees');
+        await visit(page, all.movie);
+        if (await blurred()) problems.push('blurred picture on the page of a film');
         return problems;
     }, page);
     await context.close();
@@ -248,6 +283,7 @@ for (const version of option('versions', '12,10.11').split(',')) {
                 jobs.push(() => layout(browser, server, all, ui, profile));
                 if (profile === 'desktop') jobs.push(() => hover(browser, server, all, ui));
                 if (/^(desktop|small|tablet)$/.test(profile)) jobs.push(() => pluginButton(browser, server, all, ui, profile));
+                if (/^(desktop|phone|tv)$/.test(profile)) jobs.push(() => backdrops(browser, server, all, ui, profile));
                 if (/^(desktop|tv)$/.test(profile)) jobs.push(() => keyboard(browser, server, all, ui, profile));
             }
         }

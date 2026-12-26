@@ -25,7 +25,7 @@ Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by
 
 3. Save, then reload the page. Jellyfin 12 remembers the old CSS for up to a minute.
 
-`@2` follows every 2.x release. Use `@2.0.0` to stay on one version. If you do not want your devices to contact a CDN, or are coming from Abyss, see the [installation guide](docs/installation.md). If you already use `@1`, change it to `@2` to get the new design.
+`@2` follows every 2.x release. Use `@2.1.0` to stay on one version. If you do not want your devices to contact a CDN, or are coming from Abyss, see the [installation guide](docs/installation.md). If you already use `@1`, change it to `@2` to get the new design.
 
 ## What it does
 
@@ -35,8 +35,8 @@ Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by
 - **Looks native.** Text uses the typeface of the device, such as San Francisco, Segoe UI or Roboto.
 - **Covers both interfaces.** The classic and the modern interface of Jellyfin 12, and the classic and the experimental one of 10.11, look the same.
 - **Made for touch, mouse and remote.** Phones, tablets, ultrawide monitors and the ten-foot television layout each have their own rules. Keyboard and remote focus is always visible.
-- **Includes plugins.** Buttons that plugins add to the header match the rest. [JellyNotify](https://github.com/StrongeGurke/JellyNotify) and [JellyfinWrapped](https://github.com/StrongeGurke/JellyfinWrapped) get the same islands for their windows.
-- **Light.** 72 KB, or 12 KB compressed. No blur, no endless animations, no web fonts, no further downloads.
+- **Includes plugins.** Buttons that plugins add to the header match the rest. [JellyNotify](https://github.com/StrongeGurke/JellyNotify) and [JellyfinWrapped](https://github.com/StrongeGurke/JellyfinWrapped) get the same islands for their windows, and the slideshow of Media Bar Enhanced melts into the page.
+- **Light.** 81 KB, or 13 KB compressed. The blurred backdrop stands still, so scrolling does not pay for it. No endless animations, no web fonts, no further downloads.
 - **Works in old browsers.** Each colour has a static fallback, and recent CSS features only add to a page that works without them. Checked down to Chrome 56.
 - **Translated.** The label of the play button comes from Jellyfin, so it appears in the user's language. Right-to-left languages are supported.
 - **Accessible.** Text colours reach WCAG AA on every surface, and `prefers-reduced-motion` is respected.
@@ -69,7 +69,7 @@ CPU time of the whole browser with backdrops switched on, in the television layo
 | Scroll the home page, per frame | **20.9 ms** | 28.7 ms | 21.4 ms |
 | Scroll a library, per frame | **20.9 ms** | 21.9 ms | 21.0 ms |
 
-Overall this is close to Jellyfin without a theme. Opening a series is faster, because Hadal shortens a costly full-screen fade. On desktops, scrolling the home page costs about 10 percent more than without a theme. The method and the limits are described in [compatibility](docs/compatibility.md#speed).
+Overall this is close to Jellyfin without a theme. Opening a series is faster, because Hadal shortens a costly full-screen fade. On desktops scrolling costs the same as without a theme, and opening a library about a fifth more, once, because its backdrop is blurred then. The method and the limits are described in [compatibility](docs/compatibility.md#speed).
 
 ## Differences from Abyss
 

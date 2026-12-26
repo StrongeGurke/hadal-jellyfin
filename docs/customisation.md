@@ -51,6 +51,7 @@ All of them keep a contrast of at least 4.5 to 1 on every surface. With a dark a
 | `--hadal-font` | the system font | One or more fonts, separated by commas |
 | `--hadal-speed` | `200ms` | Length of the small transitions |
 | `--hadal-ease` | `cubic-bezier(0.16, 1, 0.3, 1)` | Curve of things that arrive |
+| `--hadal-glide` | `cubic-bezier(0.22, 0.8, 0.24, 1)` | Curve of posters under the pointer |
 | `--hadal-spring` | `cubic-bezier(0.16, 1.2, 0.3, 1)` | Curve of islands, with a slight overshoot |
 
 Browsers without custom properties, before Chrome 49, always show the default colours.

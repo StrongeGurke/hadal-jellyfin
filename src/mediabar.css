@@ -1,0 +1,276 @@
+/* Media Bar Enhanced, a plugin that puts a slideshow on top of the home page. The picture melts
+   into the blurred backdrop behind it, everything on it becomes part of the islands. */
+#slides-container .backdrop-container {
+    border-radius: 0;
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 10%, rgba(0, 0, 0, 0.5) 24%, rgba(0, 0, 0, 0.88) 38%, #000000 50%);
+}
+
+/* The plugin masks two more layers of the size of the screen. One gradient replaces both. */
+#slides-container .backdrop-overlay,
+#slides-container .gradient-overlay {
+    display: none;
+}
+
+#slides-container .backdrop-container::after {
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 30%, rgba(0, 0, 0, 0.1) 62%, rgba(0, 0, 0, 0) 80%);
+    bottom: 0;
+    content: "";
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 5;
+}
+
+/* Text sits at the start on wide screens and in the middle on phones. */
+@media (max-width: 767px) and (orientation: portrait) {
+    #slides-container .backdrop-container::after {
+        background-image: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.42) 45%, rgba(0, 0, 0, 0) 75%);
+    }
+}
+
+/* Pictures of slides that are not shown would keep a layer of the graphics memory each. The old
+   slide stays below until the new one has covered it, so the screen never dips in between. */
+#slides-container .slide:not(.active) .backdrop {
+    will-change: auto;
+}
+
+#slides-container.transition-effect-fade .slide {
+    transition: opacity 1ms linear var(--transition-duration, 500ms), visibility 1ms linear var(--transition-duration, 500ms);
+    visibility: hidden;
+}
+
+#slides-container.transition-effect-fade .slide.active {
+    transition: opacity var(--transition-duration, 500ms) ease-in-out, visibility 1ms linear;
+    visibility: visible;
+}
+
+#slides-container .button-container,
+#slides-container .genre,
+#slides-container .info-container,
+#slides-container .logo-container,
+#slides-container .plot-container {
+    opacity: 0;
+    transition: opacity 240ms ease-out;
+}
+
+#slides-container .slide.active .button-container,
+#slides-container .slide.active .genre,
+#slides-container .slide.active .info-container,
+#slides-container .slide.active .logo-container,
+#slides-container .slide.active .plot-container {
+    opacity: 1;
+}
+
+/* Title and text */
+#slides-container .logo {
+    filter: none;
+    object-position: left bottom;
+}
+
+#slides-container .date,
+#slides-container .genre,
+#slides-container .misc-info,
+#slides-container .play-button,
+#slides-container .runTime,
+#slides-container .slide-counter,
+#slides-container .trailer-button {
+    font-family: inherit;
+}
+
+#slides-container .plot-container {
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.55;
+    text-align: left;
+}
+
+[dir="rtl"] #slides-container .plot-container {
+    text-align: right;
+}
+
+#slides-container .separator-icon {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 5px;
+}
+
+/* Buttons: one clear action, the rest are black islands. */
+#slides-container .detail-button,
+#slides-container .favorite-button,
+#slides-container .play-button,
+#slides-container .trailer-button {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+    box-sizing: border-box;
+    color: var(--hadal-text);
+    font-size: 1rem;
+    font-weight: 600;
+    height: 48px;
+    letter-spacing: -0.01em;
+    opacity: 1;
+    transition: transform 420ms var(--hadal-ease), background-color var(--hadal-speed), color var(--hadal-speed);
+}
+
+#slides-container .play-button,
+#slides-container .trailer-button {
+    padding: 0 22px 0 16px;
+}
+
+#slides-container .detail-button,
+#slides-container .favorite-button {
+    padding: 0;
+    width: 48px;
+}
+
+#slides-container .play-button {
+    background-color: rgb(var(--hadal-accent));
+    border-color: transparent;
+    color: var(--hadal-on-accent);
+}
+
+#slides-container .favorite-button.favorited {
+    color: var(--hadal-danger);
+}
+
+#slides-container .slide.active .favorite-button.favorited::before {
+    animation: hadal-beat 460ms var(--hadal-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #slides-container .detail-button:hover,
+    #slides-container .favorite-button:hover,
+    #slides-container .play-button:hover,
+    #slides-container .trailer-button:hover {
+        transform: scale(1.05);
+    }
+
+    #slides-container .detail-button:hover,
+    #slides-container .favorite-button:hover,
+    #slides-container .trailer-button:hover {
+        background-color: var(--hadal-high);
+    }
+}
+
+#slides-container .detail-button:active,
+#slides-container .favorite-button:active,
+#slides-container .play-button:active,
+#slides-container .trailer-button:active {
+    transform: scale(0.96);
+    transition-duration: 120ms;
+}
+
+/* Position, pause and sound */
+#slides-container .slide-counter {
+    backdrop-filter: none;
+    background: var(--hadal-surface);
+    border-color: var(--hadal-line);
+    border-radius: 99px;
+    box-shadow: none;
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-shadow: none;
+}
+
+#slides-container .mute-button,
+#slides-container .pause-button {
+    text-shadow: none;
+}
+
+.media-bar-progress-fill {
+    background-color: rgb(var(--hadal-accent));
+}
+
+/* Wide screens: the text column starts where the rows below start. */
+@media (min-width: 768px) {
+    .layout-desktop #slides-container .button-container,
+    .layout-desktop #slides-container .genre,
+    .layout-desktop #slides-container .info-container,
+    .layout-desktop #slides-container .logo-container,
+    .layout-desktop #slides-container .plot-container {
+        left: 3.3%;
+    }
+
+    .layout-desktop #slides-container .plot-container {
+        max-width: 60%;
+        width: 42em;
+    }
+
+    .layout-desktop #slides-container .dots-container {
+        right: 3.3%;
+    }
+}
+
+/* On low windows the plugin shrinks the buttons, which must not move them away from the text. */
+#slides-container .button-container {
+    transform-origin: left center;
+}
+
+/* The smallest phones have no room for the genres between the other lines. */
+@media (max-width: 400px) and (max-height: 640px) {
+    #slides-container .genre {
+        display: none;
+    }
+}
+
+/* Arrivals. On small windows the plugin places these with transforms, so they only fade there. */
+@media (min-width: 768px) and (min-height: 768px) {
+    .layout-desktop #slides-container .slide.active .logo-container {
+        animation: hadal-rise 760ms 120ms var(--hadal-ease) backwards;
+    }
+
+    .layout-desktop #slides-container .slide.active .info-container {
+        animation: hadal-rise 760ms 180ms var(--hadal-ease) backwards;
+    }
+
+    .layout-desktop #slides-container .slide.active .genre,
+    .layout-desktop #slides-container .slide.active .plot-container {
+        animation: hadal-rise 760ms 240ms var(--hadal-ease) backwards;
+    }
+
+    .layout-desktop #slides-container .slide.active .button-container {
+        animation: hadal-rise 760ms 300ms var(--hadal-ease) backwards;
+    }
+}
+
+/* The picture dissolves into the blurred backdrop while the page is scrolled. */
+@keyframes hadal-dissolve {
+    to {
+        opacity: 0;
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+        /* On the picture and not on the whole slideshow: its mask needs a layer anyway. */
+        .layout-desktop #slides-container .slide.active .backdrop-container,
+        .layout-mobile #slides-container .slide.active .backdrop-container {
+            animation: hadal-dissolve linear both;
+            animation-range: 4vh 58vh;
+            animation-timeline: scroll(root);
+        }
+
+        /* The buttons are gone before they reach the ones in the header. */
+        .layout-desktop #slides-container .slide.active .button-container,
+        .layout-mobile #slides-container .slide.active .button-container {
+            animation: hadal-dissolve linear forwards;
+            animation-range: 4vh 58vh;
+            animation-timeline: scroll(root);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 768px) {
+        .layout-desktop #slides-container .slide.active .button-container {
+            animation: hadal-rise 760ms 300ms var(--hadal-ease) backwards, hadal-dissolve linear forwards;
+            animation-range: normal, 4vh 58vh;
+            animation-timeline: auto, scroll(root);
+        }
+    }
+}
+
+/* The plugin's own windows */
+.media-bar-settings-popup {
+    background: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: var(--hadal-radius-panel);
+}

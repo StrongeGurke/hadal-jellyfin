@@ -17,11 +17,24 @@ body {
     background-image: none;
 }
 
-/* The backdrop stays visible at the top and fades out below. One gradient replaces a
-   full-screen blur, which would have to be computed again for every scrolled frame. */
+/* The backdrop stays visible at the top and fades out below. */
 .backgroundContainer.withBackdrop {
     background-color: transparent;
-    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), var(--hadal-backdrop-top)) 0%, rgba(var(--hadal-bg), 0.86) 45%, rgba(var(--hadal-bg), var(--hadal-backdrop-bottom)) 100%);
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), var(--hadal-backdrop-top)) 0%, rgba(var(--hadal-bg), 0.8) 50%, rgba(var(--hadal-bg), var(--hadal-backdrop-bottom)) 100%);
+}
+
+/* Behind posters and rows it is only light and colour. The picture is fixed, so the browser
+   blurs it once and moves the page over the result. It is larger than the window because a
+   blur fades at its edges. The page of a film keeps its picture sharp, and televisions and
+   browsers without :has() do without the blur. */
+@supports selector(:has(*)) {
+    html:not(.layout-tv):not(:has(.itemDetailPage:not(.hide))) .backdropContainer {
+        filter: blur(40px) saturate(1.25);
+        height: calc(100vh + 160px);
+        left: -80px;
+        top: -80px;
+        width: calc(100vw + 160px);
+    }
 }
 
 h1,
