@@ -53,7 +53,17 @@
 
 @media (hover: hover) and (pointer: fine) {
     .card-hoverable:hover .cardBox:not(.visualCardBox) .cardScalable::after {
-        box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+    }
+
+    /* Artwork comes towards the pointer. Only a transform changes, so nothing is laid out
+       or painted again. */
+    .layout-desktop .card-hoverable .cardBox {
+        transition: transform 380ms var(--hadal-ease);
+    }
+
+    .layout-desktop .card-hoverable:hover .cardBox {
+        transform: scale(1.035);
     }
 }
 
@@ -78,7 +88,7 @@
 .defaultCardBackground5,
 .textCardImageContainer {
     background-color: var(--hadal-raised);
-    color: rgba(var(--hadal-accent), 0.85);
+    color: rgba(var(--hadal-accent), 0.7);
 }
 
 .defaultCardBackground2,
@@ -119,8 +129,13 @@
 
 .cardText-first {
     color: var(--hadal-text);
-    font-weight: 700;
-    padding-top: 0.5em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding-top: 0.6em;
+}
+
+.cardText-secondary {
+    font-size: 0.86em;
 }
 
 /* Progress floats inside the artwork, in the classic and in the React cards alike. */
@@ -204,7 +219,7 @@
 
 /* Hover controls */
 .cardOverlayContainer {
-    background: rgba(var(--hadal-bg), 0.62);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.12) 100%);
     transition: opacity var(--hadal-speed);
 }
 
@@ -216,12 +231,12 @@
 .cardOverlayContainer > .cardOverlayFab-primary:hover {
     background-color: rgb(var(--hadal-accent));
     color: var(--hadal-on-accent);
-    transform: scale(1.08);
-    transition: transform var(--hadal-speed);
+    transform: scale(1.1);
+    transition: transform 260ms var(--hadal-spring);
 }
 
 .cardOverlayButtonIcon {
-    background-color: rgba(var(--hadal-bg), 0.78) !important;
+    background-color: rgba(48, 48, 50, 0.85) !important;
 }
 
 .cardOverlayButtonIcon-hover {
@@ -236,4 +251,34 @@
 .selectionCommandsPanel {
     background: rgb(var(--hadal-accent));
     color: var(--hadal-on-accent) !important;
+}
+
+/* Home: what you are watching gets the room, the libraries are only doors. */
+@media (min-width: 62.5em) {
+    .layout-desktop .homeSectionsContainer .overflowBackdropCard {
+        width: 27vw;
+    }
+
+    .layout-desktop .homeSectionsContainer .overflowBackdropCard[data-type="CollectionFolder"],
+    .layout-desktop .homeSectionsContainer .overflowBackdropCard[data-type="UserView"] {
+        width: 15.4vw;
+    }
+}
+
+@media (max-width: 40em) {
+    .layout-mobile .homeSectionsContainer .overflowBackdropCard[data-type="CollectionFolder"],
+    .layout-mobile .homeSectionsContainer .overflowBackdropCard[data-type="UserView"] {
+        width: 42vw;
+    }
+
+    .layout-mobile .homeSectionsContainer .overflowBackdropCard[data-type="Episode"],
+    .layout-mobile .homeSectionsContainer .overflowBackdropCard[data-type="Movie"] {
+        width: 80vw;
+    }
+}
+
+/* On small posters a permanent play button hides the title. A tap opens the page with it. */
+.layout-mobile .portraitCard .cardOverlayButton,
+.layout-mobile .overflowPortraitCard .cardOverlayButton {
+    display: none;
 }

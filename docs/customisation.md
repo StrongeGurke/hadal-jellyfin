@@ -7,7 +7,7 @@ Put your changes below the `@import` line. One block is enough:
 
 :root {
     --hadal-accent: 240, 178, 92;
-    --hadal-radius: 6px;
+    --hadal-radius: 8px;
 }
 ```
 
@@ -17,7 +17,8 @@ The accent is written as three numbers, red, green and blue, so that the theme c
 
 | Name | Value |
 |---|---|
-| Hadal (default) | `126, 205, 226` |
+| White (default) | `255, 255, 255` |
+| Deep sea | `126, 205, 226` |
 | Amber | `240, 178, 92` |
 | Coral | `255, 143, 122` |
 | Violet | `180, 160, 255` |
@@ -31,23 +32,29 @@ All of them keep a contrast of at least 4.5 to 1 on every surface. With a dark a
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `--hadal-accent` | `126, 205, 226` | Highlights, progress, focus and selection, as R, G, B |
-| `--hadal-on-accent` | `#06141a` | Text and icons on the accent |
-| `--hadal-bg` | `9, 12, 17` | Page background, as R, G, B. `0, 0, 0` suits OLED screens |
-| `--hadal-surface` | `#12171f` | Menus, dialogs and panels |
-| `--hadal-raised` | `#1b222d` | Buttons, fields and empty cards |
-| `--hadal-high` | `#28313f` | The same while hovered or selected |
-| `--hadal-line` | `rgba(255, 255, 255, 0.09)` | Hairlines |
-| `--hadal-text` | `#edf1f6` | Main text |
-| `--hadal-muted` | `#a9b3c1` | Secondary text |
-| `--hadal-danger` | `#e5484d` | Favourites, recordings, deleting |
-| `--hadal-star` | `#f3bd4e` | Rating stars |
-| `--hadal-radius` | `12px` | Corners of posters and cards |
-| `--hadal-radius-control` | `10px` | Corners of buttons and fields |
-| `--hadal-radius-panel` | `16px` | Corners of menus and dialogs |
-| `--hadal-backdrop-top` | `0.62` | How far the backdrop is covered at the top, from 0 to 1 |
+| `--hadal-accent` | `255, 255, 255` | Highlights, the current view, progress and focus, as R, G, B |
+| `--hadal-on-accent` | `#000000` | Text and icons on the accent |
+| `--hadal-bg` | `0, 0, 0` | Page background, as R, G, B |
+| `--hadal-surface` | `#101010` | Islands: navigation, menus, dialogs, player |
+| `--hadal-raised` | `#1a1a1b` | Buttons, fields and empty cards |
+| `--hadal-high` | `#2a2a2c` | The same while hovered or selected |
+| `--hadal-line` | `rgba(255, 255, 255, 0.11)` | Hairlines |
+| `--hadal-text` | `#f5f5f7` | Main text |
+| `--hadal-muted` | `#a1a1a6` | Secondary text |
+| `--hadal-danger` | `#ff453a` | Favourites, recordings, deleting |
+| `--hadal-star` | `#ffd60a` | Rating stars |
+| `--hadal-radius` | `14px` | Corners of posters and cards |
+| `--hadal-radius-control` | `14px` | Corners of rows and fields |
+| `--hadal-radius-panel` | `28px` | Corners of menus, dialogs and sheets |
+| `--hadal-backdrop-top` | `0.6` | How far backdrops behind home and libraries are covered at the top, from 0 to 1 |
 | `--hadal-backdrop-bottom` | `0.96` | The same at the bottom |
-| `--hadal-font` | `"Noto Sans"` | A font that is installed on the device, or one you load yourself |
-| `--hadal-speed` | `140ms` | Length of the small transitions |
+| `--hadal-font` | the system font | One or more fonts, separated by commas |
+| `--hadal-speed` | `200ms` | Length of the small transitions |
+| `--hadal-ease` | `cubic-bezier(0.16, 1, 0.3, 1)` | Curve of things that arrive |
+| `--hadal-spring` | `cubic-bezier(0.16, 1.2, 0.3, 1)` | Curve of islands, with a slight overshoot |
 
 Browsers without custom properties, before Chrome 49, always show the default colours.
+
+## Pictures behind the pages
+
+On computers, Jellyfin shows the picture of an item behind its page by default. On televisions it does not. Switch on **Settings > Display > Backdrops** there to get the same full-screen pages. The setting is stored on each device.

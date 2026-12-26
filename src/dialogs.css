@@ -6,7 +6,93 @@
 
 .dialog:not(.dialog-fixedSize):not(.dialog-fullscreen):not(.actionsheet-fullscreen) {
     border-radius: var(--hadal-radius-panel) !important;
-    box-shadow: 0 0 0 1px var(--hadal-line), 0 6px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 1px var(--hadal-line), 0 10px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* Jellyfin starts these animations in the style attribute and waits for their end, so the
+   names stay and only the movement changes: islands spring in and leave quickly. */
+@keyframes scaleup {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes scaledown {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+}
+
+@keyframes hadal-sheet-in {
+    from {
+        transform: translate3d(0, 110%, 0);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@keyframes hadal-sheet-out {
+    from {
+        transform: none;
+    }
+
+    to {
+        transform: translate3d(0, 110%, 0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dialog[style*="scaleup"] {
+        animation-duration: 360ms !important;
+        animation-timing-function: var(--hadal-spring) !important;
+    }
+
+    .dialog[style*="slideup"] {
+        animation-duration: 420ms !important;
+        animation-timing-function: var(--hadal-ease) !important;
+    }
+}
+
+/* On phones a menu is a sheet that rises from the bottom edge, within reach of the thumb. */
+@media (max-width: 40em) {
+    .layout-mobile .actionsheet-not-fullscreen {
+        bottom: 0.6em !important;
+        left: 0.6em !important;
+        margin: 0 !important;
+        max-height: 78% !important;
+        max-width: none !important;
+        position: fixed !important;
+        right: 0.6em !important;
+        top: auto !important;
+    }
+}
+
+@media (max-width: 40em) and (prefers-reduced-motion: no-preference) {
+    .layout-mobile .actionsheet-not-fullscreen[style*="scaleup"] {
+        animation-duration: 420ms !important;
+        animation-name: hadal-sheet-in !important;
+        animation-timing-function: var(--hadal-ease) !important;
+    }
+
+    .layout-mobile .actionsheet-not-fullscreen[style*="scaledown"] {
+        animation-duration: 200ms !important;
+        animation-name: hadal-sheet-out !important;
+        animation-timing-function: cubic-bezier(0.4, 0, 1, 1) !important;
+    }
 }
 
 /* Fixed-size dialogs fill the screen below this size and only float above it. */
@@ -18,7 +104,7 @@
 }
 
 .dialogBackdropOpened {
-    opacity: 0.66;
+    opacity: 0.72;
 }
 
 .formDialogHeader:not(.formDialogHeader-clear),
@@ -45,7 +131,7 @@
 }
 
 .actionSheetMenuItem {
-    border-radius: var(--hadal-radius-control);
+    border-radius: calc(var(--hadal-radius-panel) - 0.45em);
 }
 
 .actionSheetMenuItem.listItem-border {
@@ -65,10 +151,12 @@
 }
 
 .toast {
-    background: var(--hadal-high);
-    border-radius: var(--hadal-radius-control);
-    box-shadow: 0 0 0 1px var(--hadal-line);
+    background: var(--hadal-surface);
+    border-radius: 34px;
+    box-shadow: 0 0 0 1px var(--hadal-line), 0 10px 32px rgba(0, 0, 0, 0.6);
     color: var(--hadal-text);
+    font-weight: 600;
+    transition: opacity var(--hadal-speed), transform 520ms var(--hadal-spring);
 }
 
 .filterButtonBubble {

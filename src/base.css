@@ -8,7 +8,8 @@ html {
 }
 
 body {
-    font-family: var(--hadal-font), "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--hadal-font), "Noto Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 .backgroundContainer {
@@ -42,7 +43,8 @@ h1 {
 
 .sectionTitle-cards,
 .sectionTitleTextButton > .sectionTitle {
-    font-size: 1.3em;
+    font-size: 1.4em;
+    letter-spacing: -0.02em;
 }
 
 .cardText-secondary,
@@ -62,8 +64,13 @@ h1 {
     color: rgb(var(--hadal-accent));
 }
 
-.button-accent-flat,
+.button-accent-flat {
+    color: rgb(var(--hadal-accent)) !important;
+}
+
+/* With a white accent, colour alone cannot tell "on" from "off". */
 .buttonActive {
+    background-color: rgba(var(--hadal-accent), 0.2);
     color: rgb(var(--hadal-accent)) !important;
 }
 
@@ -94,7 +101,11 @@ h1 {
 
 /* Buttons */
 .emby-button {
-    border-radius: var(--hadal-radius-control);
+    border-radius: 99px;
+}
+
+.button-link {
+    border-radius: 6px;
 }
 
 .fab,
@@ -111,6 +122,11 @@ a[data-role="button"],
 
 .raised {
     box-shadow: inset 0 0 0 1px var(--hadal-line);
+    transition: background-color var(--hadal-speed), transform var(--hadal-speed) var(--hadal-ease);
+}
+
+.button-submit {
+    font-weight: 700;
 }
 
 .button-submit {
@@ -133,6 +149,19 @@ a[data-role="button"],
 .button-submit:focus {
     background: rgb(var(--hadal-accent));
     color: var(--hadal-on-accent);
+}
+
+.raised:active,
+.paper-icon-button-light:active:not(:disabled) > .material-icons {
+    transform: scale(0.94);
+}
+
+.paper-icon-button-light {
+    transition: background-color var(--hadal-speed), color var(--hadal-speed);
+}
+
+.paper-icon-button-light > .material-icons {
+    transition: transform var(--hadal-speed) var(--hadal-spring);
 }
 
 .paper-icon-button-light:active:not(:disabled) {
@@ -196,7 +225,9 @@ a[data-role="button"],
 }
 
 .playstatebutton-icon-played {
-    color: rgb(var(--hadal-accent));
+    background-color: rgb(var(--hadal-accent));
+    border-radius: 50%;
+    color: var(--hadal-on-accent);
 }
 
 .downloadbutton-icon-complete,

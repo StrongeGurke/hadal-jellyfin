@@ -1,19 +1,61 @@
 /* The React interface: "Modern" in Jellyfin 12, "Experimental" in 10.11. Only stable
    component classes are used, never the generated css-* names. */
-.MuiAppBar-root {
+.MuiAppBar-root,
+.MuiAppBar-root.MuiAppBar-colorDefault {
+    background-color: transparent;
     background-image: none;
+    border: 0;
     box-shadow: none;
-    transition: background-color var(--hadal-speed);
 }
 
+/* The colour changes as soon as the page is scrolled. */
 .MuiAppBar-root.MuiAppBar-colorDefault {
-    background-color: rgb(var(--hadal-bg));
-    border-bottom: 1px solid var(--hadal-line);
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.92) 0%, rgba(var(--hadal-bg), 0.6) 55%, rgba(var(--hadal-bg), 0) 100%);
+}
+
+/* Jellyfin measures this bar without its padding, so the distance is a margin inside. */
+.MuiAppBar-root > .MuiToolbar-root:first-child {
+    margin-top: 10px;
+}
+
+.MuiAppBar-root > .MuiToolbar-root:last-child {
+    margin-bottom: 8px;
+}
+
+/* Jellyfin 12 puts a spacer behind the bar and follows its height. The experimental layout of
+   10.11 counts on 48 pixels, so its pages need the distance themselves. */
+.MuiAppBar-root ~ main .libraryPage:not(.itemDetailPage) {
+    padding-top: 4.6rem !important;
+}
+
+.MuiAppBar-root + div[aria-hidden] ~ main .libraryPage:not(.itemDetailPage) {
+    padding-top: 0 !important;
+}
+
+.layout-mobile .MuiAppBar-root + div[aria-hidden] ~ main .itemBackdrop {
+    margin-top: -66px !important;
+}
+
+.layout-mobile .MuiAppBar-root + div[aria-hidden] ~ main .detailLogo {
+    margin-top: -66px;
+}
+
+.layout-mobile .itemBackdrop::before {
+    background: none !important;
+}
+
+/* Navigation: one island with the current view as a pill */
+.MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+    padding: 3px;
 }
 
 .MuiAppBar-root .MuiStack-root > .MuiButton-text {
     border-radius: 99px;
-    padding: 0.4em 0.9em;
+    padding: 0.4em 1em;
+    transition: background-color var(--hadal-speed), color var(--hadal-speed);
     white-space: nowrap;
 }
 
@@ -22,8 +64,8 @@
 }
 
 .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary {
-    background-color: rgba(var(--hadal-accent), 0.16);
-    color: rgb(var(--hadal-accent));
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
 }
 
 .MuiAppBar-root .MuiStack-root > .MuiButton-text:first-child {
@@ -33,14 +75,48 @@
 
 @media (hover: hover) and (pointer: fine) {
     .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorInherit:hover {
-        background-color: rgba(255, 255, 255, 0.08);
+        background-color: rgba(255, 255, 255, 0.1);
         color: var(--hadal-text);
     }
 }
 
+/* Everything beside it is a round button of its own. */
+.MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    height: 44px;
+    margin: 0 3px;
+    padding: 0;
+    width: 44px;
+}
+
+/* The row of a library: its name, the count and groups of tools */
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
+    margin-top: 6px;
+}
+
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-text,
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+}
+
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text {
+    padding: 0.2em 0.9em;
+}
+
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text .MuiTypography-root {
+    font-size: 1.2rem;
+}
+
+.MuiAppBar-root .MuiButtonGroup-text .MuiButtonGroup-grouped {
+    border-color: transparent;
+}
+
 .MuiButton-root,
 .MuiButtonGroup-root {
-    border-radius: var(--hadal-radius-control);
+    border-radius: 99px;
     box-shadow: none;
 }
 
@@ -68,19 +144,19 @@
 }
 
 .MuiAvatar-colorDefault {
-    background-color: rgb(var(--hadal-accent));
-    color: var(--hadal-on-accent);
+    background-color: var(--hadal-high);
+    color: var(--hadal-text);
 }
 
 .MuiMenu-paper,
 .MuiPopover-paper,
 .MuiDialog-paper,
 .MuiAutocomplete-paper {
-    background-color: var(--hadal-raised);
+    background-color: var(--hadal-surface);
     background-image: none;
     border: 1px solid var(--hadal-line);
     border-radius: var(--hadal-radius-panel);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
 }
 
 .MuiMenu-paper .MuiMenuItem-root {
@@ -143,6 +219,16 @@
     box-shadow: none;
 }
 
+/* A white thumb would vanish on a white track, so the track carries the state. */
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+    background-color: rgb(var(--hadal-accent));
+    opacity: 1;
+}
+
+.MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb {
+    background-color: var(--hadal-on-accent);
+}
+
 .MuiSwitch-switchBase.Mui-checked,
 .MuiCheckbox-root.Mui-checked,
 .MuiRadio-root.Mui-checked {
@@ -156,7 +242,7 @@
 }
 
 .alphaPicker-fixed-right .MuiToggleButton-root {
-    border-radius: 6px;
+    border-radius: 50%;
     color: var(--hadal-muted);
 }
 
@@ -176,4 +262,8 @@
 .MuiToolbar-root .MuiButton-textSizeLarge {
     font-weight: 700;
     letter-spacing: -0.01em;
+}
+
+[dir="ltr"] .MuiDrawer-paperAnchorLeft {
+    border-radius: 0 var(--hadal-radius-panel) var(--hadal-radius-panel) 0;
 }

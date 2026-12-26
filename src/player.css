@@ -1,10 +1,38 @@
 /* Video controls, the bar at the bottom and the queue */
 .videoOsdBottom {
-    background: linear-gradient(to top, rgba(5, 7, 10, 0.88) 0%, rgba(5, 7, 10, 0.55) 45%, rgba(5, 7, 10, 0) 100%);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .skinHeader-withBackground.osdHeader {
-    background: linear-gradient(to bottom, rgba(5, 7, 10, 0.8) 0%, rgba(5, 7, 10, 0) 100%);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* The controls sit in an island above the edge of the picture. */
+.osdControls {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 34px;
+    box-sizing: border-box;
+    margin: 0 1em;
+    max-width: 78em;
+    padding: 1.1em 1.4em 0.7em;
+    transition: transform 420ms var(--hadal-ease);
+}
+
+.videoOsdBottom-hidden .osdControls {
+    transform: translate3d(0, 28px, 0);
+}
+
+.osdControls .btnPause {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+    margin: 0 0.4em;
+}
+
+.osdControls .btnPause:hover:not(:disabled),
+.osdControls .btnPause:active:not(:disabled) {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
 }
 
 .osdTitle {
@@ -43,18 +71,68 @@
     border-radius: var(--hadal-radius);
 }
 
+/* Music plays in an island at the bottom, clear of the edges. */
 .appfooter {
-    background: var(--hadal-surface);
-    border-top: 1px solid var(--hadal-line);
+    background: none;
+    border: 0;
     color: var(--hadal-text);
+    pointer-events: none;
+}
+
+.nowPlayingBar {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 28px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
+    margin: 0 auto 0.9em;
+    max-width: 84em;
+    pointer-events: auto;
+    transition: transform 420ms var(--hadal-ease);
+    width: 96%;
+}
+
+.nowPlayingBar-hidden {
+    transform: translate3d(0, 150%, 0);
+}
+
+/* Progress is a thin line along the lower edge inside the island. */
+.nowPlayingBarPositionContainer {
+    bottom: -0.5em;
+    left: 1.8em;
+    right: 1.8em;
+    top: auto;
+}
+
+.nowPlayingBarPositionSlider::-webkit-slider-thumb {
+    height: 0.8em !important;
+    width: 0.8em !important;
+}
+
+.nowPlayingBarInfoContainer {
+    border-radius: 28px;
 }
 
 .nowPlayingBar .nowPlayingImage {
     background-size: cover;
-    border-radius: 8px;
+    border-radius: 12px;
     height: 3em;
-    margin: 0 0.5em 0 0.9em;
+    margin: 0 0.5em 0 0.65em;
     width: 3em;
+}
+
+.nowPlayingBar .playPauseButton {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
+    height: 2.2em;
+    margin: 0 0.3em;
+    padding: 0;
+    width: 2.2em;
+}
+
+.nowPlayingBar .playPauseButton:hover:not(:disabled),
+.nowPlayingBar .playPauseButton:active:not(:disabled) {
+    background-color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
 }
 
 .nowPlayingBarText > :first-child {

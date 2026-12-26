@@ -6,18 +6,6 @@
     background-position: center 25%;
 }
 
-/* The element is empty where the page backdrop already covers the screen. */
-.itemBackdrop[style*="url"]::after {
-    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.25) 0%, rgba(var(--hadal-bg), 0.1) 35%, rgb(var(--hadal-bg)) 100%);
-    bottom: -1px;
-    content: "";
-    left: 0;
-    pointer-events: none;
-    position: absolute;
-    right: 0;
-    top: 0;
-}
-
 .detailRibbon {
     background: transparent;
 }
@@ -35,12 +23,8 @@
 .nameContainer .itemName,
 .nameContainer .parentName {
     font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-}
-
-.nameContainer .itemName,
-.nameContainer .parentName {
+    letter-spacing: -0.025em;
+    line-height: 1.12;
     text-align: left;
     text-align: start;
 }
@@ -51,38 +35,16 @@
 
 .itemMiscInfo {
     color: var(--hadal-muted);
+    font-weight: 500;
 }
 
 .mediaInfoOfficialRating {
-    border-color: rgba(255, 255, 255, 0.3);
-    border-radius: 6px;
+    border-color: rgba(255, 255, 255, 0.4);
+    border-radius: 5px;
 }
 
-.detailLogo {
-    background-position: left bottom;
-    height: 15vh;
-    top: calc(24vh - 7.2em);
-}
-
-[dir="ltr"] .detailLogo {
-    left: 32.45vw;
-    right: auto;
-}
-
-[dir="rtl"] .detailLogo {
-    background-position: right bottom;
-    left: auto;
-    right: 32.45vw;
-}
-
-@media (max-height: 40em) {
-    .detailLogo {
-        display: none;
-    }
-}
-
-/* Title, facts and actions stack in reading order instead of sharing one strip. It has to
-   be a plain block: a flex container would be pushed aside by the floating poster. */
+/* Without a picture, title, facts and actions stack beside the poster. It has to be a plain
+   block: a flex container would be pushed aside by the floating poster. */
 .layout-desktop .detailRibbon {
     /* On a block, anything but "normal" would bring that containing behaviour back. */
     align-content: normal;
@@ -91,16 +53,29 @@
     min-height: 7.2em;
 }
 
+/* The empty picture above would only push everything down; poster and title start level. */
+.layout-desktop .itemBackdrop {
+    height: 14em;
+}
+
+.layout-desktop .detailImageContainer .card {
+    margin-bottom: -7.2em;
+    top: -7.2em;
+}
+
 .layout-desktop .nameContainer .itemName {
-    font-size: 2.3em;
-    margin: 0 0 0.2em;
+    font-size: 2.6em;
+    margin: 0 0 0.25em;
     overflow: visible;
     white-space: normal;
 }
 
+.nameContainer .itemName.originalTitle,
+.nameContainer .itemName.subtitle,
 .layout-desktop .nameContainer .itemName.originalTitle,
 .layout-desktop .nameContainer .itemName.subtitle {
-    font-size: 1.2em;
+    font-size: 1.25em;
+    letter-spacing: -0.01em;
     margin-left: 0;
     margin-right: 0;
     padding-left: 0;
@@ -108,7 +83,178 @@
 }
 
 .layout-desktop .mainDetailButtons {
-    margin: 0.5em 0 0;
+    margin: 0.9em 0 0;
+}
+
+/*
+ * The cinematic page. On wide screens Jellyfin puts the picture of an item behind the page
+ * and marks that with "withBackdrop"; sibling selectors are enough to follow it. The picture
+ * stays sharp and still, while the page slides over it on a gradient into the background.
+ */
+.withBackdrop ~ * .itemBackdrop {
+    display: none;
+}
+
+.withBackdrop ~ * .detailLogo {
+    background-position: left bottom;
+    display: block;
+    height: 17vh;
+    left: auto;
+    margin: 0 3.3%;
+    max-width: 30em;
+    position: relative;
+    right: auto;
+    top: 35vh;
+    width: 34vw;
+}
+
+[dir="rtl"] .withBackdrop ~ * .detailLogo {
+    background-position: right bottom;
+}
+
+.withBackdrop ~ * .detailPageWrapperContainer {
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0) 8vh, rgba(var(--hadal-bg), 0.42) 34vh, rgba(var(--hadal-bg), 0.86) 54vh, rgb(var(--hadal-bg)) 74vh);
+    box-sizing: border-box;
+    margin-top: 0;
+    padding-top: 44vh;
+}
+
+.withBackdrop ~ * .detailLogo:not(.hide) ~ .detailPageWrapperContainer {
+    padding-top: 37.5vh;
+}
+
+.withBackdrop ~ * .detailRibbon {
+    display: block;
+    margin: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 4px 3.3% !important;
+}
+
+.withBackdrop ~ * .nameContainer .itemName.parentNameLast,
+.withBackdrop ~ * .nameContainer h1.parentName {
+    font-size: 3.6em;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin: 0 0 0.25em;
+    max-width: 16em;
+}
+
+/* Where the logo of a series is shown, its name turns into a small link above the episode. */
+.withBackdrop ~ * .detailLogo:not(.hide) ~ * .nameContainer h1.parentName {
+    color: var(--hadal-muted);
+    font-size: 1.05em;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin: 0 0 0.35em;
+}
+
+.withBackdrop ~ * .nameContainer h1.parentName ~ .itemName.subtitle {
+    font-size: 1.7em;
+    margin-bottom: 0.4em;
+}
+
+/* Only covers remain, as they belong to the music. A poster would repeat the picture. */
+.withBackdrop ~ * .detailImageContainer .card {
+    display: none;
+}
+
+.withBackdrop ~ * .detailImageContainer .card.squareCard {
+    display: block;
+    margin: 0 0 1.5em 3.3%;
+    max-width: none;
+    left: auto;
+    right: auto;
+    top: 0;
+    width: 15em;
+}
+
+[dir="rtl"] .withBackdrop ~ * .detailImageContainer .card.squareCard {
+    margin: 0 3.3% 1.5em 0;
+}
+
+.withBackdrop ~ * .detailPagePrimaryContent {
+    clear: both;
+    padding-left: 3.3% !important;
+    padding-right: 3.3% !important;
+}
+
+/* Jellyfin 10.11 keeps the column of the poster free further down as well. */
+.withBackdrop ~ * .detailPageContent {
+    padding-left: 3.3% !important;
+    padding-right: 0 !important;
+}
+
+[dir="rtl"] .withBackdrop ~ * .detailPageContent {
+    padding-left: 0 !important;
+    padding-right: 3.3% !important;
+}
+
+/* The story on the left, tracks and credits on the right */
+@supports (display: grid) {
+    .layout-desktop .withBackdrop ~ * .detailSection {
+        display: grid;
+        grid-column-gap: 5vw;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+    }
+
+    .layout-desktop .withBackdrop ~ * .detailSection > * {
+        grid-column: 1 / -1;
+    }
+
+    .layout-desktop .withBackdrop ~ * .detailSection > .detailSectionContent {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+    }
+
+    .layout-desktop .withBackdrop ~ * .detailSection > .trackSelections {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0 0 0.6em;
+        max-width: none;
+    }
+
+    .layout-desktop .withBackdrop ~ * .detailSection > .itemDetailsGroup {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0;
+    }
+
+    .layout-desktop .withBackdrop ~ * .overview {
+        font-size: 1.08em;
+        margin-top: 0;
+    }
+}
+
+/* The logo takes the place of the title, which stays available to screen readers. Artists
+   lend their logo to albums, so there the title has to remain. */
+@supports selector(:has(*)) {
+    .withBackdrop ~ * .itemDetailPage:not(:has(.musicParentName)) .detailLogo:not(.hide) ~ * .itemName.parentNameLast {
+        clip-path: inset(50%);
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+    }
+
+    /* Without a story, as on albums, the credits start on the left. */
+    .layout-desktop .withBackdrop ~ * .detailSection:not(:has(.overview:not(.hide))) > .itemDetailsGroup {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    /* The picture is the page here. Elsewhere it is only a tint behind the posters. */
+    html:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+        background-image: linear-gradient(to right, rgba(var(--hadal-bg), 0.66) 0%, rgba(var(--hadal-bg), 0.3) 36%, rgba(var(--hadal-bg), 0) 62%);
+    }
+
+    [dir="rtl"]:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+        background-image: linear-gradient(to left, rgba(var(--hadal-bg), 0.66) 0%, rgba(var(--hadal-bg), 0.3) 36%, rgba(var(--hadal-bg), 0) 62%);
+    }
 }
 
 /* Actions */
@@ -117,21 +263,21 @@
 }
 
 .mainDetailButtons .detailButton {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(48, 48, 50, 0.78);
     border-radius: 99px;
-    height: 2.9em;
+    height: 3.1em;
     margin: 0 0.55em 0.55em 0 !important;
-    min-width: 2.9em;
-    padding: 0 0.6em !important;
-    transition: background-color var(--hadal-speed);
+    min-width: 3.1em;
+    padding: 0 0.65em !important;
+    transition: background-color var(--hadal-speed), transform 260ms var(--hadal-spring);
 }
 
 [dir="rtl"] .mainDetailButtons .detailButton {
     margin: 0 0 0.55em 0.55em !important;
 }
 
-.layout-mobile .mainDetailButtons .detailButton {
-    margin: 0 0.25em 0.5em !important;
+.mainDetailButtons .detailButton:active {
+    transform: scale(0.95);
 }
 
 .mainDetailButtons .detailButton-icon {
@@ -144,7 +290,7 @@
     color: var(--hadal-on-accent);
     flex-direction: row;
     font-weight: 700;
-    padding: 0 1.35em 0 0.95em !important;
+    padding: 0 1.9em 0 1.4em !important;
 }
 
 .mainDetailButtons .btnPlay::after {
@@ -154,7 +300,7 @@
 }
 
 [dir="rtl"] .mainDetailButtons .btnPlay {
-    padding: 0 0.95em 0 1.35em !important;
+    padding: 0 1.4em 0 1.9em !important;
 }
 
 [dir="rtl"] .mainDetailButtons .btnPlay::after {
@@ -163,12 +309,13 @@
 
 @media (hover: hover) and (pointer: fine) {
     .mainDetailButtons .detailButton:hover {
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(92, 92, 95, 0.9);
         color: var(--hadal-text);
+        transform: scale(1.05);
     }
 
     .mainDetailButtons .btnPlay:hover {
-        background: rgba(var(--hadal-accent), 0.86);
+        background: rgb(var(--hadal-accent));
         color: var(--hadal-on-accent);
     }
 }
@@ -185,7 +332,7 @@
 }
 
 .itemOverview {
-    max-width: 72em;
+    max-width: 56em;
 }
 
 .tagline {
@@ -202,143 +349,131 @@
     padding: 0.3em 0.6em 0.3em 1.9em;
 }
 
+/* Phones and tablets: the picture runs up to the edges, everything else is centred below. */
 .layout-mobile .itemBackdrop {
     background-position: center top;
+    height: 52vh;
+    margin-top: 0;
 }
 
-/* Titles sit beside the poster, so they read better from its edge than centred. */
-.layout-mobile .parentName,
-.layout-mobile .itemName,
+/* The loader marks the element as soon as there is a picture. People and books have none. */
+.layout-mobile .itemBackdrop:not([class*="lazy"]) {
+    height: 17em;
+}
+
+.layout-mobile .itemBackdrop::after {
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.5) 0%, rgba(var(--hadal-bg), 0) 28%, rgba(var(--hadal-bg), 0) 45%, rgb(var(--hadal-bg)) 100%);
+    bottom: -1px;
+    content: "";
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.layout-mobile .detailLogo {
+    background-position: center bottom;
+    display: block;
+    height: 15vh;
+    left: 14%;
+    right: 14%;
+    top: 34vh;
+    width: auto;
+    z-index: 2;
+}
+
+.layout-mobile .detailPageWrapperContainer {
+    position: relative;
+}
+
+.layout-mobile .detailRibbon {
+    margin-top: -4.5em;
+    text-align: center;
+}
+
+.layout-mobile .detailLogo:not(.hide) ~ * .detailRibbon {
+    margin-top: 0;
+}
+
+.layout-mobile .infoWrapper,
+.layout-mobile .mainDetailButtons {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.layout-mobile .nameContainer .itemName,
+.layout-mobile .nameContainer .parentName {
+    text-align: center;
+}
+
+.layout-mobile .nameContainer .itemName.parentNameLast,
+.layout-mobile .nameContainer h1.parentName {
+    font-size: 2.1em;
+    font-weight: 800;
+    margin: 0 0 0.3em;
+}
+
+.layout-mobile .detailLogo:not(.hide) ~ * .nameContainer h1.parentName {
+    color: var(--hadal-muted);
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
 .layout-mobile .itemMiscInfo {
-    justify-content: flex-start;
-    text-align: left;
-    text-align: start;
-}
-
-/* Jellyfin reserves exactly the poster's width, which is only enough for centred text.
-   The wide images of episodes are kept as narrow as a poster, so the same room fits both. */
-@media (max-width: 32em) {
-    .layout-mobile [dir="rtl"] .infoWrapper {
-        padding-right: 41%;
-    }
-}
-
-@media (min-width: 32.01em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 39.5%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 39.5%;
-    }
-}
-
-@media (min-width: 43.75em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 31%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 31%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 25vw;
-    }
-}
-
-@media (min-width: 50em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 25.5%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 25.5%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 20vw;
-    }
-}
-
-@media (min-width: 75em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 21.5%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 21.5%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 16.6vw;
-    }
-}
-
-@media (min-width: 87.5em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 19%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 19%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 14.2vw;
-    }
-}
-
-@media (min-width: 100em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 17%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 17%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 12.5vw;
-    }
-}
-
-@media (min-width: 120em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 15.5%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 15.5%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 11.1vw;
-    }
-}
-
-@media (min-width: 32.01em) {
-    .layout-mobile .mainDetailButtons {
-        justify-content: flex-start;
-    }
+    justify-content: center;
+    text-align: center;
 }
 
 .layout-mobile .detailImageContainer .card {
+    bottom: auto;
     filter: none;
+    float: none;
+    left: auto;
+    margin: -9em auto 1.2em;
+    max-width: none;
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 11em;
+}
+
+.layout-mobile .detailImageContainer .card.backdropCard {
+    top: auto;
+    width: 16em;
+}
+
+.layout-mobile .itemBackdrop[class*="lazy"] ~ * .detailImageContainer .card:not(.squareCard) {
+    display: none;
+}
+
+.layout-mobile .mainDetailButtons {
+    justify-content: center;
+    margin: 1em 0 0.6em;
+}
+
+.layout-mobile .mainDetailButtons .detailButton {
+    margin: 0 0.3em 0.7em !important;
+}
+
+.layout-mobile .mainDetailButtons .btnPlay {
+    flex: 1 0 100%;
+    justify-content: center;
+    margin: 0 0 0.9em !important;
+    max-width: 26em;
+}
+
+@supports selector(:has(*)) {
+    .layout-mobile .itemDetailPage:not(:has(.musicParentName)) .detailLogo:not(.hide) ~ * .itemName.parentNameLast {
+        clip-path: inset(50%);
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+    }
 }
 
 .criticReview {

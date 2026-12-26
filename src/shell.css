@@ -1,33 +1,87 @@
-/* Header, tabs, drawer and alphabet of the classic layouts */
+/* Header, tabs, drawer and alphabet of the classic layouts. The bar itself disappears:
+   its controls float over the page as solid islands, without any blur. */
 .skinHeader {
     color: var(--hadal-text);
 }
 
 .skinHeader-withBackground {
-    background-color: rgb(var(--hadal-bg));
-    background-image: none;
+    background-color: transparent;
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.92) 0%, rgba(var(--hadal-bg), 0.6) 55%, rgba(var(--hadal-bg), 0) 100%);
 }
 
 .skinHeader.semiTransparent {
-    background-color: transparent;
-    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.82) 0%, rgba(var(--hadal-bg), 0) 100%);
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.5) 0%, rgba(var(--hadal-bg), 0) 100%);
 }
 
 .pageTitle {
     font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.headerTop {
+    padding: 0.7em 0;
+}
+
+.headerLeft {
+    padding: 0 0.6em;
+}
+
+.headerRight {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+    margin: 0 0.8em;
+    padding: 0.1em 0.25em;
+}
+
+.headerRight .headerButton {
+    margin: 0 0.05em;
+}
+
+.headerLeft .headerButton {
+    background-color: var(--hadal-surface);
+    box-shadow: inset 0 0 0 1px var(--hadal-line);
+    margin: 0 0.2em;
+}
+
+.headerLeft .headerButton:focus-visible {
+    box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
+}
+
+.headerSelectedPlayer {
+    font-size: 0.9em;
+    margin: 0 0.5em;
+}
+
+.headerSelectedPlayer:empty {
+    margin: 0;
+}
+
+/* The tabs share one island, which keeps the width of its content. */
+.headerTabs .tabs-viewmenubar {
+    text-align: center;
+}
+
+.headerTabs .emby-tabs-slider {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+    display: inline-block;
+    margin: 0.25em 0.8em 0.5em;
+    padding: 0.25em;
 }
 
 .emby-tab-button {
     border-radius: 99px;
     color: var(--hadal-muted);
-    margin: 0.65em 0.15em;
-    padding: 0.8em 1.15em;
+    margin: 0 0.05em;
+    padding: 0.72em 1.25em;
     transition: background-color var(--hadal-speed), color var(--hadal-speed);
 }
 
 .emby-tab-button-active {
-    background: rgba(var(--hadal-accent), 0.16);
-    color: rgb(var(--hadal-accent));
+    background: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -36,7 +90,7 @@
     }
 
     .emby-tab-button-active:hover {
-        color: rgb(var(--hadal-accent));
+        color: var(--hadal-on-accent);
     }
 }
 
@@ -81,12 +135,12 @@
 }
 
 .navMenuOption-selected {
-    background: rgba(var(--hadal-accent), 0.16) !important;
-    color: rgb(var(--hadal-accent));
+    background: rgb(var(--hadal-accent)) !important;
+    color: var(--hadal-on-accent);
 }
 
 .alphaPickerButton {
-    border-radius: 6px;
+    border-radius: 50%;
     color: var(--hadal-muted);
 }
 
@@ -109,4 +163,12 @@
 
 .emby-scrollbuttons {
     color: var(--hadal-text);
+}
+
+[dir="ltr"] .mainDrawer {
+    border-radius: 0 var(--hadal-radius-panel) var(--hadal-radius-panel) 0;
+}
+
+[dir="rtl"] .mainDrawer {
+    border-radius: var(--hadal-radius-panel) 0 0 var(--hadal-radius-panel);
 }

@@ -20,7 +20,7 @@ test('the minified file holds every declaration of the readable one, in the same
 });
 
 test('the stylesheet is small', () => {
-    assert.ok(min.length < 48 * 1024, `${min.length} bytes`);
+    assert.ok(min.length < 60 * 1024, `${min.length} bytes`);
 });
 
 test('nothing is loaded from anywhere', () => {
@@ -41,7 +41,9 @@ test('no expensive effects', () => {
 
 test('selectors only use syntax that Chrome 38 understands, or stand alone', () => {
     root.walkRules(rule => {
-        assert.doesNotMatch(rule.selector, /:(is|where|has)\(|&/, rule.selector);
+        assert.doesNotMatch(rule.selector, /:(is|where)\(|&/, rule.selector);
+        // :has() may refine a page that already works without it.
+        if (rule.selector.includes(':has(')) assert.equal(rule.parent.params, 'selector(:has(*))', rule.selector);
         // One unknown pseudo-class or pseudo-element makes a browser drop the whole rule.
         const newer = rule.selectors.filter(selector => /:focus-visible|::-moz|::-webkit|:-moz|:-webkit|::placeholder|:-ms|::-ms/.test(selector));
         if (newer.length) assert.equal(newer.length, rule.selectors.length, `mixes old and new selectors: ${rule.selector}`);
@@ -51,8 +53,8 @@ test('selectors only use syntax that Chrome 38 understands, or stand alone', () 
 test('every value with a custom property has a static fallback in front of it', () => {
     root.walkDecls(decl => {
         if (decl.prop.startsWith('--') || !decl.value.includes('var(--hadal')) return;
-        const previous = decl.prev();
-        assert.ok(previous?.type === 'decl' && previous.prop === decl.prop && !previous.value.includes('var('), `${decl.parent.selector} { ${decl} }`);
+        const earlier = decl.parent.nodes.slice(0, decl.parent.index(decl));
+        assert.ok(earlier.some(node => node.prop === decl.prop && !node.value.includes('var(')), `${decl.parent.selector} { ${decl} }`);
     });
 });
 

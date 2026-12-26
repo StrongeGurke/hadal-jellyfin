@@ -2,7 +2,66 @@
    page opens, so it is kept short here and left out on televisions. The duration stays above
    zero because the web client waits for the end of the animation. */
 .backdropImageFadeIn {
-    animation-duration: 240ms;
+    animation-duration: 320ms;
+}
+
+/* Pages arrive softly. The page itself only fades, because a transform would take fixed
+   bars inside it along; what moves is the content. */
+@keyframes hadal-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes hadal-rise {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.layout-desktop .detailRibbon,
+.layout-desktop .detailLogo,
+.layout-mobile .detailRibbon,
+.layout-mobile .detailLogo,
+.layout-desktop .homeSectionsContainer > .verticalSection,
+.layout-mobile .homeSectionsContainer > .verticalSection {
+    animation: hadal-rise 520ms var(--hadal-ease) backwards;
+}
+
+.layout-desktop .detailPagePrimaryContent,
+.layout-mobile .detailPagePrimaryContent {
+    animation: hadal-rise 520ms 70ms var(--hadal-ease) backwards;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(2),
+.layout-mobile .homeSectionsContainer > .verticalSection:nth-child(2) {
+    animation-delay: 60ms;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(3),
+.layout-mobile .homeSectionsContainer > .verticalSection:nth-child(3) {
+    animation-delay: 120ms;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(n + 4),
+.layout-mobile .homeSectionsContainer > .verticalSection:nth-child(n + 4) {
+    animation-delay: 170ms;
+}
+
+/* React menus set their own durations; only the curve is shared with the other islands. */
+.MuiPopover-paper,
+.MuiMenu-paper {
+    transition-timing-function: var(--hadal-ease) !important;
 }
 
 .layout-tv .backdropImageFadeIn {

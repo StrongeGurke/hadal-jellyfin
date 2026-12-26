@@ -1,8 +1,8 @@
 # Hadal for Jellyfin
 
-A calm, fast dark theme for Jellyfin 10.11 and 12. One line of CSS, no plugin, no changes to your server files.
+A black, cinematic theme for Jellyfin 10.11 and 12: full-screen artwork, floating islands and soft motion. One line of CSS, no plugin, no changes to your server files.
 
-Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by Om Gupta. It keeps the idea of a near-black, content-first interface and rebuilds the stylesheet from scratch, so that it also runs well on televisions and weak devices.
+Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by Om Gupta. It keeps the idea of a dark, content-first interface and is written from scratch, so that it also runs well on televisions and weak devices.
 
 ![Details page of a film](docs/images/details.jpg)
 
@@ -10,7 +10,7 @@ Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by
 |---|---|
 | ![Home](docs/images/home.jpg) | ![Library](docs/images/library.jpg) |
 
-![Home, film, album and queue on a phone](docs/images/phone.jpg)
+![Home, film, album and a menu on a phone](docs/images/phone.jpg)
 
 ![Home on a television, with a clear focus ring](docs/images/tv.jpg)
 
@@ -29,10 +29,14 @@ Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by
 
 ## What it does
 
+- **Artwork first.** The page of a film or series is its picture, sharp and edge to edge, with the logo in place of the title and one clear play button. The interface itself is black and white, so all colour comes from your library.
+- **Islands instead of bars.** Navigation, tabs, menus, the music bar and the player controls float over the page as solid, rounded islands. On phones, menus rise from the bottom edge.
+- **Moves like an app.** Pages settle in, menus spring open and posters come towards the pointer. Only position, size and opacity are animated, and every animation ends.
+- **Looks native.** Text uses the typeface of the device, such as San Francisco, Segoe UI or Roboto.
 - **Covers both interfaces.** The classic and the modern interface of Jellyfin 12, and the classic and the experimental one of 10.11, look the same.
 - **Made for touch, mouse and remote.** Phones, tablets, ultrawide monitors and the ten-foot television layout each have their own rules. Keyboard and remote focus is always visible.
-- **Light.** 40 KB, or 7 KB compressed. No blur, no large shadows, no endless animations, no web fonts, no further downloads.
-- **Works in old browsers.** Each colour has a static fallback, and nothing depends on recent CSS features. Checked down to Chrome 56.
+- **Light.** 55 KB, or 10 KB compressed. No blur, no endless animations, no web fonts, no further downloads.
+- **Works in old browsers.** Each colour has a static fallback, and recent CSS features only add to a page that works without them. Checked down to Chrome 56.
 - **Translated.** The label of the play button comes from Jellyfin, so it appears in the user's language. Right-to-left languages are supported.
 - **Accessible.** Text colours reach WCAG AA on every surface, and `prefers-reduced-motion` is respected.
 - **Easy to recolour.** One line changes the accent. See [customisation](docs/customisation.md).
@@ -59,11 +63,10 @@ CPU time of the whole browser with backdrops switched on, in the television layo
 
 | | Jellyfin without a theme | Abyss 1.2.3 | Hadal |
 |---|---|---|---|
-| Open a library | 1660 ms | 2110 ms | **1300 ms** |
-| Open a series | 1830 ms | 2160 ms | **1650 ms** |
-| Scroll the home page, per frame | 19.9 ms | 29.1 ms | **17.3 ms** |
-| Scroll a library, per frame | 20.0 ms | 21.6 ms | **17.2 ms** |
-| Stylesheet, compressed | none | 14.1 KB | 7.1 KB |
+| Open a library | 1720 ms | 1910 ms | **1360 ms** |
+| Open a series | 1910 ms | 2230 ms | **1600 ms** |
+| Scroll the home page, per frame | **20.2 ms** | 28.4 ms | 21.0 ms |
+| Scroll a library, per frame | **20.5 ms** | 21.9 ms | 20.7 ms |
 
 Opening pages is faster than without a theme, because Hadal shortens a costly full-screen fade. While scrolling, differences to plain Jellyfin are within the noise. The method and the limits are described in [compatibility](docs/compatibility.md#speed).
 

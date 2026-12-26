@@ -6,34 +6,39 @@
  */
 :root {
     /* Accent, R, G, B. One value drives highlights, progress, focus and selection. */
-    --hadal-accent: 126, 205, 226;
-    /* Text and icons on top of the accent. */
-    --hadal-on-accent: #06141a;
+    --hadal-accent: 255, 255, 255;
+    /* Text and icons on top of the accent: black on light accents, white on dark ones. */
+    --hadal-on-accent: #000000;
 
     /* Page background, R, G, B. */
-    --hadal-bg: 9, 12, 17;
+    --hadal-bg: 0, 0, 0;
     /* Surfaces, from resting panels to hovered controls. */
-    --hadal-surface: #12171f;
-    --hadal-raised: #1b222d;
-    --hadal-high: #28313f;
-    --hadal-line: rgba(255, 255, 255, 0.09);
+    --hadal-surface: #101010;
+    --hadal-raised: #1a1a1b;
+    --hadal-high: #2a2a2c;
+    --hadal-line: rgba(255, 255, 255, 0.11);
 
-    --hadal-text: #edf1f6;
-    --hadal-muted: #a9b3c1;
-    --hadal-danger: #e5484d;
-    --hadal-star: #f3bd4e;
+    --hadal-text: #f5f5f7;
+    --hadal-muted: #a1a1a6;
+    --hadal-danger: #ff453a;
+    --hadal-star: #ffd60a;
 
-    /* Corners: artwork, controls, panels. */
-    --hadal-radius: 12px;
-    --hadal-radius-control: 10px;
-    --hadal-radius-panel: 16px;
+    /* Corners: artwork, rows and fields, islands. Bars and buttons are pills. */
+    --hadal-radius: 14px;
+    --hadal-radius-control: 14px;
+    --hadal-radius-panel: 28px;
 
     /* How much of the backdrop image is covered: 0 shows it fully, 1 hides it. */
-    --hadal-backdrop-top: 0.62;
+    --hadal-backdrop-top: 0.6;
     --hadal-backdrop-bottom: 0.96;
 
-    --hadal-font: "Noto Sans";
-    --hadal-speed: 140ms;
+    /* The system's own typeface comes first, so the interface looks native on each device. */
+    --hadal-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto;
+
+    /* Motion: small feedback, things that arrive, and islands that spring into place. */
+    --hadal-speed: 200ms;
+    --hadal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --hadal-spring: cubic-bezier(0.16, 1.2, 0.3, 1);
 }
 
 /* Jellyfin 12 and the experimental layout of 10.11 read these. The attribute selector
@@ -53,7 +58,7 @@ html[data-theme] {
     --jf-palette-secondary-mainChannel: 255 255 255;
     --jf-palette-background-default: rgb(var(--hadal-bg));
     --jf-palette-background-paper: var(--hadal-surface);
-    --jf-palette-background-paperChannel: 18 23 31;
+    --jf-palette-background-paperChannel: 16 16 16;
     --jf-palette-background-defaultImage: none;
     --jf-palette-text-primary: var(--hadal-text);
     --jf-palette-text-secondary: var(--hadal-muted);
@@ -86,23 +91,24 @@ html[data-theme] {
 }
 /* Page canvas, type and scrollbars */
 html {
-    background-color: rgb(9, 12, 17);
+    background-color: rgb(0, 0, 0);
     background-color: rgb(var(--hadal-bg));
     background-image: none;
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
-    accent-color: rgb(126, 205, 226);
+    accent-color: rgb(255, 255, 255);
     accent-color: rgb(var(--hadal-accent));
     color-scheme: dark;
 }
 
 body {
-    font-family: "Noto Sans", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-family: var(--hadal-font), "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif;
+    font-family: var(--hadal-font), "Noto Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 .backgroundContainer {
-    background-color: rgb(9, 12, 17);
+    background-color: rgb(0, 0, 0);
     background-color: rgb(var(--hadal-bg));
     background-image: none;
 }
@@ -111,7 +117,7 @@ body {
    full-screen blur, which would have to be computed again for every scrolled frame. */
 .backgroundContainer.withBackdrop {
     background-color: transparent;
-    background-image: linear-gradient(to bottom, rgba(9, 12, 17, 0.62) 0%, rgba(9, 12, 17, 0.86) 45%, rgba(9, 12, 17, 0.96) 100%);
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.86) 45%, rgba(0, 0, 0, 0.96) 100%);
     background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), var(--hadal-backdrop-top)) 0%, rgba(var(--hadal-bg), 0.86) 45%, rgba(var(--hadal-bg), var(--hadal-backdrop-bottom)) 100%);
 }
 
@@ -129,13 +135,14 @@ h1 {
 
 .sectionTitle,
 .pageTitle {
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
 }
 
 .sectionTitle-cards,
 .sectionTitleTextButton > .sectionTitle {
-    font-size: 1.3em;
+    font-size: 1.4em;
+    letter-spacing: -0.02em;
 }
 
 .cardText-secondary,
@@ -145,7 +152,7 @@ h1 {
 .nowPlayingBarSecondaryText,
 .programSecondaryTitle,
 .secondaryText {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
 }
 
@@ -153,18 +160,25 @@ h1 {
 .button-accent-flat,
 .metadataSidebarIcon,
 .upNextDialog-countdownText {
-    color: rgb(126, 205, 226);
+    color: rgb(255, 255, 255);
     color: rgb(var(--hadal-accent));
 }
 
-.button-accent-flat,
+.button-accent-flat {
+    color: rgb(255, 255, 255) !important;
+    color: rgb(var(--hadal-accent)) !important;
+}
+
+/* With a white accent, colour alone cannot tell "on" from "off". */
 .buttonActive {
-    color: rgb(126, 205, 226) !important;
+    background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(var(--hadal-accent), 0.2);
+    color: rgb(255, 255, 255) !important;
     color: rgb(var(--hadal-accent)) !important;
 }
 
 .starIcon {
-    color: #f3bd4e;
+    color: #ffd60a;
     color: var(--hadal-star);
 }
 
@@ -186,14 +200,17 @@ h1 {
 }
 
 ::selection {
-    background: rgba(126, 205, 226, 0.32);
+    background: rgba(255, 255, 255, 0.32);
     background: rgba(var(--hadal-accent), 0.32);
 }
 
 /* Buttons */
 .emby-button {
-    border-radius: 10px;
-    border-radius: var(--hadal-radius-control);
+    border-radius: 99px;
+}
+
+.button-link {
+    border-radius: 6px;
 }
 
 .fab,
@@ -204,27 +221,33 @@ h1 {
 a[data-role="button"],
 .fab,
 .raised {
-    background: #1b222d;
+    background: #1a1a1b;
     background: var(--hadal-raised);
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
 }
 
 .raised {
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11);
     box-shadow: inset 0 0 0 1px var(--hadal-line);
+    transition: background-color 200ms, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color var(--hadal-speed), transform var(--hadal-speed) var(--hadal-ease);
 }
 
 .button-submit {
-    background: rgb(126, 205, 226);
+    font-weight: 700;
+}
+
+.button-submit {
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
     box-shadow: none;
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
 }
 
 .button-delete {
-    background: #e5484d;
+    background: #ff453a;
     background: var(--hadal-danger);
     box-shadow: none;
     color: #fff;
@@ -232,15 +255,30 @@ a[data-role="button"],
 
 .fab:focus,
 .raised:focus {
-    background: #28313f;
+    background: #2a2a2c;
     background: var(--hadal-high);
 }
 
 .button-submit:focus {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
+}
+
+.raised:active,
+.paper-icon-button-light:active:not(:disabled) > .material-icons {
+    transform: scale(0.94);
+}
+
+.paper-icon-button-light {
+    transition: background-color 200ms, color 200ms;
+    transition: background-color var(--hadal-speed), color var(--hadal-speed);
+}
+
+.paper-icon-button-light > .material-icons {
+    transition: transform 200ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: transform var(--hadal-speed) var(--hadal-spring);
 }
 
 .paper-icon-button-light:active:not(:disabled) {
@@ -251,22 +289,22 @@ a[data-role="button"],
 @media (hover: hover) and (pointer: fine) {
     .fab:hover,
     .raised:hover {
-        background: #28313f;
+        background: #2a2a2c;
         background: var(--hadal-high);
     }
 
     .button-submit:hover {
-        background: rgba(126, 205, 226, 0.86);
+        background: rgba(255, 255, 255, 0.86);
         background: rgba(var(--hadal-accent), 0.86);
     }
 
     .button-delete:hover {
-        background: #e5484d;
+        background: #ff453a;
         background: var(--hadal-danger);
     }
 
     .button-flat:hover {
-        color: rgb(126, 205, 226);
+        color: rgb(255, 255, 255);
         color: rgb(var(--hadal-accent));
     }
 
@@ -279,50 +317,53 @@ a[data-role="button"],
 /* A visible keyboard focus. The web client removes every outline, so this uses a ring.
    Kept in rules of their own: older browsers drop a whole rule with an unknown selector. */
 .emby-button:focus-visible {
-    box-shadow: 0 0 0 2px rgb(9, 12, 17), 0 0 0 4px rgb(126, 205, 226);
+    box-shadow: 0 0 0 2px rgb(0, 0, 0), 0 0 0 4px rgb(255, 255, 255);
     box-shadow: 0 0 0 2px rgb(var(--hadal-bg)), 0 0 0 4px rgb(var(--hadal-accent));
 }
 
 .alphaPickerButton:focus-visible {
-    box-shadow: inset 0 0 0 2px rgb(126, 205, 226);
+    box-shadow: inset 0 0 0 2px rgb(255, 255, 255);
     box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
 }
 
 .cardImageContainer:focus-visible {
-    box-shadow: inset 0 0 0 3px rgb(126, 205, 226);
+    box-shadow: inset 0 0 0 3px rgb(255, 255, 255);
     box-shadow: inset 0 0 0 3px rgb(var(--hadal-accent));
 }
 
 .paper-icon-button-light:focus-visible {
-    box-shadow: inset 0 0 0 2px rgb(126, 205, 226);
+    box-shadow: inset 0 0 0 2px rgb(255, 255, 255);
     box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
 }
 
 .emby-button.show-focus:focus {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
 }
 
 .paper-icon-button-light.show-focus:focus {
-    color: rgb(126, 205, 226);
+    color: rgb(255, 255, 255);
     color: rgb(var(--hadal-accent));
 }
 
 .ratingbutton-icon-withrating {
-    color: #e5484d;
+    color: #ff453a;
     color: var(--hadal-danger);
 }
 
 .playstatebutton-icon-played {
-    color: rgb(126, 205, 226);
-    color: rgb(var(--hadal-accent));
+    background-color: rgb(255, 255, 255);
+    background-color: rgb(var(--hadal-accent));
+    border-radius: 50%;
+    color: #000000;
+    color: var(--hadal-on-accent);
 }
 
 .downloadbutton-icon-complete,
 .downloadbutton-icon-on {
-    color: rgb(126, 205, 226);
+    color: rgb(255, 255, 255);
     color: rgb(var(--hadal-accent));
 }
 
@@ -332,83 +373,144 @@ a[data-role="button"],
 .mdl-spinner__layer-3,
 .mdl-spinner__layer-4,
 .progressring-spiner {
-    border-color: rgb(126, 205, 226);
+    border-color: rgb(255, 255, 255);
     border-color: rgb(var(--hadal-accent));
 }
 
 .infoBanner {
-    background: #1b222d;
+    background: #1a1a1b;
     background: var(--hadal-raised);
-    border-radius: 10px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius-control);
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
 }
 
-/* Header, tabs, drawer and alphabet of the classic layouts */
+/* Header, tabs, drawer and alphabet of the classic layouts. The bar itself disappears:
+   its controls float over the page as solid islands, without any blur. */
 .skinHeader {
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
 }
 
 .skinHeader-withBackground {
-    background-color: rgb(9, 12, 17);
-    background-color: rgb(var(--hadal-bg));
-    background-image: none;
+    background-color: transparent;
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%);
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.92) 0%, rgba(var(--hadal-bg), 0.6) 55%, rgba(var(--hadal-bg), 0) 100%);
 }
 
 .skinHeader.semiTransparent {
-    background-color: transparent;
-    background-image: linear-gradient(to bottom, rgba(9, 12, 17, 0.82) 0%, rgba(9, 12, 17, 0) 100%);
-    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.82) 0%, rgba(var(--hadal-bg), 0) 100%);
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%);
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.5) 0%, rgba(var(--hadal-bg), 0) 100%);
 }
 
 .pageTitle {
     font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.headerTop {
+    padding: 0.7em 0;
+}
+
+.headerLeft {
+    padding: 0 0.6em;
+}
+
+.headerRight {
+    background-color: #101010;
+    background-color: var(--hadal-surface);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+    margin: 0 0.8em;
+    padding: 0.1em 0.25em;
+}
+
+.headerRight .headerButton {
+    margin: 0 0.05em;
+}
+
+.headerLeft .headerButton {
+    background-color: #101010;
+    background-color: var(--hadal-surface);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11);
+    box-shadow: inset 0 0 0 1px var(--hadal-line);
+    margin: 0 0.2em;
+}
+
+.headerLeft .headerButton:focus-visible {
+    box-shadow: inset 0 0 0 2px rgb(255, 255, 255);
+    box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
+}
+
+.headerSelectedPlayer {
+    font-size: 0.9em;
+    margin: 0 0.5em;
+}
+
+.headerSelectedPlayer:empty {
+    margin: 0;
+}
+
+/* The tabs share one island, which keeps the width of its content. */
+.headerTabs .tabs-viewmenubar {
+    text-align: center;
+}
+
+.headerTabs .emby-tabs-slider {
+    background-color: #101010;
+    background-color: var(--hadal-surface);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+    display: inline-block;
+    margin: 0.25em 0.8em 0.5em;
+    padding: 0.25em;
 }
 
 .emby-tab-button {
     border-radius: 99px;
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
-    margin: 0.65em 0.15em;
-    padding: 0.8em 1.15em;
-    transition: background-color 140ms, color 140ms;
+    margin: 0 0.05em;
+    padding: 0.72em 1.25em;
+    transition: background-color 200ms, color 200ms;
     transition: background-color var(--hadal-speed), color var(--hadal-speed);
 }
 
 .emby-tab-button-active {
-    background: rgba(126, 205, 226, 0.16);
-    background: rgba(var(--hadal-accent), 0.16);
-    color: rgb(126, 205, 226);
-    color: rgb(var(--hadal-accent));
+    background: rgb(255, 255, 255);
+    background: rgb(var(--hadal-accent));
+    color: #000000;
+    color: var(--hadal-on-accent);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .emby-tab-button:hover {
-        color: #edf1f6;
+        color: #f5f5f7;
         color: var(--hadal-text);
     }
 
     .emby-tab-button-active:hover {
-        color: rgb(126, 205, 226);
-        color: rgb(var(--hadal-accent));
+        color: #000000;
+        color: var(--hadal-on-accent);
     }
 }
 
 .emby-tab-button:focus-visible {
-    box-shadow: inset 0 0 0 2px rgb(126, 205, 226);
+    box-shadow: inset 0 0 0 2px rgb(255, 255, 255);
     box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
 }
 
 .mainDrawer,
 .drawer-open {
-    background-color: #12171f;
+    background-color: #101010;
     background-color: var(--hadal-surface);
 }
 
 .drawer-open {
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11);
     box-shadow: 0 0 0 1px var(--hadal-line);
 }
 
@@ -417,14 +519,14 @@ a[data-role="button"],
 }
 
 .sidebarHeader {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
     font-size: 0.84em;
     font-weight: 700;
 }
 
 .navMenuOption {
-    border-radius: 10px !important;
+    border-radius: 14px !important;
     border-radius: var(--hadal-radius-control) !important;
     margin: 0.1em 0.7em !important;
 }
@@ -442,98 +544,188 @@ a[data-role="button"],
 }
 
 .navMenuOption-selected {
-    background: rgba(126, 205, 226, 0.16) !important;
-    background: rgba(var(--hadal-accent), 0.16) !important;
-    color: rgb(126, 205, 226);
-    color: rgb(var(--hadal-accent));
+    background: rgb(255, 255, 255) !important;
+    background: rgb(var(--hadal-accent)) !important;
+    color: #000000;
+    color: var(--hadal-on-accent);
 }
 
 .alphaPickerButton {
-    border-radius: 6px;
-    color: #a9b3c1;
+    border-radius: 50%;
+    color: #a1a1a6;
     color: var(--hadal-muted);
 }
 
 .alphaPickerButton-selected {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .alphaPickerButton:hover {
-        background-color: rgb(126, 205, 226);
+        background-color: rgb(255, 255, 255);
         background-color: rgb(var(--hadal-accent));
-        color: #06141a;
+        color: #000000;
         color: var(--hadal-on-accent);
     }
 }
 
 .alphaPickerButton-tv:focus {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
-    color: #06141a !important;
+    color: #000000 !important;
     color: var(--hadal-on-accent) !important;
 }
 
 .emby-scrollbuttons {
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
+}
+
+[dir="ltr"] .mainDrawer {
+    border-radius: 0 28px 28px 0;
+    border-radius: 0 var(--hadal-radius-panel) var(--hadal-radius-panel) 0;
+}
+
+[dir="rtl"] .mainDrawer {
+    border-radius: 28px 0 0 28px;
+    border-radius: var(--hadal-radius-panel) 0 0 var(--hadal-radius-panel);
 }
 
 /* The React interface: "Modern" in Jellyfin 12, "Experimental" in 10.11. Only stable
    component classes are used, never the generated css-* names. */
-.MuiAppBar-root {
+.MuiAppBar-root,
+.MuiAppBar-root.MuiAppBar-colorDefault {
+    background-color: transparent;
     background-image: none;
+    border: 0;
     box-shadow: none;
-    transition: background-color 140ms;
-    transition: background-color var(--hadal-speed);
 }
 
+/* The colour changes as soon as the page is scrolled. */
 .MuiAppBar-root.MuiAppBar-colorDefault {
-    background-color: rgb(9, 12, 17);
-    background-color: rgb(var(--hadal-bg));
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-    border-bottom: 1px solid var(--hadal-line);
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%);
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.92) 0%, rgba(var(--hadal-bg), 0.6) 55%, rgba(var(--hadal-bg), 0) 100%);
+}
+
+/* Jellyfin measures this bar without its padding, so the distance is a margin inside. */
+.MuiAppBar-root > .MuiToolbar-root:first-child {
+    margin-top: 10px;
+}
+
+.MuiAppBar-root > .MuiToolbar-root:last-child {
+    margin-bottom: 8px;
+}
+
+/* Jellyfin 12 puts a spacer behind the bar and follows its height. The experimental layout of
+   10.11 counts on 48 pixels, so its pages need the distance themselves. */
+.MuiAppBar-root ~ main .libraryPage:not(.itemDetailPage) {
+    padding-top: 4.6rem !important;
+}
+
+.MuiAppBar-root + div[aria-hidden] ~ main .libraryPage:not(.itemDetailPage) {
+    padding-top: 0 !important;
+}
+
+.layout-mobile .MuiAppBar-root + div[aria-hidden] ~ main .itemBackdrop {
+    margin-top: -66px !important;
+}
+
+.layout-mobile .MuiAppBar-root + div[aria-hidden] ~ main .detailLogo {
+    margin-top: -66px;
+}
+
+.layout-mobile .itemBackdrop::before {
+    background: none !important;
+}
+
+/* Navigation: one island with the current view as a pill */
+.MuiAppBar-root .MuiToolbar-root:first-child > .MuiStack-root {
+    background-color: #101010;
+    background-color: var(--hadal-surface);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+    padding: 3px;
 }
 
 .MuiAppBar-root .MuiStack-root > .MuiButton-text {
     border-radius: 99px;
-    padding: 0.4em 0.9em;
+    padding: 0.4em 1em;
+    transition: background-color 200ms, color 200ms;
+    transition: background-color var(--hadal-speed), color var(--hadal-speed);
     white-space: nowrap;
 }
 
 .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorInherit {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
 }
 
 .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary {
-    background-color: rgba(126, 205, 226, 0.16);
-    background-color: rgba(var(--hadal-accent), 0.16);
-    color: rgb(126, 205, 226);
-    color: rgb(var(--hadal-accent));
+    background-color: rgb(255, 255, 255);
+    background-color: rgb(var(--hadal-accent));
+    color: #000000;
+    color: var(--hadal-on-accent);
 }
 
 .MuiAppBar-root .MuiStack-root > .MuiButton-text:first-child {
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
     font-weight: 700;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorInherit:hover {
-        background-color: rgba(255, 255, 255, 0.08);
-        color: #edf1f6;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #f5f5f7;
         color: var(--hadal-text);
     }
 }
 
+/* Everything beside it is a round button of its own. */
+.MuiAppBar-root .MuiToolbar-root:first-child .MuiIconButton-root {
+    background-color: #101010;
+    background-color: var(--hadal-surface);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border: 1px solid var(--hadal-line);
+    height: 44px;
+    margin: 0 3px;
+    padding: 0;
+    width: 44px;
+}
+
+/* The row of a library: its name, the count and groups of tools */
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
+    margin-top: 6px;
+}
+
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-text,
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text {
+    background-color: #101010;
+    background-color: var(--hadal-surface);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border: 1px solid var(--hadal-line);
+    border-radius: 99px;
+}
+
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text {
+    padding: 0.2em 0.9em;
+}
+
+.MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root > .MuiButton-text .MuiTypography-root {
+    font-size: 1.2rem;
+}
+
+.MuiAppBar-root .MuiButtonGroup-text .MuiButtonGroup-grouped {
+    border-color: transparent;
+}
+
 .MuiButton-root,
 .MuiButtonGroup-root {
-    border-radius: 10px;
-    border-radius: var(--hadal-radius-control);
+    border-radius: 99px;
     box-shadow: none;
 }
 
@@ -556,50 +748,50 @@ a[data-role="button"],
 }
 
 .MuiChip-root {
-    background-color: #1b222d;
+    background-color: #1a1a1b;
     background-color: var(--hadal-raised);
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
 }
 
 .MuiAvatar-colorDefault {
-    background-color: rgb(126, 205, 226);
-    background-color: rgb(var(--hadal-accent));
-    color: #06141a;
-    color: var(--hadal-on-accent);
+    background-color: #2a2a2c;
+    background-color: var(--hadal-high);
+    color: #f5f5f7;
+    color: var(--hadal-text);
 }
 
 .MuiMenu-paper,
 .MuiPopover-paper,
 .MuiDialog-paper,
 .MuiAutocomplete-paper {
-    background-color: #1b222d;
-    background-color: var(--hadal-raised);
+    background-color: #101010;
+    background-color: var(--hadal-surface);
     background-image: none;
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     border: 1px solid var(--hadal-line);
-    border-radius: 16px;
+    border-radius: 28px;
     border-radius: var(--hadal-radius-panel);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
 }
 
 .MuiMenu-paper .MuiMenuItem-root {
-    border-radius: 10px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius-control);
     margin: 1px 6px;
 }
 
 .MuiMenuItem-root.Mui-selected,
 .MuiListItemButton-root.Mui-selected {
-    background-color: rgba(126, 205, 226, 0.16);
+    background-color: rgba(255, 255, 255, 0.16);
     background-color: rgba(var(--hadal-accent), 0.16);
-    color: rgb(126, 205, 226);
+    color: rgb(255, 255, 255);
     color: rgb(var(--hadal-accent));
 }
 
 .MuiMenuItem-root.Mui-selected:hover,
 .MuiListItemButton-root.Mui-selected:hover {
-    background-color: rgba(126, 205, 226, 0.22);
+    background-color: rgba(255, 255, 255, 0.22);
     background-color: rgba(var(--hadal-accent), 0.22);
 }
 
@@ -608,13 +800,13 @@ a[data-role="button"],
 }
 
 .MuiDrawer-paper {
-    background-color: #12171f;
+    background-color: #101010;
     background-color: var(--hadal-surface);
     background-image: none;
 }
 
 .MuiDrawer-paper .MuiListItemButton-root {
-    border-radius: 10px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius-control);
     margin: 1px 8px;
 }
@@ -624,9 +816,9 @@ a[data-role="button"],
 }
 
 .MuiFilledInput-root {
-    border-radius: 10px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius-control);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11);
     box-shadow: inset 0 0 0 1px var(--hadal-line);
     overflow: hidden;
 }
@@ -636,15 +828,15 @@ a[data-role="button"],
 }
 
 .MuiFilledInput-root.Mui-focused {
-    box-shadow: inset 0 0 0 1px rgb(126, 205, 226);
+    box-shadow: inset 0 0 0 1px rgb(255, 255, 255);
     box-shadow: inset 0 0 0 1px rgb(var(--hadal-accent));
 }
 
 .MuiTooltip-tooltip {
-    background-color: #28313f;
+    background-color: #2a2a2c;
     background-color: var(--hadal-high);
     border-radius: 8px;
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
 }
 
@@ -654,10 +846,22 @@ a[data-role="button"],
     box-shadow: none;
 }
 
+/* A white thumb would vanish on a white track, so the track carries the state. */
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+    background-color: rgb(255, 255, 255);
+    background-color: rgb(var(--hadal-accent));
+    opacity: 1;
+}
+
+.MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb {
+    background-color: #000000;
+    background-color: var(--hadal-on-accent);
+}
+
 .MuiSwitch-switchBase.Mui-checked,
 .MuiCheckbox-root.Mui-checked,
 .MuiRadio-root.Mui-checked {
-    color: rgb(126, 205, 226);
+    color: rgb(255, 255, 255);
     color: rgb(var(--hadal-accent));
 }
 
@@ -668,21 +872,21 @@ a[data-role="button"],
 }
 
 .alphaPicker-fixed-right .MuiToggleButton-root {
-    border-radius: 6px;
-    color: #a9b3c1;
+    border-radius: 50%;
+    color: #a1a1a6;
     color: var(--hadal-muted);
 }
 
 .alphaPicker-fixed-right .MuiToggleButton-root:hover,
 .alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
 }
 
 .MuiButtonBase-root.Mui-focusVisible {
-    box-shadow: inset 0 0 0 2px rgb(126, 205, 226);
+    box-shadow: inset 0 0 0 2px rgb(255, 255, 255);
     box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
 }
 
@@ -694,6 +898,11 @@ a[data-role="button"],
     letter-spacing: -0.01em;
 }
 
+[dir="ltr"] .MuiDrawer-paperAnchorLeft {
+    border-radius: 0 28px 28px 0;
+    border-radius: 0 var(--hadal-radius-panel) var(--hadal-radius-panel) 0;
+}
+
 /* Posters, thumbnails and everything drawn on top of them */
 .cardBox:not(.visualCardBox) .cardPadder,
 .cardBox:not(.visualCardBox) .cardScalable,
@@ -702,12 +911,12 @@ a[data-role="button"],
 .cardOverlayContainer,
 .blurhash-canvas,
 .itemDetailImage {
-    border-radius: 12px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius);
 }
 
 .cardBox:not(.visualCardBox) .cardPadder {
-    background-color: #12171f;
+    background-color: #101010;
     background-color: var(--hadal-surface);
     box-shadow: none;
 }
@@ -718,9 +927,9 @@ a[data-role="button"],
 }
 
 .visualCardBox {
-    background-color: #12171f;
+    background-color: #101010;
     background-color: var(--hadal-surface);
-    border-radius: 12px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius);
 }
 
@@ -734,16 +943,16 @@ a[data-role="button"],
 }
 
 .chapterCardImageContainer {
-    border-radius: 12px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius);
 }
 
 /* A hairline separates dark artwork from the dark page without a blurred shadow. */
 .cardBox:not(.visualCardBox) .cardScalable::after {
-    border-radius: 12px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius);
     bottom: 0;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11);
     box-shadow: inset 0 0 0 1px var(--hadal-line);
     content: "";
     left: 0;
@@ -756,25 +965,35 @@ a[data-role="button"],
 
 @media (hover: hover) and (pointer: fine) {
     .card-hoverable:hover .cardBox:not(.visualCardBox) .cardScalable::after {
-        box-shadow: inset 0 0 0 2px rgb(126, 205, 226);
-        box-shadow: inset 0 0 0 2px rgb(var(--hadal-accent));
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+    }
+
+    /* Artwork comes towards the pointer. Only a transform changes, so nothing is laid out
+       or painted again. */
+    .layout-desktop .card-hoverable .cardBox {
+        transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 380ms var(--hadal-ease);
+    }
+
+    .layout-desktop .card-hoverable:hover .cardBox {
+        transform: scale(1.035);
     }
 }
 
 .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable::after {
-    box-shadow: inset 0 0 0 3px rgb(126, 205, 226);
+    box-shadow: inset 0 0 0 3px rgb(255, 255, 255);
     box-shadow: inset 0 0 0 3px rgb(var(--hadal-accent));
 }
 
 .card:focus .cardBox.visualCardBox,
 .card:focus .cardBox:not(.visualCardBox) .cardScalable {
-    border-color: rgb(126, 205, 226) !important;
+    border-color: rgb(255, 255, 255) !important;
     border-color: rgb(var(--hadal-accent)) !important;
 }
 
 .card.show-focus:not(.show-animation) .cardBox.visualCardBox,
 .card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable {
-    border-radius: calc(12px + 0.5em);
+    border-radius: calc(14px + 0.5em);
     border-radius: calc(var(--hadal-radius) + 0.5em);
 }
 
@@ -784,15 +1003,15 @@ a[data-role="button"],
 .defaultCardBackground4,
 .defaultCardBackground5,
 .textCardImageContainer {
-    background-color: #1b222d;
+    background-color: #1a1a1b;
     background-color: var(--hadal-raised);
-    color: rgba(126, 205, 226, 0.85);
-    color: rgba(var(--hadal-accent), 0.85);
+    color: rgba(255, 255, 255, 0.7);
+    color: rgba(var(--hadal-accent), 0.7);
 }
 
 .defaultCardBackground2,
 .defaultCardBackground4 {
-    background-color: #28313f;
+    background-color: #2a2a2c;
     background-color: var(--hadal-high);
 }
 
@@ -828,15 +1047,20 @@ a[data-role="button"],
 }
 
 .cardText-first {
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
-    font-weight: 700;
-    padding-top: 0.5em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding-top: 0.6em;
+}
+
+.cardText-secondary {
+    font-size: 0.86em;
 }
 
 /* Progress floats inside the artwork, in the classic and in the React cards alike. */
 .innerCardFooterClear {
-    border-radius: 0 0 12px 12px;
+    border-radius: 0 0 14px 14px;
     border-radius: 0 0 var(--hadal-radius) var(--hadal-radius);
 }
 
@@ -852,13 +1076,13 @@ a[data-role="button"],
 }
 
 .itemProgressBarForeground {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
     border-radius: 99px;
 }
 
 .itemProgressBarForeground-recording {
-    background-color: #e5484d;
+    background-color: #ff453a;
     background-color: var(--hadal-danger);
 }
 
@@ -873,7 +1097,7 @@ a[data-role="button"],
 }
 
 .itemLinearProgress .MuiLinearProgress-bar {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
     border-radius: 99px;
 }
@@ -895,10 +1119,10 @@ a[data-role="button"],
 .fullSyncIndicator,
 .mediaSourceIndicator,
 .playedIndicator {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
     box-shadow: none;
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
     font-weight: 700;
 }
@@ -910,45 +1134,43 @@ a[data-role="button"],
 }
 
 .videoIndicator {
-    background: rgba(9, 12, 17, 0.8);
+    background: rgba(0, 0, 0, 0.8);
     background: rgba(var(--hadal-bg), 0.8);
     box-shadow: none;
 }
 
 .missingIndicator,
 .unairedIndicator {
-    background: #e5484d;
+    background: #ff453a;
     background: var(--hadal-danger);
 }
 
 /* Hover controls */
 .cardOverlayContainer {
-    background: rgba(9, 12, 17, 0.62);
-    background: rgba(var(--hadal-bg), 0.62);
-    transition: opacity 140ms;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.12) 100%);
+    transition: opacity 200ms;
     transition: opacity var(--hadal-speed);
 }
 
 .cardOverlayContainer > .cardOverlayFab-primary {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
 }
 
 .cardOverlayContainer > .cardOverlayFab-primary:hover {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
-    transform: scale(1.08);
-    transition: transform 140ms;
-    transition: transform var(--hadal-speed);
+    transform: scale(1.1);
+    transition: transform 260ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: transform 260ms var(--hadal-spring);
 }
 
 .cardOverlayButtonIcon {
-    background-color: rgba(9, 12, 17, 0.78) !important;
-    background-color: rgba(var(--hadal-bg), 0.78) !important;
+    background-color: rgba(48, 48, 50, 0.85) !important;
 }
 
 .cardOverlayButtonIcon-hover {
@@ -956,34 +1178,61 @@ a[data-role="button"],
 }
 
 .itemSelectionPanel {
-    border-color: rgb(126, 205, 226);
+    border-color: rgb(255, 255, 255);
     border-color: rgb(var(--hadal-accent));
-    border-radius: 12px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius);
 }
 
 .selectionCommandsPanel {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
-    color: #06141a !important;
+    color: #000000 !important;
     color: var(--hadal-on-accent) !important;
 }
 
+/* Home: what you are watching gets the room, the libraries are only doors. */
+@media (min-width: 62.5em) {
+    .layout-desktop .homeSectionsContainer .overflowBackdropCard {
+        width: 27vw;
+    }
+
+    .layout-desktop .homeSectionsContainer .overflowBackdropCard[data-type="CollectionFolder"],
+    .layout-desktop .homeSectionsContainer .overflowBackdropCard[data-type="UserView"] {
+        width: 15.4vw;
+    }
+}
+
+@media (max-width: 40em) {
+    .layout-mobile .homeSectionsContainer .overflowBackdropCard[data-type="CollectionFolder"],
+    .layout-mobile .homeSectionsContainer .overflowBackdropCard[data-type="UserView"] {
+        width: 42vw;
+    }
+
+    .layout-mobile .homeSectionsContainer .overflowBackdropCard[data-type="Episode"],
+    .layout-mobile .homeSectionsContainer .overflowBackdropCard[data-type="Movie"] {
+        width: 80vw;
+    }
+}
+
+/* On small posters a permanent play button hides the title. A tap opens the page with it. */
+.layout-mobile .portraitCard .cardOverlayButton,
+.layout-mobile .overflowPortraitCard .cardOverlayButton {
+    display: none;
+}
 /* Track lists, episode lists, queues and tables */
 .listItem {
-    border-radius: 10px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius-control);
 }
 
 .listItem-border {
-    border-color: rgba(255, 255, 255, 0.09) !important;
-    border-color: var(--hadal-line) !important;
-    border-radius: 0;
+    border-color: transparent !important;
 }
 
 .listItem:focus {
     background: rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius-control);
 }
 
@@ -994,7 +1243,7 @@ a[data-role="button"],
 }
 
 .listItem-indexnumberleft {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
     font-variant-numeric: tabular-nums;
 }
@@ -1005,20 +1254,20 @@ a[data-role="button"],
 }
 
 .listItemImage-large {
-    border-radius: 12px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius);
 }
 
 .listItemImageButton {
-    background: rgba(9, 12, 17, 0.7);
+    background: rgba(0, 0, 0, 0.7);
     background: rgba(var(--hadal-bg), 0.7);
     color: #fff;
 }
 
 .listItemImageButton:hover {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
     transform: none;
 }
@@ -1028,16 +1277,16 @@ a[data-role="button"],
 }
 
 .listItemIcon:not(.listItemIcon-transparent) {
-    background-color: rgba(126, 205, 226, 0.16);
-    background-color: rgba(var(--hadal-accent), 0.16);
-    color: rgb(126, 205, 226);
+    background-color: #2a2a2c;
+    background-color: var(--hadal-high);
+    color: rgb(255, 255, 255);
     color: rgb(var(--hadal-accent));
 }
 
 .paperList {
-    background-color: #12171f;
+    background-color: #101010;
     background-color: var(--hadal-surface);
-    border-radius: 16px;
+    border-radius: 28px;
     border-radius: var(--hadal-radius-panel);
     overflow: hidden;
 }
@@ -1049,7 +1298,7 @@ a[data-role="button"],
 .mediaInfoText {
     background: rgba(255, 255, 255, 0.12);
     border-radius: 6px;
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
 }
 
@@ -1066,19 +1315,6 @@ a[data-role="button"],
     background-position: center 25%;
 }
 
-/* The element is empty where the page backdrop already covers the screen. */
-.itemBackdrop[style*="url"]::after {
-    background-image: linear-gradient(to bottom, rgba(9, 12, 17, 0.25) 0%, rgba(9, 12, 17, 0.1) 35%, rgb(9, 12, 17) 100%);
-    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.25) 0%, rgba(var(--hadal-bg), 0.1) 35%, rgb(var(--hadal-bg)) 100%);
-    bottom: -1px;
-    content: "";
-    left: 0;
-    pointer-events: none;
-    position: absolute;
-    right: 0;
-    top: 0;
-}
-
 .detailRibbon {
     background: transparent;
 }
@@ -1090,19 +1326,15 @@ a[data-role="button"],
 }
 
 .itemDetailImage {
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11);
     box-shadow: 0 0 0 1px var(--hadal-line);
 }
 
 .nameContainer .itemName,
 .nameContainer .parentName {
     font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-}
-
-.nameContainer .itemName,
-.nameContainer .parentName {
+    letter-spacing: -0.025em;
+    line-height: 1.12;
     text-align: left;
     text-align: start;
 }
@@ -1112,40 +1344,18 @@ a[data-role="button"],
 }
 
 .itemMiscInfo {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
+    font-weight: 500;
 }
 
 .mediaInfoOfficialRating {
-    border-color: rgba(255, 255, 255, 0.3);
-    border-radius: 6px;
+    border-color: rgba(255, 255, 255, 0.4);
+    border-radius: 5px;
 }
 
-.detailLogo {
-    background-position: left bottom;
-    height: 15vh;
-    top: calc(24vh - 7.2em);
-}
-
-[dir="ltr"] .detailLogo {
-    left: 32.45vw;
-    right: auto;
-}
-
-[dir="rtl"] .detailLogo {
-    background-position: right bottom;
-    left: auto;
-    right: 32.45vw;
-}
-
-@media (max-height: 40em) {
-    .detailLogo {
-        display: none;
-    }
-}
-
-/* Title, facts and actions stack in reading order instead of sharing one strip. It has to
-   be a plain block: a flex container would be pushed aside by the floating poster. */
+/* Without a picture, title, facts and actions stack beside the poster. It has to be a plain
+   block: a flex container would be pushed aside by the floating poster. */
 .layout-desktop .detailRibbon {
     /* On a block, anything but "normal" would bring that containing behaviour back. */
     align-content: normal;
@@ -1154,16 +1364,29 @@ a[data-role="button"],
     min-height: 7.2em;
 }
 
+/* The empty picture above would only push everything down; poster and title start level. */
+.layout-desktop .itemBackdrop {
+    height: 14em;
+}
+
+.layout-desktop .detailImageContainer .card {
+    margin-bottom: -7.2em;
+    top: -7.2em;
+}
+
 .layout-desktop .nameContainer .itemName {
-    font-size: 2.3em;
-    margin: 0 0 0.2em;
+    font-size: 2.6em;
+    margin: 0 0 0.25em;
     overflow: visible;
     white-space: normal;
 }
 
+.nameContainer .itemName.originalTitle,
+.nameContainer .itemName.subtitle,
 .layout-desktop .nameContainer .itemName.originalTitle,
 .layout-desktop .nameContainer .itemName.subtitle {
-    font-size: 1.2em;
+    font-size: 1.25em;
+    letter-spacing: -0.01em;
     margin-left: 0;
     margin-right: 0;
     padding-left: 0;
@@ -1171,7 +1394,183 @@ a[data-role="button"],
 }
 
 .layout-desktop .mainDetailButtons {
-    margin: 0.5em 0 0;
+    margin: 0.9em 0 0;
+}
+
+/*
+ * The cinematic page. On wide screens Jellyfin puts the picture of an item behind the page
+ * and marks that with "withBackdrop"; sibling selectors are enough to follow it. The picture
+ * stays sharp and still, while the page slides over it on a gradient into the background.
+ */
+.withBackdrop ~ * .itemBackdrop {
+    display: none;
+}
+
+.withBackdrop ~ * .detailLogo {
+    background-position: left bottom;
+    display: block;
+    height: 17vh;
+    left: auto;
+    margin: 0 3.3%;
+    max-width: 30em;
+    position: relative;
+    right: auto;
+    top: 35vh;
+    width: 34vw;
+}
+
+[dir="rtl"] .withBackdrop ~ * .detailLogo {
+    background-position: right bottom;
+}
+
+.withBackdrop ~ * .detailPageWrapperContainer {
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 8vh, rgba(0, 0, 0, 0.42) 34vh, rgba(0, 0, 0, 0.86) 54vh, rgb(0, 0, 0) 74vh);
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0) 8vh, rgba(var(--hadal-bg), 0.42) 34vh, rgba(var(--hadal-bg), 0.86) 54vh, rgb(var(--hadal-bg)) 74vh);
+    box-sizing: border-box;
+    margin-top: 0;
+    padding-top: 44vh;
+}
+
+.withBackdrop ~ * .detailLogo:not(.hide) ~ .detailPageWrapperContainer {
+    padding-top: 37.5vh;
+}
+
+.withBackdrop ~ * .detailRibbon {
+    display: block;
+    margin: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 4px 3.3% !important;
+}
+
+.withBackdrop ~ * .nameContainer .itemName.parentNameLast,
+.withBackdrop ~ * .nameContainer h1.parentName {
+    font-size: 3.6em;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin: 0 0 0.25em;
+    max-width: 16em;
+}
+
+/* Where the logo of a series is shown, its name turns into a small link above the episode. */
+.withBackdrop ~ * .detailLogo:not(.hide) ~ * .nameContainer h1.parentName {
+    color: #a1a1a6;
+    color: var(--hadal-muted);
+    font-size: 1.05em;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin: 0 0 0.35em;
+}
+
+.withBackdrop ~ * .nameContainer h1.parentName ~ .itemName.subtitle {
+    font-size: 1.7em;
+    margin-bottom: 0.4em;
+}
+
+/* Only covers remain, as they belong to the music. A poster would repeat the picture. */
+.withBackdrop ~ * .detailImageContainer .card {
+    display: none;
+}
+
+.withBackdrop ~ * .detailImageContainer .card.squareCard {
+    display: block;
+    margin: 0 0 1.5em 3.3%;
+    max-width: none;
+    left: auto;
+    right: auto;
+    top: 0;
+    width: 15em;
+}
+
+[dir="rtl"] .withBackdrop ~ * .detailImageContainer .card.squareCard {
+    margin: 0 3.3% 1.5em 0;
+}
+
+.withBackdrop ~ * .detailPagePrimaryContent {
+    clear: both;
+    padding-left: 3.3% !important;
+    padding-right: 3.3% !important;
+}
+
+/* Jellyfin 10.11 keeps the column of the poster free further down as well. */
+.withBackdrop ~ * .detailPageContent {
+    padding-left: 3.3% !important;
+    padding-right: 0 !important;
+}
+
+[dir="rtl"] .withBackdrop ~ * .detailPageContent {
+    padding-left: 0 !important;
+    padding-right: 3.3% !important;
+}
+
+/* The story on the left, tracks and credits on the right */
+@supports (display: grid) {
+    .layout-desktop .withBackdrop ~ * .detailSection {
+        display: grid;
+        grid-column-gap: 5vw;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+    }
+
+    .layout-desktop .withBackdrop ~ * .detailSection > * {
+        grid-column: 1 / -1;
+    }
+
+    .layout-desktop .withBackdrop ~ * .detailSection > .detailSectionContent {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+    }
+
+    .layout-desktop .withBackdrop ~ * .detailSection > .trackSelections {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0 0 0.6em;
+        max-width: none;
+    }
+
+    .layout-desktop .withBackdrop ~ * .detailSection > .itemDetailsGroup {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0;
+    }
+
+    .layout-desktop .withBackdrop ~ * .overview {
+        font-size: 1.08em;
+        margin-top: 0;
+    }
+}
+
+/* The logo takes the place of the title, which stays available to screen readers. Artists
+   lend their logo to albums, so there the title has to remain. */
+@supports selector(:has(*)) {
+    .withBackdrop ~ * .itemDetailPage:not(:has(.musicParentName)) .detailLogo:not(.hide) ~ * .itemName.parentNameLast {
+        -webkit-clip-path: inset(50%);
+                clip-path: inset(50%);
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+    }
+
+    /* Without a story, as on albums, the credits start on the left. */
+    .layout-desktop .withBackdrop ~ * .detailSection:not(:has(.overview:not(.hide))) > .itemDetailsGroup {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    /* The picture is the page here. Elsewhere it is only a tint behind the posters. */
+    html:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+        background-image: linear-gradient(to right, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.3) 36%, rgba(0, 0, 0, 0) 62%);
+        background-image: linear-gradient(to right, rgba(var(--hadal-bg), 0.66) 0%, rgba(var(--hadal-bg), 0.3) 36%, rgba(var(--hadal-bg), 0) 62%);
+    }
+
+    [dir="rtl"]:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+        background-image: linear-gradient(to left, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.3) 36%, rgba(0, 0, 0, 0) 62%);
+        background-image: linear-gradient(to left, rgba(var(--hadal-bg), 0.66) 0%, rgba(var(--hadal-bg), 0.3) 36%, rgba(var(--hadal-bg), 0) 62%);
+    }
 }
 
 /* Actions */
@@ -1180,22 +1579,22 @@ a[data-role="button"],
 }
 
 .mainDetailButtons .detailButton {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(48, 48, 50, 0.78);
     border-radius: 99px;
-    height: 2.9em;
+    height: 3.1em;
     margin: 0 0.55em 0.55em 0 !important;
-    min-width: 2.9em;
-    padding: 0 0.6em !important;
-    transition: background-color 140ms;
-    transition: background-color var(--hadal-speed);
+    min-width: 3.1em;
+    padding: 0 0.65em !important;
+    transition: background-color 200ms, transform 260ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: background-color var(--hadal-speed), transform 260ms var(--hadal-spring);
 }
 
 [dir="rtl"] .mainDetailButtons .detailButton {
     margin: 0 0 0.55em 0.55em !important;
 }
 
-.layout-mobile .mainDetailButtons .detailButton {
-    margin: 0 0.25em 0.5em !important;
+.mainDetailButtons .detailButton:active {
+    transform: scale(0.95);
 }
 
 .mainDetailButtons .detailButton-icon {
@@ -1204,13 +1603,13 @@ a[data-role="button"],
 
 /* The label comes from the button's own title, so it is translated by Jellyfin. */
 .mainDetailButtons .btnPlay {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
     flex-direction: row;
     font-weight: 700;
-    padding: 0 1.35em 0 0.95em !important;
+    padding: 0 1.9em 0 1.4em !important;
 }
 
 .mainDetailButtons .btnPlay::after {
@@ -1220,7 +1619,7 @@ a[data-role="button"],
 }
 
 [dir="rtl"] .mainDetailButtons .btnPlay {
-    padding: 0 0.95em 0 1.35em !important;
+    padding: 0 1.4em 0 1.9em !important;
 }
 
 [dir="rtl"] .mainDetailButtons .btnPlay::after {
@@ -1229,15 +1628,16 @@ a[data-role="button"],
 
 @media (hover: hover) and (pointer: fine) {
     .mainDetailButtons .detailButton:hover {
-        background: rgba(255, 255, 255, 0.2);
-        color: #edf1f6;
+        background: rgba(92, 92, 95, 0.9);
+        color: #f5f5f7;
         color: var(--hadal-text);
+        transform: scale(1.05);
     }
 
     .mainDetailButtons .btnPlay:hover {
-        background: rgba(126, 205, 226, 0.86);
-        background: rgba(var(--hadal-accent), 0.86);
-        color: #06141a;
+        background: rgb(255, 255, 255);
+        background: rgb(var(--hadal-accent));
+        color: #000000;
         color: var(--hadal-on-accent);
     }
 }
@@ -1245,7 +1645,7 @@ a[data-role="button"],
 /* Body */
 .itemDetailsGroup .label,
 .trackSelections .selectLabel {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
 }
 
@@ -1255,11 +1655,11 @@ a[data-role="button"],
 }
 
 .itemOverview {
-    max-width: 72em;
+    max-width: 56em;
 }
 
 .tagline {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
     font-size: 1.1em;
     font-weight: 400;
@@ -1273,150 +1673,141 @@ a[data-role="button"],
     padding: 0.3em 0.6em 0.3em 1.9em;
 }
 
+/* Phones and tablets: the picture runs up to the edges, everything else is centred below. */
 .layout-mobile .itemBackdrop {
     background-position: center top;
+    height: 52vh;
+    margin-top: 0;
 }
 
-/* Titles sit beside the poster, so they read better from its edge than centred. */
-.layout-mobile .parentName,
-.layout-mobile .itemName,
+/* The loader marks the element as soon as there is a picture. People and books have none. */
+.layout-mobile .itemBackdrop:not([class*="lazy"]) {
+    height: 17em;
+}
+
+.layout-mobile .itemBackdrop::after {
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 45%, rgb(0, 0, 0) 100%);
+    background-image: linear-gradient(to bottom, rgba(var(--hadal-bg), 0.5) 0%, rgba(var(--hadal-bg), 0) 28%, rgba(var(--hadal-bg), 0) 45%, rgb(var(--hadal-bg)) 100%);
+    bottom: -1px;
+    content: "";
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.layout-mobile .detailLogo {
+    background-position: center bottom;
+    display: block;
+    height: 15vh;
+    left: 14%;
+    right: 14%;
+    top: 34vh;
+    width: auto;
+    z-index: 2;
+}
+
+.layout-mobile .detailPageWrapperContainer {
+    position: relative;
+}
+
+.layout-mobile .detailRibbon {
+    margin-top: -4.5em;
+    text-align: center;
+}
+
+.layout-mobile .detailLogo:not(.hide) ~ * .detailRibbon {
+    margin-top: 0;
+}
+
+.layout-mobile .infoWrapper,
+.layout-mobile .mainDetailButtons {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.layout-mobile .nameContainer .itemName,
+.layout-mobile .nameContainer .parentName {
+    text-align: center;
+}
+
+.layout-mobile .nameContainer .itemName.parentNameLast,
+.layout-mobile .nameContainer h1.parentName {
+    font-size: 2.1em;
+    font-weight: 800;
+    margin: 0 0 0.3em;
+}
+
+.layout-mobile .detailLogo:not(.hide) ~ * .nameContainer h1.parentName {
+    color: #a1a1a6;
+    color: var(--hadal-muted);
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
 .layout-mobile .itemMiscInfo {
-    justify-content: flex-start;
-    text-align: left;
-    text-align: start;
-}
-
-/* Jellyfin reserves exactly the poster's width, which is only enough for centred text.
-   The wide images of episodes are kept as narrow as a poster, so the same room fits both. */
-@media (max-width: 32em) {
-    .layout-mobile [dir="rtl"] .infoWrapper {
-        padding-right: 41%;
-    }
-}
-
-@media (min-width: 32.01em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 39.5%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 39.5%;
-    }
-}
-
-@media (min-width: 43.75em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 31%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 31%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 25vw;
-    }
-}
-
-@media (min-width: 50em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 25.5%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 25.5%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 20vw;
-    }
-}
-
-@media (min-width: 75em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 21.5%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 21.5%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 16.6vw;
-    }
-}
-
-@media (min-width: 87.5em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 19%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 19%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 14.2vw;
-    }
-}
-
-@media (min-width: 100em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 17%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 17%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 12.5vw;
-    }
-}
-
-@media (min-width: 120em) {
-    .layout-mobile [dir="ltr"] .infoWrapper,
-    .layout-mobile [dir="ltr"] .mainDetailButtons {
-        padding-left: 15.5%;
-    }
-
-    .layout-mobile [dir="rtl"] .infoWrapper,
-    .layout-mobile [dir="rtl"] .mainDetailButtons {
-        padding-right: 15.5%;
-    }
-
-    .layout-mobile .detailImageContainer .backdropCard {
-        max-width: 11.1vw;
-    }
-}
-
-@media (min-width: 32.01em) {
-    .layout-mobile .mainDetailButtons {
-        justify-content: flex-start;
-    }
+    justify-content: center;
+    text-align: center;
 }
 
 .layout-mobile .detailImageContainer .card {
+    bottom: auto;
     -webkit-filter: none;
             filter: none;
+    float: none;
+    left: auto;
+    margin: -9em auto 1.2em;
+    max-width: none;
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 11em;
+}
+
+.layout-mobile .detailImageContainer .card.backdropCard {
+    top: auto;
+    width: 16em;
+}
+
+.layout-mobile .itemBackdrop[class*="lazy"] ~ * .detailImageContainer .card:not(.squareCard) {
+    display: none;
+}
+
+.layout-mobile .mainDetailButtons {
+    justify-content: center;
+    margin: 1em 0 0.6em;
+}
+
+.layout-mobile .mainDetailButtons .detailButton {
+    margin: 0 0.3em 0.7em !important;
+}
+
+.layout-mobile .mainDetailButtons .btnPlay {
+    flex: 1 0 100%;
+    justify-content: center;
+    margin: 0 0 0.9em !important;
+    max-width: 26em;
+}
+
+@supports selector(:has(*)) {
+    .layout-mobile .itemDetailPage:not(:has(.musicParentName)) .detailLogo:not(.hide) ~ * .itemName.parentNameLast {
+        -webkit-clip-path: inset(50%);
+                clip-path: inset(50%);
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+    }
 }
 
 .criticReview {
-    background: #12171f;
+    background: #101010;
     background: var(--hadal-surface);
-    border-radius: 12px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius);
 }
 
@@ -1429,27 +1820,27 @@ a[data-role="button"],
 .textareaLabel,
 .textareaLabelUnfocused,
 .sliderLabel {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
 }
 
 .inputLabelFocused,
 .selectLabelFocused,
 .textareaLabelFocused {
-    color: rgb(126, 205, 226);
+    color: rgb(255, 255, 255);
     color: rgb(var(--hadal-accent));
 }
 
 .emby-input,
 .emby-textarea,
 .emby-select-withcolor {
-    background: #1b222d;
+    background: #1a1a1b;
     background: var(--hadal-raised);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     border: 1px solid var(--hadal-line);
-    border-radius: 10px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius-control);
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
 }
 
@@ -1459,31 +1850,31 @@ a[data-role="button"],
 }
 
 .emby-select-withcolor > option {
-    background: #1b222d;
+    background: #1a1a1b;
     background: var(--hadal-raised);
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
 }
 
 .emby-input:focus,
 .emby-textarea:focus {
-    border-color: rgb(126, 205, 226);
+    border-color: rgb(255, 255, 255);
     border-color: rgb(var(--hadal-accent));
-    box-shadow: 0 0 0 1px rgb(126, 205, 226);
+    box-shadow: 0 0 0 1px rgb(255, 255, 255);
     box-shadow: 0 0 0 1px rgb(var(--hadal-accent));
 }
 
 .emby-select-withcolor:focus {
-    border-color: rgb(126, 205, 226) !important;
+    border-color: rgb(255, 255, 255) !important;
     border-color: rgb(var(--hadal-accent)) !important;
-    box-shadow: 0 0 0 1px rgb(126, 205, 226);
+    box-shadow: 0 0 0 1px rgb(255, 255, 255);
     box-shadow: 0 0 0 1px rgb(var(--hadal-accent));
 }
 
 .emby-select-tv-withcolor:focus {
-    background-color: rgb(126, 205, 226) !important;
+    background-color: rgb(255, 255, 255) !important;
     background-color: rgb(var(--hadal-accent)) !important;
-    color: #06141a !important;
+    color: #000000 !important;
     color: var(--hadal-on-accent) !important;
 }
 
@@ -1493,49 +1884,49 @@ a[data-role="button"],
 }
 
 .emby-checkbox:checked + span + .checkboxOutline {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
-    border-color: rgb(126, 205, 226);
+    border-color: rgb(255, 255, 255);
     border-color: rgb(var(--hadal-accent));
 }
 
 .emby-checkbox:focus + span + .checkboxOutline {
-    border-color: rgb(126, 205, 226);
+    border-color: rgb(255, 255, 255);
     border-color: rgb(var(--hadal-accent));
-    box-shadow: 0 0 0 3px rgba(126, 205, 226, 0.34);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.34);
     box-shadow: 0 0 0 3px rgba(var(--hadal-accent), 0.34);
 }
 
 .checkboxIcon {
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
 }
 
 .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track {
-    background: rgba(126, 205, 226, 0.45);
-    background: rgba(var(--hadal-accent), 0.45);
+    background: rgba(255, 255, 255, 0.5);
+    background: rgba(var(--hadal-accent), 0.5);
 }
 
 .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
 }
 
 .mdl-radio__outer-circle,
 .mdl-radio__inner-circle {
-    color: rgb(126, 205, 226);
+    color: rgb(255, 255, 255);
     color: rgb(var(--hadal-accent));
 }
 
 .collapseContent {
-    background-color: #12171f;
+    background-color: #101010;
     background-color: var(--hadal-surface);
-    border-radius: 0 0 10px 10px;
+    border-radius: 0 0 14px 14px;
     border-radius: 0 0 var(--hadal-radius-control) var(--hadal-radius-control);
 }
 
 .emby-collapsible-button {
-    border-color: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.11);
     border-color: var(--hadal-line);
     border-radius: 0;
 }
@@ -1549,7 +1940,7 @@ a[data-role="button"],
 }
 
 .mdl-slider-background-lower {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
 }
 
@@ -1558,25 +1949,25 @@ a[data-role="button"],
 }
 
 .mdl-slider::-webkit-slider-thumb {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
 }
 
 .mdl-slider::-moz-range-thumb {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
 }
 
 .sliderBubble {
-    background: #1b222d;
+    background: #1a1a1b;
     background: var(--hadal-raised);
-    border-radius: 10px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius-control);
     overflow: hidden;
 }
 
 .sliderMarker.watched {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
 }
 
@@ -1592,59 +1983,204 @@ progress::-webkit-progress-bar {
 }
 
 progress::-webkit-progress-value {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
     border-radius: 99px;
 }
 
 progress::-moz-progress-bar {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
     border-radius: 99px;
 }
 
 /* Dialogs, action sheets and toasts */
 .dialog {
-    background-color: #12171f;
+    background-color: #101010;
     background-color: var(--hadal-surface);
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
 }
 
 .dialog:not(.dialog-fixedSize):not(.dialog-fullscreen):not(.actionsheet-fullscreen) {
-    border-radius: 16px !important;
+    border-radius: 28px !important;
     border-radius: var(--hadal-radius-panel) !important;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 6px 20px rgba(0, 0, 0, 0.45);
-    box-shadow: 0 0 0 1px var(--hadal-line), 0 6px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11), 0 10px 32px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 1px var(--hadal-line), 0 10px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* Jellyfin starts these animations in the style attribute and waits for their end, so the
+   names stay and only the movement changes: islands spring in and leave quickly. */
+@-webkit-keyframes scaleup {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes scaleup {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@-webkit-keyframes scaledown {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+}
+
+@keyframes scaledown {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+}
+
+@-webkit-keyframes hadal-sheet-in {
+    from {
+        transform: translate3d(0, 110%, 0);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@keyframes hadal-sheet-in {
+    from {
+        transform: translate3d(0, 110%, 0);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@-webkit-keyframes hadal-sheet-out {
+    from {
+        transform: none;
+    }
+
+    to {
+        transform: translate3d(0, 110%, 0);
+    }
+}
+
+@keyframes hadal-sheet-out {
+    from {
+        transform: none;
+    }
+
+    to {
+        transform: translate3d(0, 110%, 0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dialog[style*="scaleup"] {
+        -webkit-animation-duration: 360ms !important;
+                animation-duration: 360ms !important;
+        -webkit-animation-timing-function: cubic-bezier(0.16, 1.2, 0.3, 1) !important;
+                animation-timing-function: cubic-bezier(0.16, 1.2, 0.3, 1) !important;
+        -webkit-animation-timing-function: var(--hadal-spring) !important;
+                animation-timing-function: var(--hadal-spring) !important;
+    }
+
+    .dialog[style*="slideup"] {
+        -webkit-animation-duration: 420ms !important;
+                animation-duration: 420ms !important;
+        -webkit-animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+                animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+        -webkit-animation-timing-function: var(--hadal-ease) !important;
+                animation-timing-function: var(--hadal-ease) !important;
+    }
+}
+
+/* On phones a menu is a sheet that rises from the bottom edge, within reach of the thumb. */
+@media (max-width: 40em) {
+    .layout-mobile .actionsheet-not-fullscreen {
+        bottom: 0.6em !important;
+        left: 0.6em !important;
+        margin: 0 !important;
+        max-height: 78% !important;
+        max-width: none !important;
+        position: fixed !important;
+        right: 0.6em !important;
+        top: auto !important;
+    }
+}
+
+@media (max-width: 40em) and (prefers-reduced-motion: no-preference) {
+    .layout-mobile .actionsheet-not-fullscreen[style*="scaleup"] {
+        -webkit-animation-duration: 420ms !important;
+                animation-duration: 420ms !important;
+        -webkit-animation-name: hadal-sheet-in !important;
+                animation-name: hadal-sheet-in !important;
+        -webkit-animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+                animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+        -webkit-animation-timing-function: var(--hadal-ease) !important;
+                animation-timing-function: var(--hadal-ease) !important;
+    }
+
+    .layout-mobile .actionsheet-not-fullscreen[style*="scaledown"] {
+        -webkit-animation-duration: 200ms !important;
+                animation-duration: 200ms !important;
+        -webkit-animation-name: hadal-sheet-out !important;
+                animation-name: hadal-sheet-out !important;
+        -webkit-animation-timing-function: cubic-bezier(0.4, 0, 1, 1) !important;
+                animation-timing-function: cubic-bezier(0.4, 0, 1, 1) !important;
+    }
 }
 
 /* Fixed-size dialogs fill the screen below this size and only float above it. */
 @media (min-width: 80.01em) and (min-height: 45.01em) {
     .dialog-fixedSize:not(.dialog-fullscreen) {
-        border-radius: 16px;
+        border-radius: 28px;
         border-radius: var(--hadal-radius-panel);
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11);
         box-shadow: 0 0 0 1px var(--hadal-line);
     }
 }
 
 .dialogBackdropOpened {
-    opacity: 0.66;
+    opacity: 0.72;
 }
 
 .formDialogHeader:not(.formDialogHeader-clear),
 .formDialogFooter:not(.formDialogFooter-clear) {
-    background-color: #12171f;
+    background-color: #101010;
     background-color: var(--hadal-surface);
 }
 
 .formDialogHeader:not(.formDialogHeader-clear) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
     border-bottom: 1px solid var(--hadal-line);
 }
 
 .formDialogFooter:not(.formDialogFooter-clear) {
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    border-top: 1px solid rgba(255, 255, 255, 0.11);
     border-top: 1px solid var(--hadal-line);
 }
 
@@ -1659,8 +2195,8 @@ progress::-moz-progress-bar {
 }
 
 .actionSheetMenuItem {
-    border-radius: 10px;
-    border-radius: var(--hadal-radius-control);
+    border-radius: calc(28px - 0.45em);
+    border-radius: calc(var(--hadal-radius-panel) - 0.45em);
 }
 
 .actionSheetMenuItem.listItem-border {
@@ -1668,7 +2204,7 @@ progress::-moz-progress-bar {
 }
 
 .actionsheetMenuItemIcon {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
 }
 
@@ -1677,43 +2213,80 @@ progress::-moz-progress-bar {
 }
 
 .actionsheetDivider {
-    background: rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.11);
     background: var(--hadal-line);
 }
 
 .toast {
-    background: #28313f;
-    background: var(--hadal-high);
-    border-radius: 10px;
-    border-radius: var(--hadal-radius-control);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
-    box-shadow: 0 0 0 1px var(--hadal-line);
-    color: #edf1f6;
+    background: #101010;
+    background: var(--hadal-surface);
+    border-radius: 34px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11), 0 10px 32px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 1px var(--hadal-line), 0 10px 32px rgba(0, 0, 0, 0.6);
+    color: #f5f5f7;
     color: var(--hadal-text);
+    font-weight: 600;
+    transition: opacity 200ms, transform 520ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: opacity var(--hadal-speed), transform 520ms var(--hadal-spring);
 }
 
 .filterButtonBubble {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
     box-shadow: none;
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
 }
 
 .lyricsFeaturePillow {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
 }
 
 /* Video controls, the bar at the bottom and the queue */
 .videoOsdBottom {
-    background: linear-gradient(to top, rgba(5, 7, 10, 0.88) 0%, rgba(5, 7, 10, 0.55) 45%, rgba(5, 7, 10, 0) 100%);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .skinHeader-withBackground.osdHeader {
-    background: linear-gradient(to bottom, rgba(5, 7, 10, 0.8) 0%, rgba(5, 7, 10, 0) 100%);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* The controls sit in an island above the edge of the picture. */
+.osdControls {
+    background-color: #101010;
+    background-color: var(--hadal-surface);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border: 1px solid var(--hadal-line);
+    border-radius: 34px;
+    box-sizing: border-box;
+    margin: 0 1em;
+    max-width: 78em;
+    padding: 1.1em 1.4em 0.7em;
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 420ms var(--hadal-ease);
+}
+
+.videoOsdBottom-hidden .osdControls {
+    transform: translate3d(0, 28px, 0);
+}
+
+.osdControls .btnPause {
+    background-color: rgb(255, 255, 255);
+    background-color: rgb(var(--hadal-accent));
+    color: #000000;
+    color: var(--hadal-on-accent);
+    margin: 0 0.4em;
+}
+
+.osdControls .btnPause:hover:not(:disabled),
+.osdControls .btnPause:active:not(:disabled) {
+    background-color: rgb(255, 255, 255);
+    background-color: rgb(var(--hadal-accent));
+    color: #000000;
+    color: var(--hadal-on-accent);
 }
 
 .osdTitle {
@@ -1728,9 +2301,9 @@ progress::-moz-progress-bar {
 }
 
 .chapterThumbContainer {
-    border-radius: 12px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11);
     box-shadow: 0 0 0 1px var(--hadal-line);
 }
 
@@ -1739,43 +2312,98 @@ progress::-moz-progress-bar {
 }
 
 .upNextContainer {
-    background-color: #12171f;
+    background-color: #101010;
     background-color: var(--hadal-surface);
-    border-radius: 16px;
+    border-radius: 28px;
     border-radius: var(--hadal-radius-panel);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11);
     box-shadow: 0 0 0 1px var(--hadal-line);
 }
 
 .upNextDialog-button {
-    background: #28313f;
+    background: #2a2a2c;
     background: var(--hadal-high);
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
 }
 
 .playerStats {
-    background: rgba(9, 12, 17, 0.86);
+    background: rgba(0, 0, 0, 0.86);
     background: rgba(var(--hadal-bg), 0.86);
-    border-radius: 12px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius);
 }
 
+/* Music plays in an island at the bottom, clear of the edges. */
 .appfooter {
-    background: #12171f;
-    background: var(--hadal-surface);
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    border-top: 1px solid var(--hadal-line);
-    color: #edf1f6;
+    background: none;
+    border: 0;
+    color: #f5f5f7;
     color: var(--hadal-text);
+    pointer-events: none;
+}
+
+.nowPlayingBar {
+    background-color: #101010;
+    background-color: var(--hadal-surface);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border: 1px solid var(--hadal-line);
+    border-radius: 28px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
+    margin: 0 auto 0.9em;
+    max-width: 84em;
+    pointer-events: auto;
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 420ms var(--hadal-ease);
+    width: 96%;
+}
+
+.nowPlayingBar-hidden {
+    transform: translate3d(0, 150%, 0);
+}
+
+/* Progress is a thin line along the lower edge inside the island. */
+.nowPlayingBarPositionContainer {
+    bottom: -0.5em;
+    left: 1.8em;
+    right: 1.8em;
+    top: auto;
+}
+
+.nowPlayingBarPositionSlider::-webkit-slider-thumb {
+    height: 0.8em !important;
+    width: 0.8em !important;
+}
+
+.nowPlayingBarInfoContainer {
+    border-radius: 28px;
 }
 
 .nowPlayingBar .nowPlayingImage {
     background-size: cover;
-    border-radius: 8px;
+    border-radius: 12px;
     height: 3em;
-    margin: 0 0.5em 0 0.9em;
+    margin: 0 0.5em 0 0.65em;
     width: 3em;
+}
+
+.nowPlayingBar .playPauseButton {
+    background-color: rgb(255, 255, 255);
+    background-color: rgb(var(--hadal-accent));
+    color: #000000;
+    color: var(--hadal-on-accent);
+    height: 2.2em;
+    margin: 0 0.3em;
+    padding: 0;
+    width: 2.2em;
+}
+
+.nowPlayingBar .playPauseButton:hover:not(:disabled),
+.nowPlayingBar .playPauseButton:active:not(:disabled) {
+    background-color: rgb(255, 255, 255);
+    background-color: rgb(var(--hadal-accent));
+    color: #000000;
+    color: var(--hadal-on-accent);
 }
 
 .nowPlayingBarText > :first-child {
@@ -1783,26 +2411,26 @@ progress::-moz-progress-bar {
 }
 
 .nowPlayingPageImage {
-    border-radius: 12px;
+    border-radius: 14px;
     border-radius: var(--hadal-radius);
     box-shadow: none;
 }
 
 .nowPlayingPlaylist,
 .nowPlayingContextMenu {
-    background-color: rgb(9, 12, 17);
+    background-color: rgb(0, 0, 0);
     background-color: rgb(var(--hadal-bg));
 }
 
 .playlistSectionButton {
-    background: #12171f;
+    background: #101010;
     background: var(--hadal-surface);
-    color: #edf1f6;
+    color: #f5f5f7;
     color: var(--hadal-text);
 }
 
 .nowPlayingPage .btnPlayPause {
-    color: rgb(126, 205, 226);
+    color: rgb(255, 255, 255);
     color: rgb(var(--hadal-accent));
 }
 
@@ -1816,19 +2444,19 @@ progress::-moz-progress-bar {
 #pdfPlayer,
 #dialogToc,
 #comicsPlayer .swiper-pagination {
-    background: rgb(9, 12, 17);
+    background: rgb(0, 0, 0);
     background: rgb(var(--hadal-bg));
 }
 
 #dialogToc .bookplayerButtonIcon,
 #dialogToc .toc li a {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
 }
 
 #dialogToc .bookplayerButtonIcon:hover,
 #dialogToc .toc li a:hover {
-    color: rgb(126, 205, 226);
+    color: rgb(255, 255, 255);
     color: rgb(var(--hadal-accent));
 }
 
@@ -1836,17 +2464,17 @@ progress::-moz-progress-bar {
 .channelPrograms,
 .guide-channelHeaderCell,
 .programCell {
-    border-color: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.11);
     border-color: var(--hadal-line);
 }
 
 .guide-headerTimeslots {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
 }
 
 .programCell-active {
-    background: #12171f !important;
+    background: #101010 !important;
     background: var(--hadal-surface) !important;
 }
 
@@ -1868,26 +2496,26 @@ progress::-moz-progress-bar {
 
 .guide-channelHeaderCell:focus,
 .programCell:focus {
-    background-color: rgb(126, 205, 226) !important;
+    background-color: rgb(255, 255, 255) !important;
     background-color: rgb(var(--hadal-accent)) !important;
-    color: #06141a !important;
+    color: #000000 !important;
     color: var(--hadal-on-accent) !important;
 }
 
 .guide-date-tab-button {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
 }
 
 .guide-date-tab-button.emby-tab-button-active {
-    color: rgb(126, 205, 226);
-    color: rgb(var(--hadal-accent));
+    color: #000000;
+    color: var(--hadal-on-accent);
 }
 
 .guide-date-tab-button.show-focus:focus {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
 }
 
@@ -1903,27 +2531,27 @@ progress::-moz-progress-bar {
 .timerIcon,
 .seriesTimerIcon,
 .timerIndicator {
-    color: #e5484d !important;
+    color: #ff453a !important;
     color: var(--hadal-danger) !important;
 }
 
 .recordingProgressBar::-moz-progress-bar {
-    background-color: #e5484d;
+    background-color: #ff453a;
     background-color: var(--hadal-danger);
 }
 
 .recordingProgressBar::-webkit-progress-value {
-    background-color: #e5484d;
+    background-color: #ff453a;
     background-color: var(--hadal-danger);
 }
 
 /* Sign-in */
 #loginPage .manualLoginForm {
-    background-color: #12171f;
+    background-color: #101010;
     background-color: var(--hadal-surface);
-    border-radius: 16px;
+    border-radius: 28px;
     border-radius: var(--hadal-radius-panel);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11);
     box-shadow: 0 0 0 1px var(--hadal-line);
     box-sizing: border-box;
     max-width: 27em;
@@ -1950,18 +2578,57 @@ progress::-moz-progress-bar {
 }
 
 .searchfields-icon {
-    color: #a9b3c1;
+    color: #a1a1a6;
     color: var(--hadal-muted);
     margin-bottom: 0.3em;
 }
 
-/* User menu and settings */
+#loginPage .readOnlyContent .raised {
+    margin-bottom: 0.7em;
+}
+
+/* User menu and settings: every row is a small island. */
+#myPreferencesMenuPage .verticalSection > .emby-button {
+    background-color: #101010;
+    background-color: var(--hadal-surface);
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+    border: 1px solid var(--hadal-line) !important;
+    border-radius: 20px;
+    margin-bottom: 0.45em !important;
+    transition: background-color 200ms;
+    transition: background-color var(--hadal-speed);
+}
+
+#myPreferencesMenuPage .listItem {
+    border-radius: 20px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #myPreferencesMenuPage .verticalSection > .emby-button:hover {
+        background-color: #1a1a1b;
+        background-color: var(--hadal-raised);
+    }
+}
+
+#loginPage .card .cardScalable,
+#loginPage .card .cardPadder,
+#loginPage .card .cardContent,
+#loginPage .card .cardImageContainer,
+#loginPage .card .cardBox:not(.visualCardBox) .cardScalable::after {
+    border-radius: 50%;
+}
+
+#loginPage .card .cardText {
+    text-align: center !important;
+}
+
 .wizardStartForm,
 .ui-corner-all,
 .ui-shadow {
-    background-color: #12171f;
+    background-color: #101010;
     background-color: var(--hadal-surface);
 }
+
 /*
  * Ten-foot interface. Focus has to be obvious from the sofa, and the browsers behind it
  * are the slowest ones, so nothing here animates or blends more than it must.
@@ -1976,7 +2643,7 @@ progress::-moz-progress-bar {
 }
 
 .layout-tv .card.show-animation .cardBox {
-    transition: transform 140ms ease-out;
+    transition: transform 200ms ease-out;
     transition: transform var(--hadal-speed) ease-out;
 }
 
@@ -1986,9 +2653,9 @@ progress::-moz-progress-bar {
 
 .layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable::after {
     bottom: -5px;
-    border-radius: calc(12px + 5px);
+    border-radius: calc(14px + 5px);
     border-radius: calc(var(--hadal-radius) + 5px);
-    box-shadow: inset 0 0 0 4px rgb(126, 205, 226);
+    box-shadow: inset 0 0 0 4px rgb(255, 255, 255);
     box-shadow: inset 0 0 0 4px rgb(var(--hadal-accent));
     left: -5px;
     right: -5px;
@@ -1996,19 +2663,19 @@ progress::-moz-progress-bar {
 }
 
 .layout-tv .card:focus .cardBox.visualCardBox {
-    box-shadow: 0 0 0 4px rgb(126, 205, 226);
+    box-shadow: 0 0 0 4px rgb(255, 255, 255);
     box-shadow: 0 0 0 4px rgb(var(--hadal-accent));
 }
 
 .layout-tv .card:focus .cardText-first {
-    color: rgb(126, 205, 226);
+    color: rgb(255, 255, 255);
     color: rgb(var(--hadal-accent));
 }
 
 .layout-tv .emby-tab-button.show-focus:focus {
-    background: rgb(126, 205, 226) !important;
+    background: rgb(255, 255, 255) !important;
     background: rgb(var(--hadal-accent)) !important;
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
     transform: none !important;
 }
@@ -2019,9 +2686,9 @@ progress::-moz-progress-bar {
 
 .layout-tv .mainDetailButtons .detailButton.show-focus:focus,
 .layout-tv .mainDetailButtons .detailButton:focus {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
 }
 
@@ -2032,18 +2699,23 @@ progress::-moz-progress-bar {
 }
 
 .layout-tv .paper-icon-button-light.show-focus:focus {
-    background-color: rgb(126, 205, 226);
+    background-color: rgb(255, 255, 255);
     background-color: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
     transform: none;
 }
 
 .layout-tv .listItem:focus {
-    background: rgb(126, 205, 226);
+    background: rgb(255, 255, 255);
     background: rgb(var(--hadal-accent));
-    color: #06141a;
+    color: #000000;
     color: var(--hadal-on-accent);
+}
+
+.layout-tv #myPreferencesMenuPage .verticalSection > .emby-button:focus {
+    background-color: rgb(255, 255, 255);
+    background-color: rgb(var(--hadal-accent));
 }
 
 .layout-tv .listItem-focusscale:focus {
@@ -2070,7 +2742,7 @@ progress::-moz-progress-bar {
 
 .layout-tv .emby-input:focus,
 .layout-tv .emby-textarea:focus {
-    box-shadow: 0 0 0 3px rgb(126, 205, 226);
+    box-shadow: 0 0 0 3px rgb(255, 255, 255);
     box-shadow: 0 0 0 3px rgb(var(--hadal-accent));
 }
 
@@ -2078,8 +2750,98 @@ progress::-moz-progress-bar {
    page opens, so it is kept short here and left out on televisions. The duration stays above
    zero because the web client waits for the end of the animation. */
 .backdropImageFadeIn {
-    -webkit-animation-duration: 240ms;
-            animation-duration: 240ms;
+    -webkit-animation-duration: 320ms;
+            animation-duration: 320ms;
+}
+
+/* Pages arrive softly. The page itself only fades, because a transform would take fixed
+   bars inside it along; what moves is the content. */
+@-webkit-keyframes hadal-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+@keyframes hadal-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@-webkit-keyframes hadal-rise {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes hadal-rise {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.layout-desktop .detailRibbon,
+.layout-desktop .detailLogo,
+.layout-mobile .detailRibbon,
+.layout-mobile .detailLogo,
+.layout-desktop .homeSectionsContainer > .verticalSection,
+.layout-mobile .homeSectionsContainer > .verticalSection {
+    -webkit-animation: hadal-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-rise 520ms var(--hadal-ease) backwards;
+            animation: hadal-rise 520ms var(--hadal-ease) backwards;
+}
+
+.layout-desktop .detailPagePrimaryContent,
+.layout-mobile .detailPagePrimaryContent {
+    -webkit-animation: hadal-rise 520ms 70ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-rise 520ms 70ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-rise 520ms 70ms var(--hadal-ease) backwards;
+            animation: hadal-rise 520ms 70ms var(--hadal-ease) backwards;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(2),
+.layout-mobile .homeSectionsContainer > .verticalSection:nth-child(2) {
+    -webkit-animation-delay: 60ms;
+            animation-delay: 60ms;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(3),
+.layout-mobile .homeSectionsContainer > .verticalSection:nth-child(3) {
+    -webkit-animation-delay: 120ms;
+            animation-delay: 120ms;
+}
+
+.layout-desktop .homeSectionsContainer > .verticalSection:nth-child(n + 4),
+.layout-mobile .homeSectionsContainer > .verticalSection:nth-child(n + 4) {
+    -webkit-animation-delay: 170ms;
+            animation-delay: 170ms;
+}
+
+/* React menus set their own durations; only the curve is shared with the other islands. */
+.MuiPopover-paper,
+.MuiMenu-paper {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition-timing-function: var(--hadal-ease) !important;
 }
 
 .layout-tv .backdropImageFadeIn {

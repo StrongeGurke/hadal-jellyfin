@@ -40,7 +40,7 @@
 }
 
 .guide-date-tab-button.emby-tab-button-active {
-    color: rgb(var(--hadal-accent));
+    color: var(--hadal-on-accent);
 }
 
 .guide-date-tab-button.show-focus:focus {

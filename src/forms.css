@@ -71,7 +71,7 @@
 }
 
 .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__track {
-    background: rgba(var(--hadal-accent), 0.45);
+    background: rgba(var(--hadal-accent), 0.5);
 }
 
 .mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer > .mdl-switch__thumb {

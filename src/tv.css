@@ -69,6 +69,10 @@
     color: var(--hadal-on-accent);
 }
 
+.layout-tv #myPreferencesMenuPage .verticalSection > .emby-button:focus {
+    background-color: rgb(var(--hadal-accent));
+}
+
 .layout-tv .listItem-focusscale:focus {
     transform: none;
 }

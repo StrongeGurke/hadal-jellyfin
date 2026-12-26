@@ -32,7 +32,41 @@
     margin-bottom: 0.3em;
 }
 
-/* User menu and settings */
+#loginPage .readOnlyContent .raised {
+    margin-bottom: 0.7em;
+}
+
+/* User menu and settings: every row is a small island. */
+#myPreferencesMenuPage .verticalSection > .emby-button {
+    background-color: var(--hadal-surface);
+    border: 1px solid var(--hadal-line) !important;
+    border-radius: 20px;
+    margin-bottom: 0.45em !important;
+    transition: background-color var(--hadal-speed);
+}
+
+#myPreferencesMenuPage .listItem {
+    border-radius: 20px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #myPreferencesMenuPage .verticalSection > .emby-button:hover {
+        background-color: var(--hadal-raised);
+    }
+}
+
+#loginPage .card .cardScalable,
+#loginPage .card .cardPadder,
+#loginPage .card .cardContent,
+#loginPage .card .cardImageContainer,
+#loginPage .card .cardBox:not(.visualCardBox) .cardScalable::after {
+    border-radius: 50%;
+}
+
+#loginPage .card .cardText {
+    text-align: center !important;
+}
+
 .wizardStartForm,
 .ui-corner-all,
 .ui-shadow {

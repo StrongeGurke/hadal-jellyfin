@@ -4,8 +4,7 @@
 }
 
 .listItem-border {
-    border-color: var(--hadal-line) !important;
-    border-radius: 0;
+    border-color: transparent !important;
 }
 
 .listItem:focus {
@@ -49,7 +48,7 @@
 }
 
 .listItemIcon:not(.listItemIcon-transparent) {
-    background-color: rgba(var(--hadal-accent), 0.16);
+    background-color: var(--hadal-high);
     color: rgb(var(--hadal-accent));
 }
 
