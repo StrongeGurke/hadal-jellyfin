@@ -38,7 +38,7 @@ async function join(pictures, name, width, height, columns) {
 
 await shoot('desktop', 'modern', [ [ 'movie', 'details' ], [ 'home', 'home' ], [ 'movies', 'library' ] ], 2);
 await shoot('tv', 'classic', [ [ 'home', 'tv' ] ], 1);
-await join(await shoot('phone', 'modern', [ [ 'home' ], [ 'movie' ], [ 'album' ], [ 'actionSheet' ] ], 2), 'phone', 300, 650, 4);
+await join(await shoot('phone', 'modern', [ [ 'home' ], [ 'movie' ], [ 'nowPlaying' ], [ 'actionSheet' ] ], 2), 'phone', 300, 650, 4);
 const accents = [];
 for (const accent of [ '240, 178, 92', '255, 143, 122', '180, 160, 255', '128, 214, 166' ]) {
     accents.push(...await shoot('phone', 'modern', [ [ 'album' ] ], 2, `\n:root { --hadal-accent: ${accent}; }`));

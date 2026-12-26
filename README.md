@@ -10,7 +10,7 @@ Hadal is the successor of [Abyss](https://github.com/AumGupta/abyss-jellyfin) by
 |---|---|
 | ![Home](docs/images/home.jpg) | ![Library](docs/images/library.jpg) |
 
-![Home, film, album and a menu on a phone](docs/images/phone.jpg)
+![Home, film, music and a menu on a phone](docs/images/phone.jpg)
 
 ![Home on a television, with a clear focus ring](docs/images/tv.jpg)
 

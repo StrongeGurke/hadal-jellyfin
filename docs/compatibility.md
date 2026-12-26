@@ -8,17 +8,19 @@ All tests ran against real Jellyfin servers in containers, with a library of gen
 
 | Engine | Jellyfin | Scope | Result |
 |---|---|---|---|
-| Chromium 159 | 12.4 | 9 screen sizes, classic and modern interface, 21 pages, 9 menus and players, keyboard, hover, the island at the top with buttons of plugins and without a user, backdrop, reduced motion, real installation | 529 of 529 checks |
-| Chromium 159 | 10.11.11 | the same | 529 of 529 checks |
-| Firefox 159 | 12.4 | desktop, tablet, phone and television | 308 of 308 checks |
-| WebKit 27.2 (Linux build) | 12.4 | desktop, tablet, phone and television | 308 of 308 checks, see below |
+| Chromium 159 | 12.4 | 9 screen sizes, classic and modern interface, 21 pages, 9 menus and players, keyboard, hover, the island with buttons of plugins, without a user, at the bottom of phones and together with music, messages, backdrop, reduced motion, real installation | 546 of 546 checks, see below |
+| Chromium 159 | 10.11.11 | the same | 546 of 546 checks, see below |
+| Firefox 159 | 12.4 | desktop, tablet, two phones and television | 321 of 321 checks |
+| WebKit 27.2 (Linux build) | 12.4 | desktop, tablet, two phones and television | 317 of 317 checks, see below |
 | Chrome 70, 79, 87 and 94 | 12.4 | television, 6 pages | no problems |
 | Chrome 64 | 12.4 | television, 6 pages | no problems |
 | Chrome 56 | 12.4 and 10.11.11 | television, 6 pages | no problems |
 
 The screen sizes are 1440x900, 2560x1080, 820x1180, 480x800, 390x844, 320x568, 844x390, 1920x1080 and 1280x720. Each check looks for sideways scrolling, unreadable contrast, covered titles, missing focus, script errors, requests for outside stylesheets, fonts or images, blur and endless animations.
 
-Two oddities came up once and could not be repeated. In an earlier WebKit run, one page reported "ResizeObserver loop completed with undelivered notifications" and looked right; it did not come back in 37 more tries with and without the theme. In the last run on 10.11.11, the first browser session after the server had started never received the custom CSS, so 21 of its checks failed. The same group passed when it was repeated, and so did eight more sessions after a restart. The cause is unknown.
+In Chromium, 540 checks passed in one run of 2.4.0 on each version. The other 6 all concerned the end of pages and the header on phones; after a fix they passed when the 30 checks of the island on phones were repeated. The rows with Chrome 56 to 94 are from 2.3.1.
+
+Two oddities came up once and could not be repeated. In an earlier WebKit run, one page reported "ResizeObserver loop completed with undelivered notifications" and looked right; it did not come back in 37 more tries with and without the theme. In a run of 2.3.1 on 10.11.11, the first browser session after the server had started never received the custom CSS, so 21 of its checks failed. The same group passed when it was repeated, and so did eight more sessions after a restart. The cause is unknown.
 
 Two things differ in WebKit, both also without any custom CSS. Jellyfin sends HLS to an iPhone, which only WebKit on Apple systems plays by itself, so the phone tests get the file directly. And WebKit loses the keyboard focus when Jellyfin changes the page, so the keyboard tests open each page anew. Video playback in Safari itself remains **untested**.
 
@@ -26,7 +28,7 @@ Arabic (right to left) was checked by eye in Chromium, on desktop and phone. For
 
 ### Official apps
 
-These are the real apps, but they ran in an emulator and on a virtual screen, **not on physical devices**. Colours, speed and touch on a real one can differ.
+These are the real apps, but they ran in an emulator and on a virtual screen, **not on physical devices**. Colours, speed and touch on a real one can differ. They were tried with 2.3.1, before the island moved to the bottom on phones. **The new place was not tried in the Android app**, only in browser engines at the size of a phone, and there without an on-screen keyboard or a notch.
 
 | App | Where | Looked at | Result |
 |---|---|---|---|
@@ -55,7 +57,7 @@ These clients show the web interface of the server or of a bundled web client, s
 - Titles are replaced by logos only in browsers with `:has()`, such as Chrome 105, Safari 15.4 and Firefox 121 or newer. Older ones show both.
 - Typefaces were only seen as they appear on Linux. San Francisco, Segoe UI and Roboto were not checked.
 - Subtitles overlap the player controls while these are visible, as they do without a theme.
-- Of the plugins, only JellyNotify 1.2.0 and JellyfinWrapped 1.0.2 were tested on Jellyfin 12.4 and 10.11.11, and Media Bar Enhanced 3.14.0 and the header buttons of Jellyfin Enhanced 12.19.0 and 12.20.0 on 12.4, in Chromium and Firefox. Trailers inside the slideshow were not played, and of its transitions only the fade was looked at. Others are covered as far as they use the elements of Jellyfin, such as its header buttons and dialogs. If a colourful look was picked in one of the two, its colours stay and only the shapes change. The story of JellyfinWrapped keeps its own look.
+- Of the plugins, only JellyNotify 1.2.0 and JellyfinWrapped 1.0.2 were tested on Jellyfin 12.4 and 10.11.11, and Media Bar Enhanced 3.14.0 and the header buttons of Jellyfin Enhanced 12.19.0 and 12.20.0 on 12.4, in Chromium and Firefox. The arrangement of 2.4.0 on phones was looked at with all of them on 12.4 in Chromium. Trailers inside the slideshow were not played, and of its transitions only the fade was looked at. Others are covered as far as they use the elements of Jellyfin, such as its header buttons and dialogs. If a colourful look was picked in one of the two, its colours stay and only the shapes change. The story of JellyfinWrapped keeps its own look.
 - Settings pages of plugins are part of the dashboard and therefore not reachable.
 - The posters of a library do not follow the scrolling. With a hundred of them this doubled the cost of a frame.
 - The mark of the current view only glides in browsers with anchor positioning, seen in Chromium 159 and Firefox 159. The names in the island only fold away with a mouse, because a finger could not find out what the symbols mean.
