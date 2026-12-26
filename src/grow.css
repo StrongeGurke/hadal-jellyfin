@@ -278,18 +278,18 @@ html .jn-panel {
     .MuiPopover-paper,
     .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper,
     .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
-        transition: clip-path 520ms var(--hadal-spring), opacity 160ms ease-out !important;
+        transition: clip-path 360ms var(--hadal-spring), opacity 160ms ease-out !important;
     }
 
     .MuiPopover-paper[style*="opacity: 0"],
     .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"],
     .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper[style*="opacity: 0"] {
-        transition: clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1), opacity 160ms ease-in 50ms !important;
+        transition: clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1), opacity 160ms ease-in 30ms !important;
     }
 
     .MuiMenu-root[id^="app-"][id$="-menu"] .MuiList-root,
     .MuiMenu-root#user-view-overflow-menu .MuiList-root {
-        transition: opacity 240ms ease-out 90ms, transform 520ms var(--hadal-spring) 40ms;
+        transition: opacity 170ms ease-out 50ms, transform 360ms var(--hadal-spring) 20ms;
     }
 
     .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"] .MuiList-root,
@@ -298,11 +298,11 @@ html .jn-panel {
     }
 
     html .jn-panel {
-        animation: hadal-panel-in 560ms var(--hadal-spring) both;
+        animation: hadal-panel-in 390ms var(--hadal-spring) both;
     }
 
     html .jn-panel.jn-leaving {
-        animation: hadal-panel-out 240ms cubic-bezier(0.4, 0, 0.6, 1) both;
+        animation: hadal-panel-out 170ms cubic-bezier(0.4, 0, 0.6, 1) both;
     }
 }
 

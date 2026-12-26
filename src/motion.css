@@ -2,7 +2,7 @@
    page opens, so it is kept short here and left out on televisions. The duration stays above
    zero because the web client waits for the end of the animation. */
 .backdropImageFadeIn {
-    animation-duration: 320ms;
+    animation-duration: 220ms;
 }
 
 /* Pages arrive softly. The page itself only fades, because a transform would take fixed
@@ -31,7 +31,7 @@
 
 .layout-desktop .libraryPage:not(.hide),
 .layout-mobile .libraryPage:not(.hide) {
-    animation: hadal-fade 280ms ease-out backwards;
+    animation: hadal-fade 200ms ease-out backwards;
 }
 
 .layout-desktop .detailRibbon,
@@ -40,27 +40,27 @@
 .layout-mobile .detailLogo,
 .layout-desktop .homeSectionsContainer > .verticalSection,
 .layout-mobile .homeSectionsContainer > .verticalSection {
-    animation: hadal-rise 520ms var(--hadal-ease) backwards;
+    animation: hadal-rise 360ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .detailPagePrimaryContent,
 .layout-mobile .detailPagePrimaryContent {
-    animation: hadal-rise 520ms 70ms var(--hadal-ease) backwards;
+    animation: hadal-rise 360ms 40ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(2),
 .layout-mobile .homeSectionsContainer > .verticalSection:nth-child(2) {
-    animation-delay: 60ms;
+    animation-delay: 35ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(3),
 .layout-mobile .homeSectionsContainer > .verticalSection:nth-child(3) {
-    animation-delay: 120ms;
+    animation-delay: 65ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(n + 4),
 .layout-mobile .homeSectionsContainer > .verticalSection:nth-child(n + 4) {
-    animation-delay: 170ms;
+    animation-delay: 95ms;
 }
 
 /* Tabs, lists and tools */
@@ -92,67 +92,67 @@
 
 .layout-desktop .pageTabContent.is-active,
 .layout-mobile .pageTabContent.is-active {
-    animation: hadal-fade 320ms ease-out backwards;
+    animation: hadal-fade 220ms ease-out backwards;
 }
 
 /* The first rows of a library arrive one card after the other. */
 .layout-desktop .vertical-wrap > .card:nth-child(-n + 24),
 .layout-mobile .vertical-wrap > .card:nth-child(-n + 9) {
-    animation: hadal-arrive 640ms var(--hadal-ease) backwards;
+    animation: hadal-arrive 450ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .vertical-wrap > .card:nth-child(4n + 2),
 .layout-mobile .vertical-wrap > .card:nth-child(3n + 2) {
-    animation-delay: 45ms;
+    animation-delay: 25ms;
 }
 
 .layout-desktop .vertical-wrap > .card:nth-child(4n + 3),
 .layout-mobile .vertical-wrap > .card:nth-child(3n + 3) {
-    animation-delay: 90ms;
+    animation-delay: 50ms;
 }
 
 .layout-desktop .vertical-wrap > .card:nth-child(4n + 4) {
-    animation-delay: 135ms;
+    animation-delay: 75ms;
 }
 
 /* The buttons of a film pop up in a row, and a heart or check mark beats when it is set. */
 .layout-desktop .mainDetailButtons > .detailButton,
 .layout-mobile .mainDetailButtons > .detailButton {
-    animation: hadal-pop 420ms 160ms var(--hadal-spring) backwards;
+    animation: hadal-pop 290ms 90ms var(--hadal-spring) backwards;
 }
 
 .layout-desktop .mainDetailButtons > .detailButton:nth-child(n + 4),
 .layout-mobile .mainDetailButtons > .detailButton:nth-child(n + 4) {
-    animation-delay: 215ms;
+    animation-delay: 120ms;
 }
 
 .layout-desktop .mainDetailButtons > .detailButton:nth-child(n + 8),
 .layout-mobile .mainDetailButtons > .detailButton:nth-child(n + 8) {
-    animation-delay: 270ms;
+    animation-delay: 150ms;
 }
 
 .ratingbutton-icon-withrating,
 .playstatebutton-icon-played {
-    animation: hadal-beat 460ms var(--hadal-ease);
+    animation: hadal-beat 320ms var(--hadal-ease);
 }
 
 /* Entries of a menu follow the island that opens. */
 .layout-desktop .actionSheetMenuItem,
 .layout-mobile .actionSheetMenuItem,
 .MuiMenu-paper .MuiMenuItem-root {
-    animation: hadal-rise 320ms var(--hadal-ease) backwards;
+    animation: hadal-rise 220ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .actionSheetMenuItem:nth-child(n + 3),
 .layout-mobile .actionSheetMenuItem:nth-child(n + 3),
 .MuiMenu-paper .MuiMenuItem-root:nth-child(n + 3) {
-    animation-delay: 35ms;
+    animation-delay: 20ms;
 }
 
 .layout-desktop .actionSheetMenuItem:nth-child(n + 6),
 .layout-mobile .actionSheetMenuItem:nth-child(n + 6),
 .MuiMenu-paper .MuiMenuItem-root:nth-child(n + 6) {
-    animation-delay: 70ms;
+    animation-delay: 40ms;
 }
 
 /* Rows further down arrive while they are scrolled into view, where the browser can do that
@@ -219,14 +219,14 @@
    row follows a finger or trackpad, the client switches the transition itself off. */
 @media (prefers-reduced-motion: no-preference) {
     .layout-desktop .animatedScrollX {
-        transition-duration: 760ms !important;
+        transition-duration: 530ms !important;
         transition-timing-function: var(--hadal-glide) !important;
     }
 }
 
 /* The cards of the first rows arrive one after the other. */
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(-n + 8) {
-    animation: hadal-arrive 720ms 385ms var(--hadal-ease) backwards;
+    animation: hadal-arrive 500ms 210ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(1) {
@@ -234,34 +234,34 @@
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(2) {
-    animation-delay: 55ms;
+    animation-delay: 30ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(3) {
-    animation-delay: 110ms;
+    animation-delay: 60ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(4) {
-    animation-delay: 165ms;
+    animation-delay: 90ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(5) {
-    animation-delay: 220ms;
+    animation-delay: 120ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(6) {
-    animation-delay: 275ms;
+    animation-delay: 150ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(7) {
-    animation-delay: 330ms;
+    animation-delay: 180ms;
 }
 
 /* The pill of the current view opens from its middle. */
 .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary,
 .layout-desktop .emby-tab-button-active,
 .layout-mobile .emby-tab-button-active {
-    animation: hadal-pill 460ms var(--hadal-spring);
+    animation: hadal-pill 320ms var(--hadal-spring);
 }
 
 @keyframes hadal-pill {
@@ -279,7 +279,7 @@
 /* What was watched fills up. */
 .layout-desktop .itemProgressBarForeground,
 .layout-mobile .itemProgressBarForeground {
-    animation: hadal-grow 1100ms 420ms var(--hadal-ease) backwards;
+    animation: hadal-grow 770ms 230ms var(--hadal-ease) backwards;
     transform-origin: left center;
 }
 
@@ -290,7 +290,7 @@
 /* Tracks, episodes and other lists */
 .layout-desktop .vertical-list > .listItem:nth-child(-n + 12),
 .layout-mobile .vertical-list > .listItem:nth-child(-n + 12) {
-    animation: hadal-rise 460ms 200ms var(--hadal-ease) backwards;
+    animation: hadal-rise 320ms 110ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .vertical-list > .listItem:nth-child(1),
@@ -300,22 +300,22 @@
 
 .layout-desktop .vertical-list > .listItem:nth-child(2),
 .layout-mobile .vertical-list > .listItem:nth-child(2) {
-    animation-delay: 40ms;
+    animation-delay: 20ms;
 }
 
 .layout-desktop .vertical-list > .listItem:nth-child(3),
 .layout-mobile .vertical-list > .listItem:nth-child(3) {
-    animation-delay: 80ms;
+    animation-delay: 45ms;
 }
 
 .layout-desktop .vertical-list > .listItem:nth-child(4),
 .layout-mobile .vertical-list > .listItem:nth-child(4) {
-    animation-delay: 120ms;
+    animation-delay: 65ms;
 }
 
 .layout-desktop .vertical-list > .listItem:nth-child(5),
 .layout-mobile .vertical-list > .listItem:nth-child(5) {
-    animation-delay: 160ms;
+    animation-delay: 90ms;
 }
 
 /* Sign-in */
@@ -323,21 +323,21 @@
 .layout-desktop #loginPage .visualLoginForm,
 .layout-mobile #loginPage .manualLoginForm,
 .layout-mobile #loginPage .visualLoginForm {
-    animation: hadal-arrive 720ms var(--hadal-ease) backwards;
+    animation: hadal-arrive 500ms var(--hadal-ease) backwards;
 }
 
 /* A set check mark pops. */
 .layout-desktop .checkboxIcon-checked,
 .layout-mobile .checkboxIcon-checked {
-    animation: hadal-pop 320ms var(--hadal-spring);
+    animation: hadal-pop 220ms var(--hadal-spring);
 }
 
 @media (hover: hover) and (pointer: fine) {
     /* The play button of a poster comes forward, the small ones follow from below. Nothing is
        transformed while it is hidden: a hundred posters would pay for it while scrolling. */
     .layout-desktop .card-hoverable:hover .cardOverlayContainer > .cardOverlayFab-primary {
-        animation: hadal-forward 520ms var(--hadal-spring);
-        transition: transform 420ms var(--hadal-spring);
+        animation: hadal-forward 360ms var(--hadal-spring);
+        transition: transform 290ms var(--hadal-spring);
     }
 
     .layout-desktop .card-hoverable .cardOverlayContainer > .cardOverlayFab-primary:hover {
@@ -345,14 +345,14 @@
     }
 
     .layout-desktop .card-hoverable:hover .cardOverlayButton-br {
-        animation: hadal-follow 520ms var(--hadal-ease);
+        animation: hadal-follow 360ms var(--hadal-ease);
     }
 
     /* Symbols in the header lean towards the pointer. */
     .MuiAppBar-root .MuiIconButton-root .MuiSvgIcon-root,
     .MuiAppBar-root .MuiButton-text .MuiButton-startIcon,
     .headerButton > .material-icons {
-        transition: transform 420ms var(--hadal-spring);
+        transition: transform 290ms var(--hadal-spring);
     }
 
     .MuiAppBar-root .MuiIconButton-root:hover .MuiSvgIcon-root,
@@ -363,7 +363,7 @@
 
     /* The arrow behind a heading points the way. */
     .sectionTitleTextButton > .material-icons {
-        transition: transform 420ms var(--hadal-ease);
+        transition: transform 290ms var(--hadal-ease);
     }
 
     .sectionTitleTextButton:hover > .material-icons {
@@ -377,7 +377,7 @@
     /* The letters swell around the pointer. */
     .layout-desktop .alphaPicker-fixed-right .alphaPickerButton,
     .layout-desktop .alphaPicker-fixed-right .MuiToggleButton-root {
-        transition: transform 320ms var(--hadal-ease), background-color var(--hadal-speed), color var(--hadal-speed);
+        transition: transform 220ms var(--hadal-ease), background-color var(--hadal-speed), color var(--hadal-speed);
     }
 
     .layout-desktop .alphaPicker-fixed-right .alphaPickerButton:hover,
@@ -393,7 +393,7 @@
 
     /* Arrows beside a row */
     .emby-scrollbuttons-button > .material-icons {
-        transition: transform 420ms var(--hadal-spring);
+        transition: transform 290ms var(--hadal-spring);
     }
 
     .emby-scrollbuttons-button:hover > .material-icons {
@@ -420,7 +420,7 @@
 /* Everything that can be pressed gives way a little. */
 .layout-desktop .emby-button:not(.card):not(.listItem):active,
 .layout-mobile .emby-button:not(.card):not(.listItem):active,
-.MuiAppBar-root .MuiButtonBase-root:active {
+.MuiAppBar-root .MuiStack-root > .MuiButton-text:active {
     transform: scale(0.95);
     transition-duration: 90ms;
 }

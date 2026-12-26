@@ -57,12 +57,12 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .dialog[style*="scaleup"] {
-        animation-duration: 360ms !important;
+        animation-duration: 250ms !important;
         animation-timing-function: var(--hadal-spring) !important;
     }
 
     .dialog[style*="slideup"] {
-        animation-duration: 420ms !important;
+        animation-duration: 290ms !important;
         animation-timing-function: var(--hadal-ease) !important;
     }
 }
@@ -83,7 +83,7 @@
 
 @media (max-width: 40em) and (prefers-reduced-motion: no-preference) {
     .layout-mobile .actionsheet-not-fullscreen[style*="scaleup"] {
-        animation-duration: 420ms !important;
+        animation-duration: 290ms !important;
         animation-name: hadal-sheet-in !important;
         animation-timing-function: var(--hadal-ease) !important;
     }

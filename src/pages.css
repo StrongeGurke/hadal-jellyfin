@@ -73,7 +73,7 @@
     margin: 0.25em 0.2em;
     padding: 0.65em 1.15em;
     text-decoration: none;
-    transition: background-color var(--hadal-speed), transform 260ms var(--hadal-spring);
+    transition: background-color var(--hadal-speed), transform 180ms var(--hadal-spring);
 }
 
 .searchSuggestionsList .button-link:active {

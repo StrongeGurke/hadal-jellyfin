@@ -43,13 +43,13 @@
     --hadal-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto;
 
     /* Motion: small feedback, things that arrive, and islands that spring into place. */
-    --hadal-speed: 200ms;
+    --hadal-speed: 140ms;
     --hadal-ease: cubic-bezier(0.16, 1, 0.3, 1);
     --hadal-glide: cubic-bezier(0.22, 0.8, 0.24, 1);
     --hadal-spring: cubic-bezier(0.16, 1.2, 0.3, 1);
 }
 
-/* A real spring where the browser can draw one: it takes about half a second and swings a little. */
+/* A real spring where the browser can draw one: it takes about a third of a second and swings a little. */
 @supports (transition-timing-function: linear(0, 1)) {
     :root {
         --hadal-spring: linear(0, 0.063 4%, 0.206 8%, 0.375 12%, 0.579 17%, 0.746 22%, 0.867 27%, 0.947 32%, 0.993 37%, 1.017 42%, 1.025 48%, 1.022 55%, 1.013 64%, 1.004 75%, 1);

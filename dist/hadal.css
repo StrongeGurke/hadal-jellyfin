@@ -1,4 +1,4 @@
-/*! Hadal 2.6.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
+/*! Hadal 2.7.0 | MIT | Copyright (c) 2026 StrongeGurke | Successor of Abyss, Copyright (c) 2026 Om Gupta | https://github.com/StrongeGurke/hadal-jellyfin */
 /*
  * Design tokens. Every value here can be overridden after the @import line in the
  * custom CSS field. Tokens marked "R, G, B" hold bare channels, so that the theme can
@@ -44,13 +44,13 @@
     --hadal-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto;
 
     /* Motion: small feedback, things that arrive, and islands that spring into place. */
-    --hadal-speed: 200ms;
+    --hadal-speed: 140ms;
     --hadal-ease: cubic-bezier(0.16, 1, 0.3, 1);
     --hadal-glide: cubic-bezier(0.22, 0.8, 0.24, 1);
     --hadal-spring: cubic-bezier(0.16, 1.2, 0.3, 1);
 }
 
-/* A real spring where the browser can draw one: it takes about half a second and swings a little. */
+/* A real spring where the browser can draw one: it takes about a third of a second and swings a little. */
 @supports (transition-timing-function: linear(0, 1)) {
     :root {
         --hadal-spring: linear(0, 0.063 4%, 0.206 8%, 0.375 12%, 0.579 17%, 0.746 22%, 0.867 27%, 0.947 32%, 0.993 37%, 1.017 42%, 1.025 48%, 1.022 55%, 1.013 64%, 1.004 75%, 1);
@@ -260,7 +260,7 @@ a[data-role="button"],
 .raised {
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11);
     box-shadow: inset 0 0 0 1px var(--hadal-line);
-    transition: background-color 200ms, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 140ms, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
     transition: background-color var(--hadal-speed), transform var(--hadal-speed) var(--hadal-ease);
 }
 
@@ -302,12 +302,12 @@ a[data-role="button"],
 }
 
 .paper-icon-button-light {
-    transition: background-color 200ms, color 200ms;
+    transition: background-color 140ms, color 140ms;
     transition: background-color var(--hadal-speed), color var(--hadal-speed);
 }
 
 .paper-icon-button-light > .material-icons {
-    transition: transform 200ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: transform 140ms cubic-bezier(0.16, 1.2, 0.3, 1);
     transition: transform var(--hadal-speed) var(--hadal-spring);
 }
 
@@ -449,7 +449,7 @@ a[data-role="button"],
     color: var(--hadal-muted);
     margin: 0 0.05em;
     padding: 0.72em 1.25em;
-    transition: background-color 200ms, color 200ms;
+    transition: background-color 140ms, color 140ms;
     transition: background-color var(--hadal-speed), color var(--hadal-speed);
 }
 
@@ -597,8 +597,8 @@ a[data-role="button"],
 
 @media (hover: hover) and (pointer: fine) {
     .layout-desktop .alphaPickerButton {
-        transition: transform 260ms cubic-bezier(0.16, 1.2, 0.3, 1), background-color 200ms;
-        transition: transform 260ms var(--hadal-spring), background-color var(--hadal-speed);
+        transition: transform 180ms cubic-bezier(0.16, 1.2, 0.3, 1), background-color 140ms;
+        transition: transform 180ms var(--hadal-spring), background-color var(--hadal-speed);
     }
 
     .layout-desktop .alphaPickerButton:hover {
@@ -646,8 +646,8 @@ a[data-role="button"],
     right: 0;
     top: 0;
     transform: translate3d(0, -45%, 0);
-    transition: opacity 420ms ease-out, transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
-    transition: opacity 420ms ease-out, transform 560ms var(--hadal-ease);
+    transition: opacity 290ms ease-out, transform 390ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 290ms ease-out, transform 390ms var(--hadal-ease);
     z-index: -1;
 }
 
@@ -983,13 +983,13 @@ a[data-role="button"],
 
     .layout-desktop .card-hoverable .cardBox:not(.visualCardBox) .cardScalable,
     .layout-desktop .card-hoverable .cardBox.visualCardBox {
-        transition: transform 520ms cubic-bezier(0.22, 0.8, 0.24, 1);
-        transition: transform 520ms var(--hadal-glide);
+        transition: transform 360ms cubic-bezier(0.22, 0.8, 0.24, 1);
+        transition: transform 360ms var(--hadal-glide);
     }
 
     .layout-desktop .card-hoverable .cardBox:not(.visualCardBox) .cardText {
-        transition: transform 520ms cubic-bezier(0.22, 0.8, 0.24, 1);
-        transition: transform 520ms var(--hadal-glide);
+        transition: transform 360ms cubic-bezier(0.22, 0.8, 0.24, 1);
+        transition: transform 360ms var(--hadal-glide);
     }
 
     .layout-desktop .card-hoverable:hover .cardBox:not(.visualCardBox) .cardScalable {
@@ -1192,7 +1192,7 @@ a[data-role="button"],
 .cardOverlayContainer {
     background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.16) 55%, rgba(0, 0, 0, 0) 100%);
     overflow: hidden;
-    transition: opacity 320ms ease-out;
+    transition: opacity 220ms ease-out;
 }
 
 .cardOverlayContainer > .cardOverlayFab-primary {
@@ -1208,8 +1208,8 @@ a[data-role="button"],
     color: #000000;
     color: var(--hadal-on-accent);
     transform: scale(1.1);
-    transition: transform 260ms cubic-bezier(0.16, 1.2, 0.3, 1);
-    transition: transform 260ms var(--hadal-spring);
+    transition: transform 180ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: transform 180ms var(--hadal-spring);
 }
 
 .cardOverlayButtonIcon {
@@ -1661,8 +1661,8 @@ a[data-role="button"],
     margin: 0 0.55em 0.55em 0 !important;
     min-width: 3.1em;
     padding: 0 0.65em !important;
-    transition: background-color 200ms, transform 260ms cubic-bezier(0.16, 1.2, 0.3, 1);
-    transition: background-color var(--hadal-speed), transform 260ms var(--hadal-spring);
+    transition: background-color 140ms, transform 180ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: background-color var(--hadal-speed), transform 180ms var(--hadal-spring);
 }
 
 [dir="rtl"] .mainDetailButtons .detailButton {
@@ -2176,8 +2176,8 @@ progress::-moz-progress-bar {
 
 @media (prefers-reduced-motion: no-preference) {
     .dialog[style*="scaleup"] {
-        -webkit-animation-duration: 360ms !important;
-                animation-duration: 360ms !important;
+        -webkit-animation-duration: 250ms !important;
+                animation-duration: 250ms !important;
         -webkit-animation-timing-function: cubic-bezier(0.16, 1.2, 0.3, 1) !important;
                 animation-timing-function: cubic-bezier(0.16, 1.2, 0.3, 1) !important;
         -webkit-animation-timing-function: var(--hadal-spring) !important;
@@ -2185,8 +2185,8 @@ progress::-moz-progress-bar {
     }
 
     .dialog[style*="slideup"] {
-        -webkit-animation-duration: 420ms !important;
-                animation-duration: 420ms !important;
+        -webkit-animation-duration: 290ms !important;
+                animation-duration: 290ms !important;
         -webkit-animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
                 animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
         -webkit-animation-timing-function: var(--hadal-ease) !important;
@@ -2210,8 +2210,8 @@ progress::-moz-progress-bar {
 
 @media (max-width: 40em) and (prefers-reduced-motion: no-preference) {
     .layout-mobile .actionsheet-not-fullscreen[style*="scaleup"] {
-        -webkit-animation-duration: 420ms !important;
-                animation-duration: 420ms !important;
+        -webkit-animation-duration: 290ms !important;
+                animation-duration: 290ms !important;
         -webkit-animation-name: hadal-sheet-in !important;
                 animation-name: hadal-sheet-in !important;
         -webkit-animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -2328,8 +2328,8 @@ progress::-moz-progress-bar {
     margin: 0 1em;
     max-width: 78em;
     padding: 1.1em 1.4em 0.7em;
-    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
-    transition: transform 420ms var(--hadal-ease);
+    transition: transform 290ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 290ms var(--hadal-ease);
 }
 
 .videoOsdBottom-hidden .osdControls {
@@ -2416,8 +2416,8 @@ progress::-moz-progress-bar {
     margin: 0 auto 0.9em;
     max-width: 84em;
     pointer-events: auto;
-    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
-    transition: transform 420ms var(--hadal-ease);
+    transition: transform 290ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 290ms var(--hadal-ease);
     width: 96%;
 }
 
@@ -2548,8 +2548,8 @@ progress::-moz-progress-bar {
     border-radius: 99px;
     color: #000000;
     color: var(--hadal-on-accent);
-    transition: opacity 240ms, transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
-    transition: opacity 240ms, transform 420ms var(--hadal-spring);
+    transition: opacity 170ms, transform 290ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: opacity 170ms, transform 290ms var(--hadal-spring);
 }
 
 .skip-button-hidden {
@@ -2573,7 +2573,7 @@ progress::-moz-progress-bar {
 
 @media (hover: hover) and (pointer: fine) {
     .programCell {
-        transition: background-color 200ms;
+        transition: background-color 140ms;
         transition: background-color var(--hadal-speed);
     }
 
@@ -2776,8 +2776,8 @@ progress::-moz-progress-bar {
     margin: 0.25em 0.2em;
     padding: 0.65em 1.15em;
     text-decoration: none;
-    transition: background-color 200ms, transform 260ms cubic-bezier(0.16, 1.2, 0.3, 1);
-    transition: background-color var(--hadal-speed), transform 260ms var(--hadal-spring);
+    transition: background-color 140ms, transform 180ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: background-color var(--hadal-speed), transform 180ms var(--hadal-spring);
 }
 
 .searchSuggestionsList .button-link:active {
@@ -2796,7 +2796,7 @@ progress::-moz-progress-bar {
     border: 1px solid var(--hadal-line) !important;
     border-radius: 20px;
     margin-bottom: 0.45em !important;
-    transition: background-color 200ms;
+    transition: background-color 140ms;
     transition: background-color var(--hadal-speed);
 }
 
@@ -2996,7 +2996,7 @@ html .jn-tab {
     border-radius: 99px;
     flex: 1 1 auto;
     padding: 8px 12px;
-    transition: background-color 200ms, color 200ms;
+    transition: background-color 140ms, color 140ms;
     transition: background-color var(--hadal-speed), color var(--hadal-speed);
 }
 
@@ -3364,8 +3364,8 @@ html .jw .jw-btn {
     overflow: hidden;
     padding: 0 13px;
     text-transform: none;
-    transition: background-color 200ms, color 200ms, font-size 380ms cubic-bezier(0.16, 1, 0.3, 1);
-    transition: background-color var(--hadal-speed), color var(--hadal-speed), font-size 380ms var(--hadal-ease);
+    transition: background-color 140ms, color 140ms, font-size 270ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color var(--hadal-speed), color var(--hadal-speed), font-size 270ms var(--hadal-ease);
     white-space: nowrap;
     z-index: 1;
 }
@@ -3395,8 +3395,8 @@ html .jw .jw-btn {
 .MuiAppBar-root .MuiStack-root > .MuiButton-text .MuiButton-startIcon > * {
     font-size: 20px;
     margin: 0 8px 0 0;
-    transition: font-size 380ms cubic-bezier(0.16, 1, 0.3, 1), margin 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms, transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
-    transition: font-size 380ms var(--hadal-ease), margin 380ms var(--hadal-ease), opacity var(--hadal-speed), transform 420ms var(--hadal-spring);
+    transition: font-size 270ms cubic-bezier(0.16, 1, 0.3, 1), margin 270ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms, transform 290ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: font-size 270ms var(--hadal-ease), margin 270ms var(--hadal-ease), opacity var(--hadal-speed), transform 290ms var(--hadal-spring);
 }
 
 [dir="rtl"] .MuiAppBar-root .MuiStack-root > .MuiButton-text .MuiButton-startIcon > * {
@@ -3440,8 +3440,8 @@ html .jw .jw-btn {
     margin: 0 !important;
     min-width: 0;
     padding: 0 !important;
-    transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
-    transition: background-size 320ms var(--hadal-ease), transform 420ms var(--hadal-spring);
+    transition: background-size 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 290ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: background-size 220ms var(--hadal-ease), transform 290ms var(--hadal-spring);
     width: 42px !important;
 }
 
@@ -3607,7 +3607,7 @@ html .jw .jw-btn {
     @supports selector(:has(*)) {
         .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary:nth-child(-n + 11) {
             background-color: transparent;
-            transition-delay: 0s, 120ms, 0s;
+            transition-delay: 0s, 65ms, 0s;
         }
 
         .MuiAppBar-root .MuiStack-root {
@@ -3743,8 +3743,8 @@ html .jw .jw-btn {
     }
 
     .MuiAppBar-colorTransparent .MuiStack-root::before {
-        transition: left 560ms cubic-bezier(0.16, 1.2, 0.3, 1), right 560ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 160ms ease-out;
-        transition: left 560ms var(--hadal-spring), right 560ms var(--hadal-spring), opacity 160ms ease-out;
+        transition: left 390ms cubic-bezier(0.16, 1.2, 0.3, 1), right 390ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 160ms ease-out;
+        transition: left 390ms var(--hadal-spring), right 390ms var(--hadal-spring), opacity 160ms ease-out;
     }
 }
 
@@ -3807,8 +3807,8 @@ html .jw .jw-btn {
     top: -64px;
     transform: scale(0.7, 0.5);
     transform-origin: 50% 0;
-    transition: opacity 260ms ease-out, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
-    transition: opacity 260ms ease-out, transform 420ms var(--hadal-ease);
+    transition: opacity 180ms ease-out, transform 290ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 180ms ease-out, transform 290ms var(--hadal-ease);
     z-index: -1;
 }
 
@@ -3823,8 +3823,8 @@ html .jw .jw-btn {
    island. It keeps its place for a moment, so that the pointer can cross the gap. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
     .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
-        transition: opacity 220ms ease-out, transform 460ms cubic-bezier(0.16, 1.2, 0.3, 1), visibility 0s;
-        transition: opacity 220ms ease-out, transform 460ms var(--hadal-spring), visibility 0s;
+        transition: opacity 220ms ease-out, transform 320ms cubic-bezier(0.16, 1.2, 0.3, 1), visibility 0s;
+        transition: opacity 220ms ease-out, transform 320ms var(--hadal-spring), visibility 0s;
     }
 
     .MuiAppBar-colorDefault .MuiToolbar-root + .MuiToolbar-root {
@@ -3976,27 +3976,27 @@ html .jw .jw-btn {
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child {
-    -webkit-animation: hadal-open 900ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
-            animation: hadal-open 900ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
+    -webkit-animation: hadal-open 630ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
+            animation: hadal-open 630ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child > .headerButton {
-    -webkit-animation: hadal-join 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-join 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-join 520ms var(--hadal-ease) backwards;
-            animation: hadal-join 520ms var(--hadal-ease) backwards;
+    -webkit-animation: hadal-join 360ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-join 360ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-join 360ms var(--hadal-ease) backwards;
+            animation: hadal-join 360ms var(--hadal-ease) backwards;
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child > .headerButton > .material-icons {
-    -webkit-animation: hadal-join-sign 420ms ease-out 100ms backwards;
-            animation: hadal-join-sign 420ms ease-out 100ms backwards;
+    -webkit-animation: hadal-join-sign 290ms ease-out 55ms backwards;
+            animation: hadal-join-sign 290ms ease-out 55ms backwards;
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child > .je-header-actions-host {
-    -webkit-animation: hadal-join-group 620ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-join-group 620ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-join-group 620ms var(--hadal-ease) backwards;
-            animation: hadal-join-group 620ms var(--hadal-ease) backwards;
+    -webkit-animation: hadal-join-group 430ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-join-group 430ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-join-group 430ms var(--hadal-ease) backwards;
+            animation: hadal-join-group 430ms var(--hadal-ease) backwards;
 }
 
 /*
@@ -4006,8 +4006,8 @@ html .jw .jw-btn {
 @media (prefers-reduced-motion: no-preference) {
     .MuiAppBar-root > .MuiToolbar-root:first-child,
     .skinHeader .headerTop {
-        transition: opacity 180ms ease-out, transform 520ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        transition: opacity 180ms ease-out, transform 520ms var(--hadal-spring);
+        transition: opacity 180ms ease-out, transform 360ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: opacity 180ms ease-out, transform 360ms var(--hadal-spring);
     }
 
     @supports selector(:has(*)) {
@@ -4016,14 +4016,6 @@ html .jw .jw-btn {
         body:has(> .dialogBackdropOpened) .skinHeader .headerTop {
             transform: scale(0.94);
         }
-    }
-
-    /* It gives way under a finger or a click. */
-    .MuiAppBar-root > .MuiToolbar-root:first-child:active,
-    .layout-mobile .skinHeader .headerTop:active,
-    .layout-desktop .skinHeader .headerTop:active {
-        transform: scale(0.965);
-        transition-duration: 180ms, 160ms;
     }
 }
 
@@ -4052,8 +4044,8 @@ html .jw .jw-btn {
     padding: 0.8em 1.4em;
     text-align: center;
     transform: translate3d(0, -58px, 0) scale(0.5);
-    transition: opacity 200ms ease-out, transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1);
-    transition: opacity 200ms ease-out, transform 560ms var(--hadal-spring);
+    transition: opacity 200ms ease-out, transform 390ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    transition: opacity 200ms ease-out, transform 390ms var(--hadal-spring);
 }
 
 .toast.toastVisible {
@@ -4064,7 +4056,7 @@ html .jw .jw-btn {
 .toast.toastHide {
     opacity: 0;
     transform: scale(0.8);
-    transition: opacity 200ms ease-in, transform 260ms ease-in;
+    transition: opacity 200ms ease-in, transform 180ms ease-in;
 }
 
 /* While something loads, a drop comes off the island. Short loads are over before it shows. During
@@ -4188,8 +4180,8 @@ html .jw .jw-btn {
     .layout-mobile .skinHeader:not(.osdHeader) .headerTabs {
         padding-top: calc(0px + 6px);
         padding-top: calc(var(--hadal-top) + 6px);
-        transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
-        transition: transform 320ms var(--hadal-ease);
+        transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 220ms var(--hadal-ease);
     }
 
     .layout-mobile .skinHeader.headroom--unpinned:not(.osdHeader) .headerTabs {
@@ -4302,12 +4294,12 @@ html .jw .jw-btn {
         margin-bottom: calc(0px + 4px);
         margin-bottom: calc(var(--hadal-bottom) + 4px);
         padding-bottom: 60px;
-        transition: opacity 200ms ease-out, transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1), -webkit-clip-path 560ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        transition: clip-path 560ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 200ms ease-out, transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        transition: clip-path 560ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 200ms ease-out, transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1), -webkit-clip-path 560ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        transition: opacity 200ms ease-out, transform 560ms var(--hadal-spring), -webkit-clip-path 560ms var(--hadal-spring);
-        transition: clip-path 560ms var(--hadal-spring), opacity 200ms ease-out, transform 560ms var(--hadal-spring);
-        transition: clip-path 560ms var(--hadal-spring), opacity 200ms ease-out, transform 560ms var(--hadal-spring), -webkit-clip-path 560ms var(--hadal-spring);
+        transition: opacity 200ms ease-out, transform 390ms cubic-bezier(0.16, 1.2, 0.3, 1), -webkit-clip-path 390ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: clip-path 390ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 200ms ease-out, transform 390ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: clip-path 390ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 200ms ease-out, transform 390ms cubic-bezier(0.16, 1.2, 0.3, 1), -webkit-clip-path 390ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: opacity 200ms ease-out, transform 390ms var(--hadal-spring), -webkit-clip-path 390ms var(--hadal-spring);
+        transition: clip-path 390ms var(--hadal-spring), opacity 200ms ease-out, transform 390ms var(--hadal-spring);
+        transition: clip-path 390ms var(--hadal-spring), opacity 200ms ease-out, transform 390ms var(--hadal-spring), -webkit-clip-path 390ms var(--hadal-spring);
     }
 
     .layout-mobile .nowPlayingBar-hidden {
@@ -4316,12 +4308,12 @@ html .jw .jw-btn {
         opacity: 0;
         pointer-events: none;
         transform: none;
-        transition: opacity 160ms ease-in 140ms, -webkit-clip-path 300ms cubic-bezier(0.16, 1, 0.3, 1);
-        transition: clip-path 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease-in 140ms;
-        transition: clip-path 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease-in 140ms, -webkit-clip-path 300ms cubic-bezier(0.16, 1, 0.3, 1);
-        transition: opacity 160ms ease-in 140ms, -webkit-clip-path 300ms var(--hadal-ease);
-        transition: clip-path 300ms var(--hadal-ease), opacity 160ms ease-in 140ms;
-        transition: clip-path 300ms var(--hadal-ease), opacity 160ms ease-in 140ms, -webkit-clip-path 300ms var(--hadal-ease);
+        transition: opacity 160ms ease-in 75ms, -webkit-clip-path 210ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: clip-path 210ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease-in 75ms;
+        transition: clip-path 210ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease-in 75ms, -webkit-clip-path 210ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: opacity 160ms ease-in 75ms, -webkit-clip-path 210ms var(--hadal-ease);
+        transition: clip-path 210ms var(--hadal-ease), opacity 160ms ease-in 75ms;
+        transition: clip-path 210ms var(--hadal-ease), opacity 160ms ease-in 75ms, -webkit-clip-path 210ms var(--hadal-ease);
     }
 
     .layout-mobile .toastContainer,
@@ -4874,26 +4866,26 @@ html .jn-panel {
     .MuiPopover-paper,
     .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper,
     .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper {
-        transition: opacity 160ms ease-out, -webkit-clip-path 520ms cubic-bezier(0.16, 1.2, 0.3, 1) !important;
-        transition: clip-path 520ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 160ms ease-out !important;
-        transition: clip-path 520ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 160ms ease-out, -webkit-clip-path 520ms cubic-bezier(0.16, 1.2, 0.3, 1) !important;
-        transition: opacity 160ms ease-out, -webkit-clip-path 520ms var(--hadal-spring) !important;
-        transition: clip-path 520ms var(--hadal-spring), opacity 160ms ease-out !important;
-        transition: clip-path 520ms var(--hadal-spring), opacity 160ms ease-out, -webkit-clip-path 520ms var(--hadal-spring) !important;
+        transition: opacity 160ms ease-out, -webkit-clip-path 360ms cubic-bezier(0.16, 1.2, 0.3, 1) !important;
+        transition: clip-path 360ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 160ms ease-out !important;
+        transition: clip-path 360ms cubic-bezier(0.16, 1.2, 0.3, 1), opacity 160ms ease-out, -webkit-clip-path 360ms cubic-bezier(0.16, 1.2, 0.3, 1) !important;
+        transition: opacity 160ms ease-out, -webkit-clip-path 360ms var(--hadal-spring) !important;
+        transition: clip-path 360ms var(--hadal-spring), opacity 160ms ease-out !important;
+        transition: clip-path 360ms var(--hadal-spring), opacity 160ms ease-out, -webkit-clip-path 360ms var(--hadal-spring) !important;
     }
 
     .MuiPopover-paper[style*="opacity: 0"],
     .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"],
     .MuiMenu-root#user-view-overflow-menu > .MuiMenu-paper[style*="opacity: 0"] {
-        transition: opacity 160ms ease-in 50ms, -webkit-clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1) !important;
-        transition: clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1), opacity 160ms ease-in 50ms !important;
-        transition: clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1), opacity 160ms ease-in 50ms, -webkit-clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1) !important;
+        transition: opacity 160ms ease-in 30ms, -webkit-clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1) !important;
+        transition: clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1), opacity 160ms ease-in 30ms !important;
+        transition: clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1), opacity 160ms ease-in 30ms, -webkit-clip-path 210ms cubic-bezier(0.4, 0, 0.6, 1) !important;
     }
 
     .MuiMenu-root[id^="app-"][id$="-menu"] .MuiList-root,
     .MuiMenu-root#user-view-overflow-menu .MuiList-root {
-        transition: opacity 240ms ease-out 90ms, transform 520ms cubic-bezier(0.16, 1.2, 0.3, 1) 40ms;
-        transition: opacity 240ms ease-out 90ms, transform 520ms var(--hadal-spring) 40ms;
+        transition: opacity 170ms ease-out 50ms, transform 360ms cubic-bezier(0.16, 1.2, 0.3, 1) 20ms;
+        transition: opacity 170ms ease-out 50ms, transform 360ms var(--hadal-spring) 20ms;
     }
 
     .MuiMenu-root[id^="app-"][id$="-menu"] > .MuiMenu-paper[style*="opacity: 0"] .MuiList-root,
@@ -4902,15 +4894,15 @@ html .jn-panel {
     }
 
     html .jn-panel {
-        -webkit-animation: hadal-panel-in 560ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
-                animation: hadal-panel-in 560ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
-        -webkit-animation: hadal-panel-in 560ms var(--hadal-spring) both;
-                animation: hadal-panel-in 560ms var(--hadal-spring) both;
+        -webkit-animation: hadal-panel-in 390ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
+                animation: hadal-panel-in 390ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
+        -webkit-animation: hadal-panel-in 390ms var(--hadal-spring) both;
+                animation: hadal-panel-in 390ms var(--hadal-spring) both;
     }
 
     html .jn-panel.jn-leaving {
-        -webkit-animation: hadal-panel-out 240ms cubic-bezier(0.4, 0, 0.6, 1) both;
-                animation: hadal-panel-out 240ms cubic-bezier(0.4, 0, 0.6, 1) both;
+        -webkit-animation: hadal-panel-out 170ms cubic-bezier(0.4, 0, 0.6, 1) both;
+                animation: hadal-panel-out 170ms cubic-bezier(0.4, 0, 0.6, 1) both;
     }
 }
 
@@ -5130,49 +5122,49 @@ html .jn-panel {
 
 @media (prefers-reduced-motion: no-preference) {
     .videoOsd-appBar button {
-        transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1);
-        transition: background-size 320ms var(--hadal-ease);
+        transition: background-size 220ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background-size 220ms var(--hadal-ease);
     }
 
     .osdHeader > .headerTop,
     .osdHeader > .videoOsd-appBar {
-        transition: transform 520ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        transition: transform 520ms var(--hadal-spring);
+        transition: transform 360ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: transform 360ms var(--hadal-spring);
     }
 
     .osdHeader.osdHeader-hidden > .headerTop,
     .osdHeader.osdHeader-hidden > .videoOsd-appBar {
         transform: translate3d(0, -34px, 0) scale(0.78);
-        transition: transform 300ms ease-in;
+        transition: transform 210ms ease-in;
     }
 
     .osdControls {
         transform-origin: 50% 100%;
-        transition: border-radius 260ms cubic-bezier(0.16, 1, 0.3, 1), transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        transition: border-radius 260ms var(--hadal-ease), transform 560ms var(--hadal-spring);
+        transition: border-radius 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 390ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: border-radius 180ms var(--hadal-ease), transform 390ms var(--hadal-spring);
     }
 
     .videoOsdBottom-hidden .osdControls {
         transform: translate3d(0, 34px, 0) scale(0.78);
-        transition: transform 300ms ease-in;
+        transition: transform 210ms ease-in;
     }
 
     .osdControls .buttons,
     .osdControls > .flex {
-        transition: opacity 260ms ease-out 80ms, transform 560ms cubic-bezier(0.16, 1.2, 0.3, 1) 40ms;
-        transition: opacity 260ms ease-out 80ms, transform 560ms var(--hadal-spring) 40ms;
+        transition: opacity 180ms ease-out 45ms, transform 390ms cubic-bezier(0.16, 1.2, 0.3, 1) 20ms;
+        transition: opacity 180ms ease-out 45ms, transform 390ms var(--hadal-spring) 20ms;
     }
 
     .videoOsdBottom-hidden .osdControls .buttons,
     .videoOsdBottom-hidden .osdControls > .flex {
         opacity: 0;
         transform: translate3d(0, 12px, 0);
-        transition: opacity 160ms ease-in, transform 300ms ease-in;
+        transition: opacity 160ms ease-in, transform 210ms ease-in;
     }
 
     .osdControls .btnPause {
-        transition: background-color 200ms, color 200ms, transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        transition: background-color var(--hadal-speed), color var(--hadal-speed), transform 420ms var(--hadal-spring);
+        transition: background-color 140ms, color 140ms, transform 290ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: background-color var(--hadal-speed), color var(--hadal-speed), transform 290ms var(--hadal-spring);
     }
 
     .osdControls .btnPause:active {
@@ -5312,8 +5304,8 @@ html .jn-panel {
         @media (prefers-reduced-motion: no-preference) {
             .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaleup"],
             .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaleup"] {
-                -webkit-animation-duration: 520ms !important;
-                        animation-duration: 520ms !important;
+                -webkit-animation-duration: 360ms !important;
+                        animation-duration: 360ms !important;
                 -webkit-animation-name: hadal-watch-in !important;
                         animation-name: hadal-watch-in !important;
                 -webkit-animation-timing-function: cubic-bezier(0.16, 1.2, 0.3, 1) !important;
@@ -5332,6 +5324,202 @@ html .jn-panel {
                         animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1) !important;
             }
         }
+    }
+}
+/*
+ * The island takes part in what happens. A symbol answers for itself when it is pressed, and the
+ * island only holds still and lets its menu flow out. All of this is transform, opacity and
+ * clip-path, starts at once and ends.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    @supports selector(:has(*)) {
+        /* It gives way only where nothing else answers: beside the symbols. */
+        .MuiAppBar-root > .MuiToolbar-root:first-child:active:not(:has(a:active, button:active, input:active)),
+        .skinHeader:not(.osdHeader) .headerTop:active:not(:has(a:active, button:active, input:active)) {
+            transform: scale(0.965);
+            transition-duration: 90ms;
+        }
+
+        /* It swells while a message drops out of it, and when a button of a film is pressed. */
+        body:has(> .toastContainer > .toastVisible) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> .toastContainer > .toastVisible) .skinHeader:not(.osdHeader) .headerTop,
+        body:has(.mainDetailButtons > .detailButton:active) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(.mainDetailButtons > .detailButton:active) .skinHeader:not(.osdHeader) .headerTop {
+            transform: scale(1.03);
+        }
+    }
+
+    /* The pressed symbol sinks in and springs back. */
+    .MuiAppBar-root .MuiIconButton-root .MuiSvgIcon-root,
+    .MuiAppBar-root .MuiIconButton-root .MuiAvatar-root,
+    .headerButton > .material-icons {
+        transition: transform 300ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: transform 300ms var(--hadal-spring);
+    }
+
+    .MuiAppBar-root .MuiToolbar-root .MuiIconButton-root:active .MuiSvgIcon-root,
+    .MuiAppBar-root .MuiToolbar-root .MuiIconButton-root:active .MuiAvatar-root,
+    .skinHeader .headerButton:active > .material-icons,
+    .MuiAppBar-root .headerButton:active > .material-icons {
+        transform: scale(0.8);
+        transition-duration: 70ms;
+    }
+
+    /* Entries of a menu lean towards the pointer. */
+    .MuiMenu-paper .MuiListItemIcon-root > .MuiSvgIcon-root,
+    .actionSheetMenuItem .actionsheetMenuItemIcon {
+        transition: transform 260ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: transform 260ms var(--hadal-spring);
+    }
+
+    /* The search field of a wide window flows out of the island. */
+    @-webkit-keyframes hadal-flow {
+        from {
+            opacity: 0;
+            transform: translate3d(0, -64px, 0) scale(0.6);
+        }
+
+        50% {
+            opacity: 1;
+        }
+    }
+    @keyframes hadal-flow {
+        from {
+            opacity: 0;
+            transform: translate3d(0, -64px, 0) scale(0.6);
+        }
+
+        50% {
+            opacity: 1;
+        }
+    }
+
+    .layout-desktop .searchFieldsInner {
+        -webkit-animation: hadal-flow 420ms cubic-bezier(0.16, 1.2, 0.3, 1) backwards;
+                animation: hadal-flow 420ms cubic-bezier(0.16, 1.2, 0.3, 1) backwards;
+        -webkit-animation: hadal-flow 420ms var(--hadal-spring) backwards;
+                animation: hadal-flow 420ms var(--hadal-spring) backwards;
+    }
+
+    /* So do dialogs, and they return there. */
+    @-webkit-keyframes hadal-dialog-in {
+        from {
+            -webkit-clip-path: inset(0 24% 82% 24% round 26px);
+                    clip-path: inset(0 24% 82% 24% round 26px);
+            opacity: 0;
+            transform: translate3d(0, -22vh, 0) scale(0.7);
+        }
+
+        30% {
+            opacity: 1;
+        }
+
+        to {
+            -webkit-clip-path: inset(-32px -32px -48px -32px round 28px);
+                    clip-path: inset(-32px -32px -48px -32px round 28px);
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes hadal-dialog-in {
+        from {
+            -webkit-clip-path: inset(0 24% 82% 24% round 26px);
+                    clip-path: inset(0 24% 82% 24% round 26px);
+            opacity: 0;
+            transform: translate3d(0, -22vh, 0) scale(0.7);
+        }
+
+        30% {
+            opacity: 1;
+        }
+
+        to {
+            -webkit-clip-path: inset(-32px -32px -48px -32px round 28px);
+                    clip-path: inset(-32px -32px -48px -32px round 28px);
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @-webkit-keyframes hadal-dialog-out {
+        from {
+            -webkit-clip-path: inset(-32px -32px -48px -32px round 28px);
+                    clip-path: inset(-32px -32px -48px -32px round 28px);
+            opacity: 1;
+            transform: none;
+        }
+
+        to {
+            -webkit-clip-path: inset(0 24% 82% 24% round 26px);
+                    clip-path: inset(0 24% 82% 24% round 26px);
+            opacity: 0;
+            transform: translate3d(0, -16vh, 0) scale(0.7);
+        }
+    }
+
+    @keyframes hadal-dialog-out {
+        from {
+            -webkit-clip-path: inset(-32px -32px -48px -32px round 28px);
+                    clip-path: inset(-32px -32px -48px -32px round 28px);
+            opacity: 1;
+            transform: none;
+        }
+
+        to {
+            -webkit-clip-path: inset(0 24% 82% 24% round 26px);
+                    clip-path: inset(0 24% 82% 24% round 26px);
+            opacity: 0;
+            transform: translate3d(0, -16vh, 0) scale(0.7);
+        }
+    }
+
+    @media (min-width: 900px) and (min-height: 481px) {
+        .layout-desktop .dialog:not(.actionSheet):not(.dialog-fullscreen)[style*="scaleup"] {
+            -webkit-animation-duration: 380ms !important;
+                    animation-duration: 380ms !important;
+            -webkit-animation-name: hadal-dialog-in !important;
+                    animation-name: hadal-dialog-in !important;
+        }
+
+        .layout-desktop .dialog:not(.actionSheet):not(.dialog-fullscreen)[style*="scaledown"] {
+            -webkit-animation-duration: 180ms !important;
+                    animation-duration: 180ms !important;
+            -webkit-animation-name: hadal-dialog-out !important;
+                    animation-name: hadal-dialog-out !important;
+            -webkit-animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1) !important;
+                    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1) !important;
+        }
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .MuiMenu-paper .MuiMenuItem-root:hover .MuiListItemIcon-root > .MuiSvgIcon-root,
+    .actionSheetMenuItem:hover .actionsheetMenuItemIcon {
+        transform: scale(1.16);
+    }
+
+    /* The neighbours of a symbol make room for it. */
+    .MuiAppBar-root .MuiIconButton-root:hover + .MuiIconButton-root .MuiSvgIcon-root,
+    .headerButton:hover + .headerButton > .material-icons {
+        transform: translate3d(3px, 0, 0) scale(0.94);
+    }
+
+    @supports selector(:has(*)) {
+        .MuiAppBar-root .MuiIconButton-root:has(+ .MuiIconButton-root:hover) .MuiSvgIcon-root,
+        .headerButton:has(+ .headerButton:hover) > .material-icons {
+            transform: translate3d(-3px, 0, 0) scale(0.94);
+        }
+    }
+}
+
+/* A symbol stays lit as long as its menu hangs from the island. */
+@supports selector(:has(*)) {
+    body:has(> #app-user-menu:not(.MuiModal-hidden)) [aria-controls="app-user-menu"],
+    body:has(> #app-sync-play-menu:not(.MuiModal-hidden)) [aria-controls="app-sync-play-menu"],
+    body:has(> [id^="app-remote-play"]:not(.MuiModal-hidden)) [aria-controls^="app-remote-play"],
+    body:has(> #user-view-overflow-menu:not(.MuiModal-hidden)) [aria-controls="user-view-overflow-menu"],
+    body:has(> .jn-panel:not(.jn-leaving)) .jn-bell {
+        background-size: 38px 38px !important;
     }
 }
 /* Media Bar Enhanced, a plugin that puts a slideshow on top of the home page. The picture melts
@@ -5391,7 +5579,7 @@ html .jn-panel {
 #slides-container .logo-container,
 #slides-container .plot-container {
     opacity: 0;
-    transition: opacity 240ms ease-out;
+    transition: opacity 170ms ease-out;
 }
 
 #slides-container .slide.active .button-container,
@@ -5452,8 +5640,8 @@ html .jn-panel {
     height: 48px;
     letter-spacing: -0.01em;
     opacity: 1;
-    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms, color 200ms;
-    transition: transform 420ms var(--hadal-ease), background-color var(--hadal-speed), color var(--hadal-speed);
+    transition: transform 290ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms, color 140ms;
+    transition: transform 290ms var(--hadal-ease), background-color var(--hadal-speed), color var(--hadal-speed);
 }
 
 #slides-container .play-button,
@@ -5481,10 +5669,10 @@ html .jn-panel {
 }
 
 #slides-container .slide.active .favorite-button.favorited::before {
-    -webkit-animation: hadal-beat 460ms cubic-bezier(0.16, 1, 0.3, 1);
-            animation: hadal-beat 460ms cubic-bezier(0.16, 1, 0.3, 1);
-    -webkit-animation: hadal-beat 460ms var(--hadal-ease);
-            animation: hadal-beat 460ms var(--hadal-ease);
+    -webkit-animation: hadal-beat 320ms cubic-bezier(0.16, 1, 0.3, 1);
+            animation: hadal-beat 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-animation: hadal-beat 320ms var(--hadal-ease);
+            animation: hadal-beat 320ms var(--hadal-ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -5571,32 +5759,32 @@ html .jn-panel {
 /* Arrivals. On small windows the plugin places these with transforms, so they only fade there. */
 @media (min-width: 768px) and (min-height: 768px) {
     .layout-desktop #slides-container .slide.active .logo-container {
-        -webkit-animation: hadal-rise 760ms 120ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-                animation: hadal-rise 760ms 120ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-        -webkit-animation: hadal-rise 760ms 120ms var(--hadal-ease) backwards;
-                animation: hadal-rise 760ms 120ms var(--hadal-ease) backwards;
+        -webkit-animation: hadal-rise 530ms 65ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+                animation: hadal-rise 530ms 65ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        -webkit-animation: hadal-rise 530ms 65ms var(--hadal-ease) backwards;
+                animation: hadal-rise 530ms 65ms var(--hadal-ease) backwards;
     }
 
     .layout-desktop #slides-container .slide.active .info-container {
-        -webkit-animation: hadal-rise 760ms 180ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-                animation: hadal-rise 760ms 180ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-        -webkit-animation: hadal-rise 760ms 180ms var(--hadal-ease) backwards;
-                animation: hadal-rise 760ms 180ms var(--hadal-ease) backwards;
+        -webkit-animation: hadal-rise 530ms 100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+                animation: hadal-rise 530ms 100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        -webkit-animation: hadal-rise 530ms 100ms var(--hadal-ease) backwards;
+                animation: hadal-rise 530ms 100ms var(--hadal-ease) backwards;
     }
 
     .layout-desktop #slides-container .slide.active .genre,
     .layout-desktop #slides-container .slide.active .plot-container {
-        -webkit-animation: hadal-rise 760ms 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-                animation: hadal-rise 760ms 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-        -webkit-animation: hadal-rise 760ms 240ms var(--hadal-ease) backwards;
-                animation: hadal-rise 760ms 240ms var(--hadal-ease) backwards;
+        -webkit-animation: hadal-rise 530ms 130ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+                animation: hadal-rise 530ms 130ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        -webkit-animation: hadal-rise 530ms 130ms var(--hadal-ease) backwards;
+                animation: hadal-rise 530ms 130ms var(--hadal-ease) backwards;
     }
 
     .layout-desktop #slides-container .slide.active .button-container {
-        -webkit-animation: hadal-rise 760ms 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-                animation: hadal-rise 760ms 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-        -webkit-animation: hadal-rise 760ms 300ms var(--hadal-ease) backwards;
-                animation: hadal-rise 760ms 300ms var(--hadal-ease) backwards;
+        -webkit-animation: hadal-rise 530ms 165ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+                animation: hadal-rise 530ms 165ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        -webkit-animation: hadal-rise 530ms 165ms var(--hadal-ease) backwards;
+                animation: hadal-rise 530ms 165ms var(--hadal-ease) backwards;
     }
 }
 
@@ -5608,7 +5796,7 @@ html .jn-panel {
     .layout-desktop #slides-container .slide:not(.active) .logo-container,
     .layout-desktop #slides-container .slide:not(.active) .plot-container {
         transform: translate3d(0, -18px, 0);
-        transition: opacity 240ms ease-out, transform 240ms ease-in;
+        transition: opacity 170ms ease-out, transform 170ms ease-in;
     }
 }
 
@@ -5647,10 +5835,10 @@ html .jn-panel {
 
     @media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 768px) {
         .layout-desktop #slides-container .slide.active .button-container {
-            -webkit-animation: hadal-rise 760ms 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards, hadal-dissolve linear forwards;
-                    animation: hadal-rise 760ms 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards, hadal-dissolve linear forwards;
-            -webkit-animation: hadal-rise 760ms 300ms var(--hadal-ease) backwards, hadal-dissolve linear forwards;
-                    animation: hadal-rise 760ms 300ms var(--hadal-ease) backwards, hadal-dissolve linear forwards;
+            -webkit-animation: hadal-rise 530ms 165ms cubic-bezier(0.16, 1, 0.3, 1) backwards, hadal-dissolve linear forwards;
+                    animation: hadal-rise 530ms 165ms cubic-bezier(0.16, 1, 0.3, 1) backwards, hadal-dissolve linear forwards;
+            -webkit-animation: hadal-rise 530ms 165ms var(--hadal-ease) backwards, hadal-dissolve linear forwards;
+                    animation: hadal-rise 530ms 165ms var(--hadal-ease) backwards, hadal-dissolve linear forwards;
             animation-range: normal, 4vh 58vh;
             animation-timeline: auto, scroll(root);
         }
@@ -5680,7 +5868,7 @@ html .jn-panel {
 }
 
 .layout-tv .card.show-animation .cardBox {
-    transition: transform 200ms ease-out;
+    transition: transform 140ms ease-out;
     transition: transform var(--hadal-speed) ease-out;
 }
 
@@ -5787,8 +5975,8 @@ html .jn-panel {
    page opens, so it is kept short here and left out on televisions. The duration stays above
    zero because the web client waits for the end of the animation. */
 .backdropImageFadeIn {
-    -webkit-animation-duration: 320ms;
-            animation-duration: 320ms;
+    -webkit-animation-duration: 220ms;
+            animation-duration: 220ms;
 }
 
 /* Pages arrive softly. The page itself only fades, because a transform would take fixed
@@ -5838,8 +6026,8 @@ html .jn-panel {
 
 .layout-desktop .libraryPage:not(.hide),
 .layout-mobile .libraryPage:not(.hide) {
-    -webkit-animation: hadal-fade 280ms ease-out backwards;
-            animation: hadal-fade 280ms ease-out backwards;
+    -webkit-animation: hadal-fade 200ms ease-out backwards;
+            animation: hadal-fade 200ms ease-out backwards;
 }
 
 .layout-desktop .detailRibbon,
@@ -5848,36 +6036,36 @@ html .jn-panel {
 .layout-mobile .detailLogo,
 .layout-desktop .homeSectionsContainer > .verticalSection,
 .layout-mobile .homeSectionsContainer > .verticalSection {
-    -webkit-animation: hadal-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-rise 520ms var(--hadal-ease) backwards;
-            animation: hadal-rise 520ms var(--hadal-ease) backwards;
+    -webkit-animation: hadal-rise 360ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-rise 360ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-rise 360ms var(--hadal-ease) backwards;
+            animation: hadal-rise 360ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .detailPagePrimaryContent,
 .layout-mobile .detailPagePrimaryContent {
-    -webkit-animation: hadal-rise 520ms 70ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-rise 520ms 70ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-rise 520ms 70ms var(--hadal-ease) backwards;
-            animation: hadal-rise 520ms 70ms var(--hadal-ease) backwards;
+    -webkit-animation: hadal-rise 360ms 40ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-rise 360ms 40ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-rise 360ms 40ms var(--hadal-ease) backwards;
+            animation: hadal-rise 360ms 40ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(2),
 .layout-mobile .homeSectionsContainer > .verticalSection:nth-child(2) {
-    -webkit-animation-delay: 60ms;
-            animation-delay: 60ms;
+    -webkit-animation-delay: 35ms;
+            animation-delay: 35ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(3),
 .layout-mobile .homeSectionsContainer > .verticalSection:nth-child(3) {
-    -webkit-animation-delay: 120ms;
-            animation-delay: 120ms;
+    -webkit-animation-delay: 65ms;
+            animation-delay: 65ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(n + 4),
 .layout-mobile .homeSectionsContainer > .verticalSection:nth-child(n + 4) {
-    -webkit-animation-delay: 170ms;
-            animation-delay: 170ms;
+    -webkit-animation-delay: 95ms;
+            animation-delay: 95ms;
 }
 
 /* Tabs, lists and tools */
@@ -5934,87 +6122,87 @@ html .jn-panel {
 
 .layout-desktop .pageTabContent.is-active,
 .layout-mobile .pageTabContent.is-active {
-    -webkit-animation: hadal-fade 320ms ease-out backwards;
-            animation: hadal-fade 320ms ease-out backwards;
+    -webkit-animation: hadal-fade 220ms ease-out backwards;
+            animation: hadal-fade 220ms ease-out backwards;
 }
 
 /* The first rows of a library arrive one card after the other. */
 .layout-desktop .vertical-wrap > .card:nth-child(-n + 24),
 .layout-mobile .vertical-wrap > .card:nth-child(-n + 9) {
-    -webkit-animation: hadal-arrive 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-arrive 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-arrive 640ms var(--hadal-ease) backwards;
-            animation: hadal-arrive 640ms var(--hadal-ease) backwards;
+    -webkit-animation: hadal-arrive 450ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-arrive 450ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-arrive 450ms var(--hadal-ease) backwards;
+            animation: hadal-arrive 450ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .vertical-wrap > .card:nth-child(4n + 2),
 .layout-mobile .vertical-wrap > .card:nth-child(3n + 2) {
-    -webkit-animation-delay: 45ms;
-            animation-delay: 45ms;
+    -webkit-animation-delay: 25ms;
+            animation-delay: 25ms;
 }
 
 .layout-desktop .vertical-wrap > .card:nth-child(4n + 3),
 .layout-mobile .vertical-wrap > .card:nth-child(3n + 3) {
-    -webkit-animation-delay: 90ms;
-            animation-delay: 90ms;
+    -webkit-animation-delay: 50ms;
+            animation-delay: 50ms;
 }
 
 .layout-desktop .vertical-wrap > .card:nth-child(4n + 4) {
-    -webkit-animation-delay: 135ms;
-            animation-delay: 135ms;
+    -webkit-animation-delay: 75ms;
+            animation-delay: 75ms;
 }
 
 /* The buttons of a film pop up in a row, and a heart or check mark beats when it is set. */
 .layout-desktop .mainDetailButtons > .detailButton,
 .layout-mobile .mainDetailButtons > .detailButton {
-    -webkit-animation: hadal-pop 420ms 160ms cubic-bezier(0.16, 1.2, 0.3, 1) backwards;
-            animation: hadal-pop 420ms 160ms cubic-bezier(0.16, 1.2, 0.3, 1) backwards;
-    -webkit-animation: hadal-pop 420ms 160ms var(--hadal-spring) backwards;
-            animation: hadal-pop 420ms 160ms var(--hadal-spring) backwards;
+    -webkit-animation: hadal-pop 290ms 90ms cubic-bezier(0.16, 1.2, 0.3, 1) backwards;
+            animation: hadal-pop 290ms 90ms cubic-bezier(0.16, 1.2, 0.3, 1) backwards;
+    -webkit-animation: hadal-pop 290ms 90ms var(--hadal-spring) backwards;
+            animation: hadal-pop 290ms 90ms var(--hadal-spring) backwards;
 }
 
 .layout-desktop .mainDetailButtons > .detailButton:nth-child(n + 4),
 .layout-mobile .mainDetailButtons > .detailButton:nth-child(n + 4) {
-    -webkit-animation-delay: 215ms;
-            animation-delay: 215ms;
+    -webkit-animation-delay: 120ms;
+            animation-delay: 120ms;
 }
 
 .layout-desktop .mainDetailButtons > .detailButton:nth-child(n + 8),
 .layout-mobile .mainDetailButtons > .detailButton:nth-child(n + 8) {
-    -webkit-animation-delay: 270ms;
-            animation-delay: 270ms;
+    -webkit-animation-delay: 150ms;
+            animation-delay: 150ms;
 }
 
 .ratingbutton-icon-withrating,
 .playstatebutton-icon-played {
-    -webkit-animation: hadal-beat 460ms cubic-bezier(0.16, 1, 0.3, 1);
-            animation: hadal-beat 460ms cubic-bezier(0.16, 1, 0.3, 1);
-    -webkit-animation: hadal-beat 460ms var(--hadal-ease);
-            animation: hadal-beat 460ms var(--hadal-ease);
+    -webkit-animation: hadal-beat 320ms cubic-bezier(0.16, 1, 0.3, 1);
+            animation: hadal-beat 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-animation: hadal-beat 320ms var(--hadal-ease);
+            animation: hadal-beat 320ms var(--hadal-ease);
 }
 
 /* Entries of a menu follow the island that opens. */
 .layout-desktop .actionSheetMenuItem,
 .layout-mobile .actionSheetMenuItem,
 .MuiMenu-paper .MuiMenuItem-root {
-    -webkit-animation: hadal-rise 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-rise 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-rise 320ms var(--hadal-ease) backwards;
-            animation: hadal-rise 320ms var(--hadal-ease) backwards;
+    -webkit-animation: hadal-rise 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-rise 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-rise 220ms var(--hadal-ease) backwards;
+            animation: hadal-rise 220ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .actionSheetMenuItem:nth-child(n + 3),
 .layout-mobile .actionSheetMenuItem:nth-child(n + 3),
 .MuiMenu-paper .MuiMenuItem-root:nth-child(n + 3) {
-    -webkit-animation-delay: 35ms;
-            animation-delay: 35ms;
+    -webkit-animation-delay: 20ms;
+            animation-delay: 20ms;
 }
 
 .layout-desktop .actionSheetMenuItem:nth-child(n + 6),
 .layout-mobile .actionSheetMenuItem:nth-child(n + 6),
 .MuiMenu-paper .MuiMenuItem-root:nth-child(n + 6) {
-    -webkit-animation-delay: 70ms;
-            animation-delay: 70ms;
+    -webkit-animation-delay: 40ms;
+            animation-delay: 40ms;
 }
 
 /* Rows further down arrive while they are scrolled into view, where the browser can do that
@@ -6125,7 +6313,7 @@ html .jn-panel {
    row follows a finger or trackpad, the client switches the transition itself off. */
 @media (prefers-reduced-motion: no-preference) {
     .layout-desktop .animatedScrollX {
-        transition-duration: 760ms !important;
+        transition-duration: 530ms !important;
         transition-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1) !important;
         transition-timing-function: var(--hadal-glide) !important;
     }
@@ -6133,10 +6321,10 @@ html .jn-panel {
 
 /* The cards of the first rows arrive one after the other. */
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(-n + 8) {
-    -webkit-animation: hadal-arrive 720ms 385ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-arrive 720ms 385ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-arrive 720ms 385ms var(--hadal-ease) backwards;
-            animation: hadal-arrive 720ms 385ms var(--hadal-ease) backwards;
+    -webkit-animation: hadal-arrive 500ms 210ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-arrive 500ms 210ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-arrive 500ms 210ms var(--hadal-ease) backwards;
+            animation: hadal-arrive 500ms 210ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(1) {
@@ -6145,43 +6333,43 @@ html .jn-panel {
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(2) {
-    -webkit-animation-delay: 55ms;
-            animation-delay: 55ms;
+    -webkit-animation-delay: 30ms;
+            animation-delay: 30ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(3) {
-    -webkit-animation-delay: 110ms;
-            animation-delay: 110ms;
+    -webkit-animation-delay: 60ms;
+            animation-delay: 60ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(4) {
-    -webkit-animation-delay: 165ms;
-            animation-delay: 165ms;
+    -webkit-animation-delay: 90ms;
+            animation-delay: 90ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(5) {
-    -webkit-animation-delay: 220ms;
-            animation-delay: 220ms;
+    -webkit-animation-delay: 120ms;
+            animation-delay: 120ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(6) {
-    -webkit-animation-delay: 275ms;
-            animation-delay: 275ms;
+    -webkit-animation-delay: 150ms;
+            animation-delay: 150ms;
 }
 
 .layout-desktop .homeSectionsContainer > .verticalSection:nth-child(-n + 3) .scrollSlider > .card:nth-child(7) {
-    -webkit-animation-delay: 330ms;
-            animation-delay: 330ms;
+    -webkit-animation-delay: 180ms;
+            animation-delay: 180ms;
 }
 
 /* The pill of the current view opens from its middle. */
 .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary,
 .layout-desktop .emby-tab-button-active,
 .layout-mobile .emby-tab-button-active {
-    -webkit-animation: hadal-pill 460ms cubic-bezier(0.16, 1.2, 0.3, 1);
-            animation: hadal-pill 460ms cubic-bezier(0.16, 1.2, 0.3, 1);
-    -webkit-animation: hadal-pill 460ms var(--hadal-spring);
-            animation: hadal-pill 460ms var(--hadal-spring);
+    -webkit-animation: hadal-pill 320ms cubic-bezier(0.16, 1.2, 0.3, 1);
+            animation: hadal-pill 320ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    -webkit-animation: hadal-pill 320ms var(--hadal-spring);
+            animation: hadal-pill 320ms var(--hadal-spring);
 }
 
 @-webkit-keyframes hadal-pill {
@@ -6211,10 +6399,10 @@ html .jn-panel {
 /* What was watched fills up. */
 .layout-desktop .itemProgressBarForeground,
 .layout-mobile .itemProgressBarForeground {
-    -webkit-animation: hadal-grow 1100ms 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-grow 1100ms 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-grow 1100ms 420ms var(--hadal-ease) backwards;
-            animation: hadal-grow 1100ms 420ms var(--hadal-ease) backwards;
+    -webkit-animation: hadal-grow 770ms 230ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-grow 770ms 230ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-grow 770ms 230ms var(--hadal-ease) backwards;
+            animation: hadal-grow 770ms 230ms var(--hadal-ease) backwards;
     transform-origin: left center;
 }
 
@@ -6225,10 +6413,10 @@ html .jn-panel {
 /* Tracks, episodes and other lists */
 .layout-desktop .vertical-list > .listItem:nth-child(-n + 12),
 .layout-mobile .vertical-list > .listItem:nth-child(-n + 12) {
-    -webkit-animation: hadal-rise 460ms 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-rise 460ms 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-rise 460ms 200ms var(--hadal-ease) backwards;
-            animation: hadal-rise 460ms 200ms var(--hadal-ease) backwards;
+    -webkit-animation: hadal-rise 320ms 110ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-rise 320ms 110ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-rise 320ms 110ms var(--hadal-ease) backwards;
+            animation: hadal-rise 320ms 110ms var(--hadal-ease) backwards;
 }
 
 .layout-desktop .vertical-list > .listItem:nth-child(1),
@@ -6239,26 +6427,26 @@ html .jn-panel {
 
 .layout-desktop .vertical-list > .listItem:nth-child(2),
 .layout-mobile .vertical-list > .listItem:nth-child(2) {
-    -webkit-animation-delay: 40ms;
-            animation-delay: 40ms;
+    -webkit-animation-delay: 20ms;
+            animation-delay: 20ms;
 }
 
 .layout-desktop .vertical-list > .listItem:nth-child(3),
 .layout-mobile .vertical-list > .listItem:nth-child(3) {
-    -webkit-animation-delay: 80ms;
-            animation-delay: 80ms;
+    -webkit-animation-delay: 45ms;
+            animation-delay: 45ms;
 }
 
 .layout-desktop .vertical-list > .listItem:nth-child(4),
 .layout-mobile .vertical-list > .listItem:nth-child(4) {
-    -webkit-animation-delay: 120ms;
-            animation-delay: 120ms;
+    -webkit-animation-delay: 65ms;
+            animation-delay: 65ms;
 }
 
 .layout-desktop .vertical-list > .listItem:nth-child(5),
 .layout-mobile .vertical-list > .listItem:nth-child(5) {
-    -webkit-animation-delay: 160ms;
-            animation-delay: 160ms;
+    -webkit-animation-delay: 90ms;
+            animation-delay: 90ms;
 }
 
 /* Sign-in */
@@ -6266,31 +6454,31 @@ html .jn-panel {
 .layout-desktop #loginPage .visualLoginForm,
 .layout-mobile #loginPage .manualLoginForm,
 .layout-mobile #loginPage .visualLoginForm {
-    -webkit-animation: hadal-arrive 720ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            animation: hadal-arrive 720ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    -webkit-animation: hadal-arrive 720ms var(--hadal-ease) backwards;
-            animation: hadal-arrive 720ms var(--hadal-ease) backwards;
+    -webkit-animation: hadal-arrive 500ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation: hadal-arrive 500ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    -webkit-animation: hadal-arrive 500ms var(--hadal-ease) backwards;
+            animation: hadal-arrive 500ms var(--hadal-ease) backwards;
 }
 
 /* A set check mark pops. */
 .layout-desktop .checkboxIcon-checked,
 .layout-mobile .checkboxIcon-checked {
-    -webkit-animation: hadal-pop 320ms cubic-bezier(0.16, 1.2, 0.3, 1);
-            animation: hadal-pop 320ms cubic-bezier(0.16, 1.2, 0.3, 1);
-    -webkit-animation: hadal-pop 320ms var(--hadal-spring);
-            animation: hadal-pop 320ms var(--hadal-spring);
+    -webkit-animation: hadal-pop 220ms cubic-bezier(0.16, 1.2, 0.3, 1);
+            animation: hadal-pop 220ms cubic-bezier(0.16, 1.2, 0.3, 1);
+    -webkit-animation: hadal-pop 220ms var(--hadal-spring);
+            animation: hadal-pop 220ms var(--hadal-spring);
 }
 
 @media (hover: hover) and (pointer: fine) {
     /* The play button of a poster comes forward, the small ones follow from below. Nothing is
        transformed while it is hidden: a hundred posters would pay for it while scrolling. */
     .layout-desktop .card-hoverable:hover .cardOverlayContainer > .cardOverlayFab-primary {
-        -webkit-animation: hadal-forward 520ms cubic-bezier(0.16, 1.2, 0.3, 1);
-                animation: hadal-forward 520ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        -webkit-animation: hadal-forward 520ms var(--hadal-spring);
-                animation: hadal-forward 520ms var(--hadal-spring);
-        transition: transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        transition: transform 420ms var(--hadal-spring);
+        -webkit-animation: hadal-forward 360ms cubic-bezier(0.16, 1.2, 0.3, 1);
+                animation: hadal-forward 360ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        -webkit-animation: hadal-forward 360ms var(--hadal-spring);
+                animation: hadal-forward 360ms var(--hadal-spring);
+        transition: transform 290ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: transform 290ms var(--hadal-spring);
     }
 
     .layout-desktop .card-hoverable .cardOverlayContainer > .cardOverlayFab-primary:hover {
@@ -6298,18 +6486,18 @@ html .jn-panel {
     }
 
     .layout-desktop .card-hoverable:hover .cardOverlayButton-br {
-        -webkit-animation: hadal-follow 520ms cubic-bezier(0.16, 1, 0.3, 1);
-                animation: hadal-follow 520ms cubic-bezier(0.16, 1, 0.3, 1);
-        -webkit-animation: hadal-follow 520ms var(--hadal-ease);
-                animation: hadal-follow 520ms var(--hadal-ease);
+        -webkit-animation: hadal-follow 360ms cubic-bezier(0.16, 1, 0.3, 1);
+                animation: hadal-follow 360ms cubic-bezier(0.16, 1, 0.3, 1);
+        -webkit-animation: hadal-follow 360ms var(--hadal-ease);
+                animation: hadal-follow 360ms var(--hadal-ease);
     }
 
     /* Symbols in the header lean towards the pointer. */
     .MuiAppBar-root .MuiIconButton-root .MuiSvgIcon-root,
     .MuiAppBar-root .MuiButton-text .MuiButton-startIcon,
     .headerButton > .material-icons {
-        transition: transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        transition: transform 420ms var(--hadal-spring);
+        transition: transform 290ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: transform 290ms var(--hadal-spring);
     }
 
     .MuiAppBar-root .MuiIconButton-root:hover .MuiSvgIcon-root,
@@ -6320,8 +6508,8 @@ html .jn-panel {
 
     /* The arrow behind a heading points the way. */
     .sectionTitleTextButton > .material-icons {
-        transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
-        transition: transform 420ms var(--hadal-ease);
+        transition: transform 290ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 290ms var(--hadal-ease);
     }
 
     .sectionTitleTextButton:hover > .material-icons {
@@ -6335,8 +6523,8 @@ html .jn-panel {
     /* The letters swell around the pointer. */
     .layout-desktop .alphaPicker-fixed-right .alphaPickerButton,
     .layout-desktop .alphaPicker-fixed-right .MuiToggleButton-root {
-        transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms, color 200ms;
-        transition: transform 320ms var(--hadal-ease), background-color var(--hadal-speed), color var(--hadal-speed);
+        transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms, color 140ms;
+        transition: transform 220ms var(--hadal-ease), background-color var(--hadal-speed), color var(--hadal-speed);
     }
 
     .layout-desktop .alphaPicker-fixed-right .alphaPickerButton:hover,
@@ -6352,8 +6540,8 @@ html .jn-panel {
 
     /* Arrows beside a row */
     .emby-scrollbuttons-button > .material-icons {
-        transition: transform 420ms cubic-bezier(0.16, 1.2, 0.3, 1);
-        transition: transform 420ms var(--hadal-spring);
+        transition: transform 290ms cubic-bezier(0.16, 1.2, 0.3, 1);
+        transition: transform 290ms var(--hadal-spring);
     }
 
     .emby-scrollbuttons-button:hover > .material-icons {
@@ -6383,7 +6571,7 @@ html .jn-panel {
 /* Everything that can be pressed gives way a little. */
 .layout-desktop .emby-button:not(.card):not(.listItem):active,
 .layout-mobile .emby-button:not(.card):not(.listItem):active,
-.MuiAppBar-root .MuiButtonBase-root:active {
+.MuiAppBar-root .MuiStack-root > .MuiButton-text:active {
     transform: scale(0.95);
     transition-duration: 90ms;
 }

@@ -251,7 +251,7 @@
     overflow: hidden;
     padding: 0 13px;
     text-transform: none;
-    transition: background-color var(--hadal-speed), color var(--hadal-speed), font-size 380ms var(--hadal-ease);
+    transition: background-color var(--hadal-speed), color var(--hadal-speed), font-size 270ms var(--hadal-ease);
     white-space: nowrap;
     z-index: 1;
 }
@@ -279,7 +279,7 @@
 .MuiAppBar-root .MuiStack-root > .MuiButton-text .MuiButton-startIcon > * {
     font-size: 20px;
     margin: 0 8px 0 0;
-    transition: font-size 380ms var(--hadal-ease), margin 380ms var(--hadal-ease), opacity var(--hadal-speed), transform 420ms var(--hadal-spring);
+    transition: font-size 270ms var(--hadal-ease), margin 270ms var(--hadal-ease), opacity var(--hadal-speed), transform 290ms var(--hadal-spring);
 }
 
 [dir="rtl"] .MuiAppBar-root .MuiStack-root > .MuiButton-text .MuiButton-startIcon > * {
@@ -320,7 +320,7 @@
     margin: 0 !important;
     min-width: 0;
     padding: 0 !important;
-    transition: background-size 320ms var(--hadal-ease), transform 420ms var(--hadal-spring);
+    transition: background-size 220ms var(--hadal-ease), transform 290ms var(--hadal-spring);
     width: 42px !important;
 }
 
@@ -481,7 +481,7 @@
     @supports selector(:has(*)) {
         .MuiAppBar-root .MuiStack-root > .MuiButton-text.MuiButton-colorPrimary:nth-child(-n + 11) {
             background-color: transparent;
-            transition-delay: 0s, 120ms, 0s;
+            transition-delay: 0s, 65ms, 0s;
         }
 
         .MuiAppBar-root .MuiStack-root {
@@ -616,7 +616,7 @@
     }
 
     .MuiAppBar-colorTransparent .MuiStack-root::before {
-        transition: left 560ms var(--hadal-spring), right 560ms var(--hadal-spring), opacity 160ms ease-out;
+        transition: left 390ms var(--hadal-spring), right 390ms var(--hadal-spring), opacity 160ms ease-out;
     }
 }
 
@@ -675,7 +675,7 @@
     top: -64px;
     transform: scale(0.7, 0.5);
     transform-origin: 50% 0;
-    transition: opacity 260ms ease-out, transform 420ms var(--hadal-ease);
+    transition: opacity 180ms ease-out, transform 290ms var(--hadal-ease);
     z-index: -1;
 }
 
@@ -689,7 +689,7 @@
    island. It keeps its place for a moment, so that the pointer can cross the gap. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
     .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
-        transition: opacity 220ms ease-out, transform 460ms var(--hadal-spring), visibility 0s;
+        transition: opacity 220ms ease-out, transform 320ms var(--hadal-spring), visibility 0s;
     }
 
     .MuiAppBar-colorDefault .MuiToolbar-root + .MuiToolbar-root {
@@ -785,19 +785,19 @@
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child {
-    animation: hadal-open 900ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
+    animation: hadal-open 630ms cubic-bezier(0.45, 0, 0.2, 1) backwards;
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child > .headerButton {
-    animation: hadal-join 520ms var(--hadal-ease) backwards;
+    animation: hadal-join 360ms var(--hadal-ease) backwards;
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child > .headerButton > .material-icons {
-    animation: hadal-join-sign 420ms ease-out 100ms backwards;
+    animation: hadal-join-sign 290ms ease-out 55ms backwards;
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child > .je-header-actions-host {
-    animation: hadal-join-group 620ms var(--hadal-ease) backwards;
+    animation: hadal-join-group 430ms var(--hadal-ease) backwards;
 }
 
 /*
@@ -807,7 +807,7 @@
 @media (prefers-reduced-motion: no-preference) {
     .MuiAppBar-root > .MuiToolbar-root:first-child,
     .skinHeader .headerTop {
-        transition: opacity 180ms ease-out, transform 520ms var(--hadal-spring);
+        transition: opacity 180ms ease-out, transform 360ms var(--hadal-spring);
     }
 
     @supports selector(:has(*)) {
@@ -816,14 +816,6 @@
         body:has(> .dialogBackdropOpened) .skinHeader .headerTop {
             transform: scale(0.94);
         }
-    }
-
-    /* It gives way under a finger or a click. */
-    .MuiAppBar-root > .MuiToolbar-root:first-child:active,
-    .layout-mobile .skinHeader .headerTop:active,
-    .layout-desktop .skinHeader .headerTop:active {
-        transform: scale(0.965);
-        transition-duration: 180ms, 160ms;
     }
 }
 
@@ -851,7 +843,7 @@
     padding: 0.8em 1.4em;
     text-align: center;
     transform: translate3d(0, -58px, 0) scale(0.5);
-    transition: opacity 200ms ease-out, transform 560ms var(--hadal-spring);
+    transition: opacity 200ms ease-out, transform 390ms var(--hadal-spring);
 }
 
 .toast.toastVisible {
@@ -862,7 +854,7 @@
 .toast.toastHide {
     opacity: 0;
     transform: scale(0.8);
-    transition: opacity 200ms ease-in, transform 260ms ease-in;
+    transition: opacity 200ms ease-in, transform 180ms ease-in;
 }
 
 /* While something loads, a drop comes off the island. Short loads are over before it shows. During

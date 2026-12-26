@@ -24,7 +24,7 @@
     right: 0;
     top: 0;
     transform: translate3d(0, -45%, 0);
-    transition: opacity 420ms ease-out, transform 560ms var(--hadal-ease);
+    transition: opacity 290ms ease-out, transform 390ms var(--hadal-ease);
     z-index: -1;
 }
 

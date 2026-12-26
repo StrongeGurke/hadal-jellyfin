@@ -371,6 +371,38 @@ async function answers(browser, server, all, ui, profile) {
             if (Math.abs(box.left + box.right - width) > 4) problems.push(`the ${name} is not in the middle`);
             if (distance < 62 || distance > 100 || box.left < 0) problems.push(`the ${name} is ${Math.round(distance)} from the edge`);
         }
+        await page.evaluate(() => {
+            document.querySelector('.toastContainer').remove();
+            document.querySelector('.docspinner').classList.remove('mdlSpinnerActive');
+        });
+        await page.waitForTimeout(600);
+        // A pressed symbol answers for itself; the island gives way only beside the symbols.
+        if (!profile.startsWith('tv') && ui === 'modern') {
+            const bar = 'header.MuiAppBar-root .MuiToolbar-root';
+            const points = await page.evaluate(selector => {
+                const island = document.querySelector(selector);
+                const box = island.lastElementChild.getBoundingClientRect();
+                const y = box.top + box.height / 2;
+                const found = {};
+                for (let x = box.right - 1; x > 0; x--) {
+                    const element = document.elementFromPoint(x, y);
+                    if (element && island.contains(element)) found[element.closest('a, button') ? 'symbol' : 'beside'] ??= [ x - (element.closest('a, button') ? 10 : 0), y ];
+                }
+                return found;
+            }, bar);
+            for (const [ name, point ] of Object.entries(points)) {
+                await page.mouse.move(...point);
+                await page.waitForTimeout(500);
+                await page.mouse.down();
+                await page.waitForTimeout(250);
+                const still = await page.evaluate(selector => getComputedStyle(document.querySelector(selector)).transform === 'none', bar);
+                if (still !== (name === 'symbol')) problems.push(`the island ${still ? 'holds still' : 'gives way'} when pressed at a ${name}`);
+                await page.mouse.up();
+                await page.waitForTimeout(400);
+                await page.mouse.click(5, 400);
+                await page.waitForTimeout(400);
+            }
+        }
         return problems;
     }, page);
     await context.close();

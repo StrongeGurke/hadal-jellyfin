@@ -269,7 +269,7 @@
     margin: 0 0.55em 0.55em 0 !important;
     min-width: 3.1em;
     padding: 0 0.65em !important;
-    transition: background-color var(--hadal-speed), transform 260ms var(--hadal-spring);
+    transition: background-color var(--hadal-speed), transform 180ms var(--hadal-spring);
 }
 
 [dir="rtl"] .mainDetailButtons .detailButton {

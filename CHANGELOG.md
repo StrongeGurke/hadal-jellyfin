@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.7.0] - 2026-12-26
+
+### Changed
+
+- Everything answers sooner. Movements are about a third shorter and wait half as long for each other. The user menu, for example, is fully open after 0.41 instead of 0.6 seconds.
+- The island holds still when one of its symbols is pressed. The symbol itself sinks in and springs back, and only the menu flows out. The island gives way when it is pressed beside a symbol.
+- Dialogs of wide windows come out of the island and go back into it.
+- The stylesheet grew from 141 to 146 KB.
+
+### Added
+
+- A symbol stays lit as long as its menu is open, and its neighbours make room for it under the pointer.
+- The island swells while a message drops out of it and when a button of a film is pressed.
+- The search field of wide windows flows out of the island, and the symbols in menus lean towards the pointer.
+- A test that the island holds still under a pressed symbol and gives way beside it.
+
 ## [2.6.0] - 2026-12-26
 
 ### Changed
@@ -174,6 +190,7 @@ First release of Hadal, the successor of [Abyss](https://github.com/AumGupta/aby
 
 - The Spotlight banner and the installers, because they replace files of the web client.
 
+[2.7.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.7.0
 [2.6.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.6.0
 [2.5.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.5.0
 [2.4.0]: https://github.com/StrongeGurke/hadal-jellyfin/releases/tag/v2.4.0

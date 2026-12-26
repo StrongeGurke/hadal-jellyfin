@@ -52,7 +52,7 @@
 #slides-container .logo-container,
 #slides-container .plot-container {
     opacity: 0;
-    transition: opacity 240ms ease-out;
+    transition: opacity 170ms ease-out;
 }
 
 #slides-container .slide.active .button-container,
@@ -109,7 +109,7 @@
     height: 48px;
     letter-spacing: -0.01em;
     opacity: 1;
-    transition: transform 420ms var(--hadal-ease), background-color var(--hadal-speed), color var(--hadal-speed);
+    transition: transform 290ms var(--hadal-ease), background-color var(--hadal-speed), color var(--hadal-speed);
 }
 
 #slides-container .play-button,
@@ -134,7 +134,7 @@
 }
 
 #slides-container .slide.active .favorite-button.favorited::before {
-    animation: hadal-beat 460ms var(--hadal-ease);
+    animation: hadal-beat 320ms var(--hadal-ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -216,20 +216,20 @@
 /* Arrivals. On small windows the plugin places these with transforms, so they only fade there. */
 @media (min-width: 768px) and (min-height: 768px) {
     .layout-desktop #slides-container .slide.active .logo-container {
-        animation: hadal-rise 760ms 120ms var(--hadal-ease) backwards;
+        animation: hadal-rise 530ms 65ms var(--hadal-ease) backwards;
     }
 
     .layout-desktop #slides-container .slide.active .info-container {
-        animation: hadal-rise 760ms 180ms var(--hadal-ease) backwards;
+        animation: hadal-rise 530ms 100ms var(--hadal-ease) backwards;
     }
 
     .layout-desktop #slides-container .slide.active .genre,
     .layout-desktop #slides-container .slide.active .plot-container {
-        animation: hadal-rise 760ms 240ms var(--hadal-ease) backwards;
+        animation: hadal-rise 530ms 130ms var(--hadal-ease) backwards;
     }
 
     .layout-desktop #slides-container .slide.active .button-container {
-        animation: hadal-rise 760ms 300ms var(--hadal-ease) backwards;
+        animation: hadal-rise 530ms 165ms var(--hadal-ease) backwards;
     }
 }
 
@@ -241,7 +241,7 @@
     .layout-desktop #slides-container .slide:not(.active) .logo-container,
     .layout-desktop #slides-container .slide:not(.active) .plot-container {
         transform: translate3d(0, -18px, 0);
-        transition: opacity 240ms ease-out, transform 240ms ease-in;
+        transition: opacity 170ms ease-out, transform 170ms ease-in;
     }
 }
 
@@ -273,7 +273,7 @@
 
     @media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 768px) {
         .layout-desktop #slides-container .slide.active .button-container {
-            animation: hadal-rise 760ms 300ms var(--hadal-ease) backwards, hadal-dissolve linear forwards;
+            animation: hadal-rise 530ms 165ms var(--hadal-ease) backwards, hadal-dissolve linear forwards;
             animation-range: normal, 4vh 58vh;
             animation-timeline: auto, scroll(root);
         }

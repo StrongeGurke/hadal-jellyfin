@@ -149,7 +149,7 @@
 
 @media (hover: hover) and (pointer: fine) {
     .layout-desktop .alphaPickerButton {
-        transition: transform 260ms var(--hadal-spring), background-color var(--hadal-speed);
+        transition: transform 180ms var(--hadal-spring), background-color var(--hadal-speed);
     }
 
     .layout-desktop .alphaPickerButton:hover {

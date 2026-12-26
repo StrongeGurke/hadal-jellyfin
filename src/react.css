@@ -1,0 +1,137 @@
+/*
+ * The island takes part in what happens. A symbol answers for itself when it is pressed, and the
+ * island only holds still and lets its menu flow out. All of this is transform, opacity and
+ * clip-path, starts at once and ends.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    @supports selector(:has(*)) {
+        /* It gives way only where nothing else answers: beside the symbols. */
+        .MuiAppBar-root > .MuiToolbar-root:first-child:active:not(:has(a:active, button:active, input:active)),
+        .skinHeader:not(.osdHeader) .headerTop:active:not(:has(a:active, button:active, input:active)) {
+            transform: scale(0.965);
+            transition-duration: 90ms;
+        }
+
+        /* It swells while a message drops out of it, and when a button of a film is pressed. */
+        body:has(> .toastContainer > .toastVisible) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(> .toastContainer > .toastVisible) .skinHeader:not(.osdHeader) .headerTop,
+        body:has(.mainDetailButtons > .detailButton:active) .MuiAppBar-root > .MuiToolbar-root:first-child,
+        body:has(.mainDetailButtons > .detailButton:active) .skinHeader:not(.osdHeader) .headerTop {
+            transform: scale(1.03);
+        }
+    }
+
+    /* The pressed symbol sinks in and springs back. */
+    .MuiAppBar-root .MuiIconButton-root .MuiSvgIcon-root,
+    .MuiAppBar-root .MuiIconButton-root .MuiAvatar-root,
+    .headerButton > .material-icons {
+        transition: transform 300ms var(--hadal-spring);
+    }
+
+    .MuiAppBar-root .MuiToolbar-root .MuiIconButton-root:active .MuiSvgIcon-root,
+    .MuiAppBar-root .MuiToolbar-root .MuiIconButton-root:active .MuiAvatar-root,
+    .skinHeader .headerButton:active > .material-icons,
+    .MuiAppBar-root .headerButton:active > .material-icons {
+        transform: scale(0.8);
+        transition-duration: 70ms;
+    }
+
+    /* Entries of a menu lean towards the pointer. */
+    .MuiMenu-paper .MuiListItemIcon-root > .MuiSvgIcon-root,
+    .actionSheetMenuItem .actionsheetMenuItemIcon {
+        transition: transform 260ms var(--hadal-spring);
+    }
+
+    /* The search field of a wide window flows out of the island. */
+    @keyframes hadal-flow {
+        from {
+            opacity: 0;
+            transform: translate3d(0, -64px, 0) scale(0.6);
+        }
+
+        50% {
+            opacity: 1;
+        }
+    }
+
+    .layout-desktop .searchFieldsInner {
+        animation: hadal-flow 420ms var(--hadal-spring) backwards;
+    }
+
+    /* So do dialogs, and they return there. */
+    @keyframes hadal-dialog-in {
+        from {
+            clip-path: inset(0 24% 82% 24% round 26px);
+            opacity: 0;
+            transform: translate3d(0, -22vh, 0) scale(0.7);
+        }
+
+        30% {
+            opacity: 1;
+        }
+
+        to {
+            clip-path: inset(-32px -32px -48px -32px round 28px);
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @keyframes hadal-dialog-out {
+        from {
+            clip-path: inset(-32px -32px -48px -32px round 28px);
+            opacity: 1;
+            transform: none;
+        }
+
+        to {
+            clip-path: inset(0 24% 82% 24% round 26px);
+            opacity: 0;
+            transform: translate3d(0, -16vh, 0) scale(0.7);
+        }
+    }
+
+    @media (min-width: 900px) and (min-height: 481px) {
+        .layout-desktop .dialog:not(.actionSheet):not(.dialog-fullscreen)[style*="scaleup"] {
+            animation-duration: 380ms !important;
+            animation-name: hadal-dialog-in !important;
+        }
+
+        .layout-desktop .dialog:not(.actionSheet):not(.dialog-fullscreen)[style*="scaledown"] {
+            animation-duration: 180ms !important;
+            animation-name: hadal-dialog-out !important;
+            animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1) !important;
+        }
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .MuiMenu-paper .MuiMenuItem-root:hover .MuiListItemIcon-root > .MuiSvgIcon-root,
+    .actionSheetMenuItem:hover .actionsheetMenuItemIcon {
+        transform: scale(1.16);
+    }
+
+    /* The neighbours of a symbol make room for it. */
+    .MuiAppBar-root .MuiIconButton-root:hover + .MuiIconButton-root .MuiSvgIcon-root,
+    .headerButton:hover + .headerButton > .material-icons {
+        transform: translate3d(3px, 0, 0) scale(0.94);
+    }
+
+    @supports selector(:has(*)) {
+        .MuiAppBar-root .MuiIconButton-root:has(+ .MuiIconButton-root:hover) .MuiSvgIcon-root,
+        .headerButton:has(+ .headerButton:hover) > .material-icons {
+            transform: translate3d(-3px, 0, 0) scale(0.94);
+        }
+    }
+}
+
+/* A symbol stays lit as long as its menu hangs from the island. */
+@supports selector(:has(*)) {
+    body:has(> #app-user-menu:not(.MuiModal-hidden)) [aria-controls="app-user-menu"],
+    body:has(> #app-sync-play-menu:not(.MuiModal-hidden)) [aria-controls="app-sync-play-menu"],
+    body:has(> [id^="app-remote-play"]:not(.MuiModal-hidden)) [aria-controls^="app-remote-play"],
+    body:has(> #user-view-overflow-menu:not(.MuiModal-hidden)) [aria-controls="user-view-overflow-menu"],
+    body:has(> .jn-panel:not(.jn-leaving)) .jn-bell {
+        background-size: 38px 38px !important;
+    }
+}

@@ -63,7 +63,7 @@
 
     .layout-mobile .skinHeader:not(.osdHeader) .headerTabs {
         padding-top: calc(var(--hadal-top) + 6px);
-        transition: transform 320ms var(--hadal-ease);
+        transition: transform 220ms var(--hadal-ease);
     }
 
     .layout-mobile .skinHeader.headroom--unpinned:not(.osdHeader) .headerTabs {
@@ -162,7 +162,7 @@
         clip-path: inset(0 0 0 0 round 32px);
         margin-bottom: calc(var(--hadal-bottom) + 4px);
         padding-bottom: 60px;
-        transition: clip-path 560ms var(--hadal-spring), opacity 200ms ease-out, transform 560ms var(--hadal-spring);
+        transition: clip-path 390ms var(--hadal-spring), opacity 200ms ease-out, transform 390ms var(--hadal-spring);
     }
 
     .layout-mobile .nowPlayingBar-hidden {
@@ -170,7 +170,7 @@
         opacity: 0;
         pointer-events: none;
         transform: none;
-        transition: clip-path 300ms var(--hadal-ease), opacity 160ms ease-in 140ms;
+        transition: clip-path 210ms var(--hadal-ease), opacity 160ms ease-in 75ms;
     }
 
     .layout-mobile .toastContainer,

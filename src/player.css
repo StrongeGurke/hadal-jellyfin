@@ -16,7 +16,7 @@
     margin: 0 1em;
     max-width: 78em;
     padding: 1.1em 1.4em 0.7em;
-    transition: transform 420ms var(--hadal-ease);
+    transition: transform 290ms var(--hadal-ease);
 }
 
 .videoOsdBottom-hidden .osdControls {
@@ -87,7 +87,7 @@
     margin: 0 auto 0.9em;
     max-width: 84em;
     pointer-events: auto;
-    transition: transform 420ms var(--hadal-ease);
+    transition: transform 290ms var(--hadal-ease);
     width: 96%;
 }
 
@@ -202,7 +202,7 @@
     background-color: rgb(var(--hadal-accent));
     border-radius: 99px;
     color: var(--hadal-on-accent);
-    transition: opacity 240ms, transform 420ms var(--hadal-spring);
+    transition: opacity 170ms, transform 290ms var(--hadal-spring);
 }
 
 .skip-button-hidden {

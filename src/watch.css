@@ -99,44 +99,44 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .videoOsd-appBar button {
-        transition: background-size 320ms var(--hadal-ease);
+        transition: background-size 220ms var(--hadal-ease);
     }
 
     .osdHeader > .headerTop,
     .osdHeader > .videoOsd-appBar {
-        transition: transform 520ms var(--hadal-spring);
+        transition: transform 360ms var(--hadal-spring);
     }
 
     .osdHeader.osdHeader-hidden > .headerTop,
     .osdHeader.osdHeader-hidden > .videoOsd-appBar {
         transform: translate3d(0, -34px, 0) scale(0.78);
-        transition: transform 300ms ease-in;
+        transition: transform 210ms ease-in;
     }
 
     .osdControls {
         transform-origin: 50% 100%;
-        transition: border-radius 260ms var(--hadal-ease), transform 560ms var(--hadal-spring);
+        transition: border-radius 180ms var(--hadal-ease), transform 390ms var(--hadal-spring);
     }
 
     .videoOsdBottom-hidden .osdControls {
         transform: translate3d(0, 34px, 0) scale(0.78);
-        transition: transform 300ms ease-in;
+        transition: transform 210ms ease-in;
     }
 
     .osdControls .buttons,
     .osdControls > .flex {
-        transition: opacity 260ms ease-out 80ms, transform 560ms var(--hadal-spring) 40ms;
+        transition: opacity 180ms ease-out 45ms, transform 390ms var(--hadal-spring) 20ms;
     }
 
     .videoOsdBottom-hidden .osdControls .buttons,
     .videoOsdBottom-hidden .osdControls > .flex {
         opacity: 0;
         transform: translate3d(0, 12px, 0);
-        transition: opacity 160ms ease-in, transform 300ms ease-in;
+        transition: opacity 160ms ease-in, transform 210ms ease-in;
     }
 
     .osdControls .btnPause {
-        transition: background-color var(--hadal-speed), color var(--hadal-speed), transform 420ms var(--hadal-spring);
+        transition: background-color var(--hadal-speed), color var(--hadal-speed), transform 290ms var(--hadal-spring);
     }
 
     .osdControls .btnPause:active {
@@ -245,7 +245,7 @@
         @media (prefers-reduced-motion: no-preference) {
             .layout-desktop .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaleup"],
             .layout-mobile .videoPlayerContainer ~ .dialogContainer > .actionsheet-not-fullscreen[style*="scaleup"] {
-                animation-duration: 520ms !important;
+                animation-duration: 360ms !important;
                 animation-name: hadal-watch-in !important;
                 animation-timing-function: var(--hadal-spring) !important;
             }
